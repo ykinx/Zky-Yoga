@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "skills": {
+    "ai-engineering": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/ai-engineering/SKILL.md",
+      "computedHash": "ad54b2959b376791e5aae34e7b85e20908e7338ea1ebdca8771af61c152925af"
+    },
+    "animations": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/animations/SKILL.md",
+      "computedHash": "deb2acfb43991fcb2c05860c364964ccfef3bf2dd613b6e79d5ea76c681c17c2"
+    },
+    "animations-native": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/animations-native/SKILL.md",
+      "computedHash": "c050759be4f340e1c3a3a693d82c26800a516bb0c278bad41b93680fc4a35307"
+    },
+    "attach-media": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/attach-media/SKILL.md",
+      "computedHash": "c7fbc60a2c5aff28e31a985e659a1e5a68cf1ac954f7c4dab5e9a0a3f172ce81"
+    },
+    "autonomous-workflow": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/autonomous-workflow/SKILL.md",
+      "computedHash": "b2e62e60d4055bdc75e28386494b89ad8d2bdcfa0a1f8412a400e48b6579a1cc"
+    },
+    "aw": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/autonomous-workflow/aw/SKILL.md",
+      "computedHash": "78f6054cd0c4f159c744f898c8d060dc4e9bd0bf8715563af305c3d913002baa"
+    },
+    "aw-create-plan": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/aw-create-plan/SKILL.md",
+      "computedHash": "7ae2e24cc833bb08a89c96004a99a46a32eb847ae8f96d080736a8ea16f2861e"
+    },
+    "aw-create-walkthrough": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/aw-create-walkthrough/SKILL.md",
+      "computedHash": "616e96dff1c9f79a95241b68b7f703978fa1e7b1ed2e24dbbe8046229783bd58"
+    },
+    "aw-tester-chrome": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/autonomous-workflow/aw-tester-chrome/SKILL.md",
+      "computedHash": "69cc064d7348bc6d0671e85c453edf500f1e0fa4501189e3fcbbf4cc29fc063b"
+    },
+    "aw-verify": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/aw-verify/SKILL.md",
+      "computedHash": "b60f3fe12f665df0e333bcd9e7645a145de96dd165d95427b58a5ded29784c95"
+    },
+    "behavioral-design": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/behavioral-design/SKILL.md",
+      "computedHash": "8e60ab0b33d5b2e7ef2baf2824ace36213da42e83ddffeb7c73eb710768fa692"
+    },
+    "charting": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/charting/SKILL.md",
+      "computedHash": "9956e020573623c04c99e91d8035e13652761a1468657a43e2911fd8bd329b5b"
+    },
+    "ci-auto-fix": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/ci-auto-fix/SKILL.md",
+      "computedHash": "15ace7cc9d72149f4d23921525328c6fb172caed50b5fa6651e0e6e687662327"
+    },
+    "confidence": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/confidence/SKILL.md",
+      "computedHash": "0aff3f0bee1c20406dc893be0fe8c7531bbf51e2c26fe8fbce4dd03d23e5f7c4"
+    },
+    "create-pr": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/create-pr/SKILL.md",
+      "computedHash": "0d83eb424d770cec4262c217b5e338be0357ea14d7bca62d3075a2813173b8b2"
+    },
+    "create-skill": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/authoring/create-skill/SKILL.md",
+      "computedHash": "2facb7c003d451442c0da6df883f648e6c43a375129462b56ada255bc4a562c9"
+    },
+    "critical": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/critical/SKILL.md",
+      "computedHash": "dc1075697454f17d00923b98af81f12dcc55e749f8032bbe941c33e374c5b84f"
+    },
+    "deployment-verify": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/deployment-verify/SKILL.md",
+      "computedHash": "bc184e38a36c344a76de8b4852dd841cdcc999c8aeb5e54cfe863a36d995d589"
+    },
+    "docs": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/authoring/docs/SKILL.md",
+      "computedHash": "0a744f30b0bc7e39ee9309442bbf91f9e6e8f42a3ee34b850d994d7dd11c8e02"
+    },
+    "e2e-testing": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/e2e-testing/SKILL.md",
+      "computedHash": "c0d017c1db2a3cc0cfd3b68e65a359b3333a7ad648d62a14250a690a90aa36fa"
+    },
+    "e2e-testing-mobile": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/e2e-testing-mobile/SKILL.md",
+      "computedHash": "5804f6d51771bf2a2d073f50e0d514fe2edb1f1fbb550dedcdb0634e1b71d4d8"
+    },
+    "fix-bug": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/fix-bug/SKILL.md",
+      "computedHash": "c2de1052abc6be6ef1d84df8f257312febdbcfa7386733e168f810e959d22960"
+    },
+    "frontend-craft": {
+      "source": "nattergabriel/frontend-craft",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-craft/SKILL.md",
+      "computedHash": "a01cea6a8ffcb69a2ef306d5e5e42e001c35d05aefabfe884e6b2e94c8a59dc6"
+    },
+    "frontend-design-deslop": {
+      "source": "samber/cc-skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design-deslop/SKILL.md",
+      "computedHash": "95320335ba5f82eec350801617df877d57f6d582e7b6eec8c5edf98407ad7bfd"
+    },
+    "github-actions-author": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/github-actions-author/SKILL.md",
+      "computedHash": "551729fca04e2730f269094133e4ad3ffa23b662f2de14c65802f2a3303d2d66"
+    },
+    "handoff": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/authoring/handoff/SKILL.md",
+      "computedHash": "d45e860da735f8e5c55e87c03183d7a44db56394600f386588d6d50ff82177c2"
+    },
+    "ideate": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/ideate/SKILL.md",
+      "computedHash": "bce4421d7b52c4978505ff9cb6c0c6d233afc2080e2e820dc850aa2a1867c545"
+    },
+    "impact-map": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/impact-map/SKILL.md",
+      "computedHash": "0e7304958accf3a207fa4fb47fc4e66513e0f727b99355f42114620f4260b026"
+    },
+    "implement-suggestion": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/implement-suggestion/SKILL.md",
+      "computedHash": "597eabb8d2b4a354afa5af55988650bb167a9ddf14e2e38463def9d7b0f8f6aa"
+    },
+    "interview": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/interview/SKILL.md",
+      "computedHash": "28e29534a2df5008c07eeb12371d3bb7536e03f4e229ecea991a9f767071ef86"
+    },
+    "jev-assert": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/jev-assert/SKILL.md",
+      "computedHash": "511f6661297694415fd71188607a24f0dd9076122137d0f9929dc79ca574fcdd"
+    },
+    "measurable": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/measurable/SKILL.md",
+      "computedHash": "96bebc8ab98ad151057c29380b070b2ef699620cb4ffe83fff57e8846337b71e"
+    },
+    "optimize-approach": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/optimize-approach/SKILL.md",
+      "computedHash": "13d9c2ff1cd43ba1930c5fc2749d2baffbada153fa424ecf1be497807d4276c7"
+    },
+    "optimize-claude-md": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/authoring/optimize-claude-md/SKILL.md",
+      "computedHash": "d8490dc6f0ea315dd1d5bfb018b33d65101f08442c77f6c1eba3664f588717fe"
+    },
+    "persistent-memory": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/authoring/persistent-memory/SKILL.md",
+      "computedHash": "3cc561e8805bb4c96a129a8deb622a680a751ceb7fd026183563e267c36dbc0b"
+    },
+    "playwright-trace-analyzer": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/playwright-trace-analyzer/SKILL.md",
+      "computedHash": "abb78f52f5f24fde261313bc49d8656267de8dac7efb52b7bb4d004fee4b0362"
+    },
+    "polish": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/polish/SKILL.md",
+      "computedHash": "b6ebe768792b157a3fd684b4eb611f22ffe9028997e9e5c82c83f25ee7bb015e"
+    },
+    "pr-review": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/pr-review/SKILL.md",
+      "computedHash": "db612d9582ebbb561f65841f92a333923edf29dc21628489d94155dd8a2c6ef2"
+    },
+    "prepare": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/prepare/SKILL.md",
+      "computedHash": "462d3fa01a446ed04533f59eb26107b2d6927f5d0639f251fd0ef2882d3f4e99"
+    },
+    "profile-optimizer": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/profile-optimizer/SKILL.md",
+      "computedHash": "4a373e863ad713fa58284f4e92024e3c66b899db5c7da7b72c9a891a1e669449"
+    },
+    "resolve-conflicts": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/delivery/resolve-conflicts/SKILL.md",
+      "computedHash": "8a897483b4240b4921beccf7453045c412f14169d4c7b00417713b641ef7c231"
+    },
+    "review-loop": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/review-loop/SKILL.md",
+      "computedHash": "0fb407f1107219456b1b7b2d41e426e6015ede7ff8a9963c74a60537d8cfd46d"
+    },
+    "rum-tracking": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/rum-tracking/SKILL.md",
+      "computedHash": "4f6e4dab841e75d044fff585a0d8167e78669cbd859ce36769e6dc00dbc49af2"
+    },
+    "screencast": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/screencast/SKILL.md",
+      "computedHash": "0e5f8e63f8dc01e215fa1b568e348db755f5d29784ff5792efe64a0a30682db5"
+    },
+    "storybook": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/storybook/SKILL.md",
+      "computedHash": "b13da767759f5b7cd56089eb4204ff637bd06f252a76ac0d418d50216d043bd7"
+    },
+    "tdd": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/tdd/SKILL.md",
+      "computedHash": "38d90d3484e084241df96c6b53c096601815dcdb22b72cd873259869f50a00b2"
+    },
+    "telemetry-verify": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/telemetry-verify/SKILL.md",
+      "computedHash": "0f7faa666051b5af938b5e3061b7d353980b1202675e3e405860e664d080c109"
+    },
+    "ui-verify": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/ui-verify/SKILL.md",
+      "computedHash": "ca80c93733bb30b99c4ccd30f5ef2ab08def296577700060044c5ef7d8f9d900"
+    },
+    "ux": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/ux/SKILL.md",
+      "computedHash": "5e0024486a88e471cba51c35b2f490bbc028780aeaf4e285c94d8dce8544a1a1"
+    },
+    "verify-behavior": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quality/verify-behavior/SKILL.md",
+      "computedHash": "5d25b8e72c73a3787f3bb3df501ec39ddaf4d923bf4dbe8779687c614bdb2606"
+    },
+    "video-analyser": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/video-analyser/SKILL.md",
+      "computedHash": "22931b8518291b6da5670e6287f16128cee9f698352fa46f2e546176161014eb"
+    },
+    "visual-design": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/design/visual-design/SKILL.md",
+      "computedHash": "26569ab09f673a21cee5af288a8ed4859ce4ac60c7a1caf2fd0834d8d482eef3"
+    },
+    "youtube-transcript": {
+      "source": "mthines/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analysis/youtube-transcript/SKILL.md",
+      "computedHash": "23ae749d9c03ce065a7e2a0df8797de3c082db4dc58a45625d1f1f972aa10125"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg:       #F4EFEA;
+    --color-surface:  #F2E7DE;
+    --color-border:   #E6D3C3;
+    --color-text:     #462E1F;
+    --color-muted:    #745840;
+    --color-primary:  #6C452C;
+    --color-accent:   #D7AF72;
+    --color-teal:     #4D696A;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    @apply antialiased min-h-screen;
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: #6C452C;
+    color: #F4EFEA;
+  }
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Safe area bottom for iPhone */
+.safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 16px;
+}

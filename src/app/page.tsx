@@ -1,0 +1,236 @@
+﻿"use client";
+
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useYoga } from "@/context/YogaContext";
+import { Navbar } from "@/components/common/Navbar";
+import { AccountSettings } from "@/components/common/AccountSettings";
+import { ToastContainer } from "@/components/common/ToastContainer";
+
+// Admin Views
+import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { AdminSidebar, type AdminTab } from "@/components/admin/AdminSidebar";
+import { MemberManagement } from "@/components/admin/MemberManagement";
+import { MembershipManagement } from "@/components/admin/MembershipManagement";
+import { ScheduleManagement } from "@/components/admin/ScheduleManagement";
+import { QrCodeManager } from "@/components/admin/QrCodeManager";
+import { AttendanceManagement } from "@/components/admin/AttendanceManagement";
+import { AuditLogManagement } from "@/components/admin/AuditLogManagement";
+import { PaymentManagement } from "@/components/admin/PaymentManagement";
+import { TutorManagement } from "@/components/admin/TutorManagement";
+import { AnalyticsManagement } from "@/components/admin/AnalyticsManagement";
+
+// Tutor Views
+import { TutorDashboard } from "@/components/tutor/TutorDashboard";
+
+// Member Views
+import { MemberDashboard, MemberSubTab } from "@/components/member/MemberDashboard";
+
+import {
+  Users,
+  Calendar,
+  QrCode,
+  History,
+  Gift,
+  Home,
+  Settings,
+  Menu,
+} from "lucide-react";
+
+function MainYogaApp() {
+  const router = useRouter();
+  const { currentRole, isAuthenticated, isAuthLoading, logout, showToast } = useYoga();
+
+  // Guard: redirect ke login jika belum autentikasi
+  // useEffect dipakai agar tidak SSR mismatch
+  useEffect(() => {
+    if (!isAuthLoading && !isAuthenticated) {
+      router.replace("/login");
+    }
+  }, [isAuthenticated, isAuthLoading, router]);
+
+  // Sub-tabs states
+  const [adminTab, setAdminTab] = useState<AdminTab>("dashboard");
+  const [isAdminSidebarOpen, setIsAdminSidebarOpen] = useState(false);
+  const [tutorTab, setTutorTab] = useState<"jadwal" | "absensi" | "riwayat" | "pengaturan">("jadwal");
+  const [tutorSearch, setTutorSearch] = useState("");
+  const [memberTab, setMemberTab] = useState<MemberSubTab>("overview");
+  const [isTutorLoggingOut, setIsTutorLoggingOut] = useState(false);
+
+  const handleTutorLogout = async () => {
+    setIsTutorLoggingOut(true);
+    try {
+      await logout();
+      router.replace("/login");
+    } catch (error) {
+      console.error("Could not sign out:", error);
+      showToast("Gagal keluar. Silakan coba kembali.", "error");
+      setIsTutorLoggingOut(false);
+    }
+  };
+
+  // Tampilkan loading spinner sementara cek auth
+  if (isAuthLoading || !isAuthenticated) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-prana-offwhite">
+        <div className="flex flex-col items-center gap-3 text-prana-brown">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-prana-sand border-t-prana-earth" />
+          <span className="text-sm">Memeriksa sesi...</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`min-h-screen w-full overflow-x-clip ${
+        currentRole === "tutor" ? "bg-[#EFECE6] sm:bg-prana-offwhite/80" : "bg-prana-offwhite/80"
+      } text-prana-espresso font-sans ${
+        currentRole === "admin" ? "flex" : "flex flex-col"
+      }`}
+    >
+      {currentRole === "admin" ? (
+        <>
+          <AdminSidebar
+            activeTab={adminTab}
+            isOpen={isAdminSidebarOpen}
+            onNavigate={setAdminTab}
+            onClose={() => setIsAdminSidebarOpen(false)}
+          />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <Navbar
+              showBrand={false}
+              leadingContent={
+                <button
+                  type="button"
+                  onClick={() => setIsAdminSidebarOpen(true)}
+                  aria-label="Buka menu admin"
+                  aria-expanded={isAdminSidebarOpen}
+                  aria-controls="admin-navigation"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-prana-sand bg-white text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth lg:hidden"
+                >
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                </button>
+              }
+            />
+            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+              {adminTab === "dashboard" && <AdminDashboard onNavigateTab={setAdminTab} />}
+              {adminTab === "members" && <MemberManagement />}
+              {adminTab === "membership" && <MembershipManagement />}
+              {adminTab === "schedule" && <ScheduleManagement />}
+              {adminTab === "qr" && <QrCodeManager />}
+              {adminTab === "attendance" && <AttendanceManagement />}
+              {adminTab === "audit" && <AuditLogManagement />}
+              {adminTab === "payments" && <PaymentManagement />}
+              {adminTab === "tutors" && <TutorManagement />}
+              {adminTab === "analytics" && <AnalyticsManagement />}
+              {adminTab === "settings" && <AccountSettings />}
+            </main>
+            <footer className="mt-auto border-t border-prana-sand py-4 text-xs text-prana-brown">
+              <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <span className="font-medium text-prana-earth">ZKY Yoga Studio</span>
+                <span>Panel administrator</span>
+              </div>
+            </footer>
+          </div>
+        </>
+      ) : (
+        <>
+          <Navbar
+            searchValue={currentRole === "tutor" ? tutorSearch : undefined}
+            onSearchChange={currentRole === "tutor" ? setTutorSearch : undefined}
+            onProfileClick={currentRole === "tutor" ? () => setTutorTab("pengaturan") : undefined}
+          />
+          <main className="mx-auto min-w-0 w-full max-w-[1360px] flex-1 space-y-5 overflow-x-clip px-4 pb-24 pt-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+            {currentRole === "tutor" && (
+              <TutorDashboard
+                externalTab={tutorTab}
+                onTabChange={setTutorTab}
+                externalSearch={tutorSearch}
+                onSearchChange={setTutorSearch}
+                onLogout={() => void handleTutorLogout()}
+                isLoggingOut={isTutorLoggingOut}
+              />
+            )}
+            {currentRole === "member" && (
+              <MemberDashboard externalTab={memberTab} onTabChange={setMemberTab} />
+            )}
+          </main>
+
+          <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E8E2D9] bg-[#FDFBF7]/95 shadow-[0_-4px_20px_-4px_rgba(44,38,33,0.06)] backdrop-blur-md sm:hidden safe-bottom">
+            {currentRole === "member" && (
+              <div className="no-scrollbar flex h-16 items-center gap-1 overflow-x-auto px-2">
+                {[
+                  { tab: "overview" as const, label: "Beranda", Icon: Home },
+                  { tab: "schedule" as const, label: "Jadwal", Icon: Calendar },
+                  { tab: "qr_scan" as const, label: "Scan QR", Icon: QrCode },
+                  { tab: "history" as const, label: "Riwayat", Icon: History },
+                  { tab: "compensation" as const, label: "Komp.", Icon: Gift },
+                  { tab: "profile" as const, label: "Profil", Icon: Settings },
+                ].map(({ tab, label, Icon }) => {
+                  const isActive = memberTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setMemberTab(tab)}
+                      aria-label={tab === "compensation" ? "Kompensasi" : label}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex h-12 min-w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                        isActive ? "bg-prana-cream text-prana-earth" : "text-prana-brown"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {currentRole === "tutor" && (
+              <div className="grid grid-cols-4 gap-1 px-3 py-2">
+                {[
+                  { tab: "jadwal" as const, label: "Jadwal", Icon: Calendar },
+                  { tab: "absensi" as const, label: "Absensi", Icon: Users },
+                  { tab: "riwayat" as const, label: "Riwayat", Icon: History },
+                  { tab: "pengaturan" as const, label: "Profil", Icon: Settings },
+                ].map(({ tab, label, Icon }) => {
+                  const isActive = tutorTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setTutorTab(tab)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex min-h-12 flex-col items-center justify-center rounded-2xl py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] ${
+                        isActive ? "bg-[#476B58] text-white" : "text-[#6E6559] hover:bg-[#F5F0E8]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <span className={`mt-1 text-[10px] ${isActive ? "font-bold" : "font-semibold"}`}>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </nav>
+
+          <footer className="mt-auto hidden border-t border-prana-sand py-4 text-xs text-prana-brown sm:block">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
+              <span className="font-medium text-prana-earth">ZKY Yoga Studio</span>
+              <span>Jadwal kelas Senin–Jumat</span>
+            </div>
+          </footer>
+        </>
+      )}
+
+      {/* Global Toast Alerts */}
+      <ToastContainer />
+    </div>
+  );
+}
+
+export default function Page() {
+  return <MainYogaApp />;
+}
