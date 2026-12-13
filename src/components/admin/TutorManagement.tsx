@@ -59,11 +59,11 @@ export const TutorManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-6">
+      <header className="flex flex-col gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-semibold text-prana-espresso">Manajemen tutor</h2>
-          <p className="mt-1 text-sm text-prana-brown">
+          <p className="mt-2 text-sm text-prana-brown">
             Perbarui informasi tutor yang sudah terdaftar atau nonaktifkan akses akunnya.
           </p>
         </div>
@@ -81,7 +81,7 @@ export const TutorManagement: React.FC = () => {
         </button>
       </header>
       {(error || tutorDataError) && (
-        <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+        <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {error ?? tutorDataError}
         </p>
       )}
@@ -94,25 +94,25 @@ export const TutorManagement: React.FC = () => {
           Belum ada profil tutor. Akun tutor perlu dibuat terlebih dahulu melalui Firebase Authentication dan profil di Firestore.
         </p>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {tutors.map((tutor) => (
             <form
               key={tutor.id}
               onSubmit={(event) => void handleSave(event, tutor)}
-              className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-5"
+              className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h3 className="font-semibold text-prana-espresso">{tutor.name}</h3>
                   <p className="text-sm text-prana-brown">{tutor.email}</p>
                 </div>
-                <span className="rounded-md bg-prana-cream px-2 py-1 text-sm font-medium text-prana-earth">
+                <span className="rounded-md bg-prana-cream p-2 text-sm font-medium text-prana-earth">
                   {tutor.active === false ? "Nonaktif" : "Aktif"}
                 </span>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-2 sm:grid-cols-2">
                 <div>
-                  <label htmlFor={`tutor-name-${tutor.id}`} className="mb-1 block text-sm font-medium text-prana-espresso">
+                  <label htmlFor={`tutor-name-${tutor.id}`} className="mb-2 block text-sm font-medium text-prana-espresso">
                     Nama
                   </label>
                   <input
@@ -121,11 +121,11 @@ export const TutorManagement: React.FC = () => {
                     required
                     maxLength={100}
                     defaultValue={tutor.name}
-                    className="min-h-11 w-full rounded-lg border border-prana-sand px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                    className="min-h-11 w-full rounded-lg border border-prana-sand px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                   />
                 </div>
                 <div>
-                  <label htmlFor={`tutor-phone-${tutor.id}`} className="mb-1 block text-sm font-medium text-prana-espresso">
+                  <label htmlFor={`tutor-phone-${tutor.id}`} className="mb-2 block text-sm font-medium text-prana-espresso">
                     Telepon
                   </label>
                   <input
@@ -134,11 +134,11 @@ export const TutorManagement: React.FC = () => {
                     type="tel"
                     maxLength={30}
                     defaultValue={tutor.phone}
-                    className="min-h-11 w-full rounded-lg border border-prana-sand px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                    className="min-h-11 w-full rounded-lg border border-prana-sand px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor={`tutor-bio-${tutor.id}`} className="mb-1 block text-sm font-medium text-prana-espresso">
+                  <label htmlFor={`tutor-bio-${tutor.id}`} className="mb-2 block text-sm font-medium text-prana-espresso">
                     Bio
                   </label>
                   <textarea
@@ -147,11 +147,11 @@ export const TutorManagement: React.FC = () => {
                     maxLength={500}
                     rows={2}
                     defaultValue={tutor.bio}
-                    className="w-full rounded-lg border border-prana-sand px-3 py-2 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                    className="w-full rounded-lg border border-prana-sand p-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor={`tutor-specialties-${tutor.id}`} className="mb-1 block text-sm font-medium text-prana-espresso">
+                  <label htmlFor={`tutor-specialties-${tutor.id}`} className="mb-2 block text-sm font-medium text-prana-espresso">
                     Spesialisasi (pisahkan dengan koma)
                   </label>
                   <input
@@ -159,11 +159,11 @@ export const TutorManagement: React.FC = () => {
                     name="specialties"
                     maxLength={500}
                     defaultValue={tutor.specialties?.join(", ") ?? ""}
-                    className="min-h-11 w-full rounded-lg border border-prana-sand px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                    className="min-h-11 w-full rounded-lg border border-prana-sand px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                   />
                 </div>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-prana-sand pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-prana-sand pt-4">
                 <label className="flex min-h-11 items-center gap-2 text-sm font-medium text-prana-espresso">
                   <input
                     type="checkbox"

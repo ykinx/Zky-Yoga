@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useYoga } from "@/context/YogaContext";
 import AuthShell from "@/components/common/AuthShell";
+import GoogleAuthAction from "@/components/common/GoogleAuthAction";
 import {
   ArrowRight,
   Eye,
@@ -98,7 +99,7 @@ export default function LoginPage() {
   if (isAuthLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-prana-offwhite">
-        <div className="flex items-center gap-3 text-sm text-prana-brown">
+        <div className="flex items-center gap-2 text-sm text-prana-brown">
           <Loader2 className="h-5 w-5 animate-spin text-prana-earth" />
           Memeriksa sesi...
         </div>
@@ -109,7 +110,7 @@ export default function LoginPage() {
   return (
     <AuthShell mode="login">
       <section aria-labelledby="login-title">
-        <header className="mb-7 text-center">
+        <header className="mb-6 text-center">
           <h1 id="login-title" className="font-heading text-2xl font-extrabold tracking-tight text-prana-espresso sm:text-3xl">
             Masuk ke akun
           </h1>
@@ -118,7 +119,7 @@ export default function LoginPage() {
           </p>
         </header>
 
-        <form onSubmit={handleLogin} className="space-y-5 sm:space-y-6">
+        <form onSubmit={handleLogin} className="space-y-6 sm:space-y-6">
           <div>
             <label htmlFor="email" className="mb-2 block text-sm font-bold text-prana-espresso">
               Email
@@ -139,7 +140,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between gap-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <label htmlFor="password" className="block text-sm font-bold text-prana-espresso">
                 Password
               </label>
@@ -174,7 +175,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-base text-prana-brown">
+          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-base text-prana-brown">
             <input
               type="checkbox"
               checked={rememberMe}
@@ -185,7 +186,7 @@ export default function LoginPage() {
           </label>
 
           {notice && (
-            <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm leading-5 text-rose-950">
+            <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm leading-5 text-rose-950">
               {notice}
             </p>
           )}
@@ -193,14 +194,16 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isPending}
-            className="flex min-h-[58px] w-full items-center justify-center gap-3 rounded-2xl bg-prana-earth px-4 text-base font-bold text-white transition-colors hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:text-lg"
+            className="flex min-h-[58px] w-full items-center justify-center gap-2 rounded-2xl bg-prana-earth px-4 text-base font-bold text-white transition-colors hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:text-lg"
           >
             {isPending ? "Memverifikasi..." : "Masuk"}
             {isPending ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <ArrowRight aria-hidden="true" className="h-5 w-5" />}
           </button>
         </form>
 
-        <p className="mt-6 border-t border-prana-sand pt-5 text-center text-sm text-prana-brown">
+        <GoogleAuthAction rememberMe={rememberMe} />
+
+        <p className="mt-6 border-t border-prana-sand pt-6 text-center text-sm text-prana-brown">
           Belum punya akun?{" "}
           <Link href="/register" className="font-bold text-prana-earth underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal">
             Daftar sekarang
@@ -227,8 +230,8 @@ export default function LoginPage() {
           }}
           className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-[420px] overflow-y-auto rounded-t-2xl border border-prana-sand bg-prana-offwhite p-6 text-prana-espresso shadow-xl backdrop:bg-prana-espresso/50 max-sm:mb-0 max-sm:mt-auto sm:rounded-2xl"
         >
-          <header className="mb-5 flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
+          <header className="mb-6 flex items-start justify-between gap-4">
+              <div className="flex items-center gap-2">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-prana-cream text-prana-teal">
                   <KeyRound aria-hidden="true" className="h-5 w-5" />
                 </span>
@@ -271,23 +274,23 @@ export default function LoginPage() {
               </div>
 
               {resetNotice && (
-                <p role="status" className="rounded-xl border border-prana-teal/30 bg-prana-teal/10 p-3 text-sm leading-5 text-prana-espresso">
+                <p role="status" className="rounded-xl border border-prana-teal/30 bg-prana-teal/10 p-4 text-sm leading-5 text-prana-espresso">
                   {resetNotice}
                 </p>
               )}
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-2 gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setIsForgotOpen(false)}
-                  className="min-h-12 rounded-xl border border-prana-sand bg-white px-3 text-sm font-bold text-prana-espresso hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal"
+                  className="min-h-12 rounded-xl border border-prana-sand bg-white px-4 text-sm font-bold text-prana-espresso hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={isResettingPassword}
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-prana-earth px-3 text-sm font-bold text-white hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-prana-earth px-4 text-sm font-bold text-white hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
                 >
                   {isResettingPassword && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
                   {isResettingPassword ? "Mengirim..." : "Kirim tautan"}

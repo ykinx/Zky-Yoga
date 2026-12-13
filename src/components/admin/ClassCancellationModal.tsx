@@ -55,12 +55,12 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-2 text-rose-200 text-xs font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-rose-200 text-xs font-semibold uppercase tracking-wider mb-2">
             <ShieldAlert className="w-4 h-4" />
             <span>Manajemen Pembatalan Kelas</span>
           </div>
           <h2 className="text-xl font-bold font-serif">Batalkan Sesi Kelas</h2>
-          <p className="text-xs text-rose-200 mt-1">
+          <p className="text-xs text-rose-200 mt-2">
             Sesi yang terdampak: <strong>{session.className}</strong> ({session.dayOfWeek},{" "}
             {session.timeRange} - Sesi {session.sessionType.toUpperCase()})
           </p>
@@ -79,7 +79,7 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
                   type="button"
                   disabled={isCancelling}
                   onClick={() => handlePresetClick(preset)}
-                  className={`min-h-11 text-xs px-3 py-1.5 rounded-xl border text-left transition-colors disabled:opacity-60 ${
+                  className={`min-h-11 text-xs p-4 rounded-xl border text-left transition-colors disabled:opacity-60 ${
                     selectedPreset === preset
                       ? "bg-rose-50 border-rose-300 text-rose-800 font-medium"
                       : "bg-prana-cream border-prana-sand text-prana-brown hover:bg-prana-offwhite"
@@ -92,7 +92,7 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
               Catatan Alasan Pembatalan Lengkap <span className="text-rose-500">*</span>
             </label>
             <textarea
@@ -103,7 +103,7 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Jelaskan alasan pembatalan yang akan tercatat di sistem dan terlihat oleh member..."
-              className="w-full text-base p-3 rounded-xl border border-prana-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 font-sans"
+              className="w-full text-base p-4 rounded-xl border border-prana-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 font-sans"
             />
           </div>
 
@@ -116,7 +116,7 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
             <p className="leading-relaxed">
               Sesuai kebijakan studio, ketika kelas dibatalkan oleh pihak studio/tutor:
             </p>
-            <ul className="list-disc list-inside space-y-1 text-amber-950 font-medium">
+            <ul className="list-disc list-inside space-y-2 text-amber-950 font-medium">
               <li>
                 Sistem otomatis memberikan <strong>+1 Kuota Kompensasi</strong> kepada seluruh{" "}
                 <strong>member aktif</strong>.
@@ -127,19 +127,19 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="pt-2 flex items-center justify-end gap-3">
+          <div className="pt-2 flex items-center justify-end gap-2">
             <button
               type="button"
               disabled={isCancelling}
               onClick={onClose}
-              className="min-h-11 px-4 py-2.5 rounded-xl text-xs font-semibold text-prana-brown hover:bg-prana-offwhite transition-colors disabled:opacity-60"
+              className="min-h-11 p-4 rounded-xl text-xs font-semibold text-prana-brown hover:bg-prana-offwhite transition-colors disabled:opacity-60"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isCancelling}
-              className="min-h-11 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition-colors shadow-md flex items-center gap-1.5 disabled:opacity-60"
+              className="min-h-11 p-4 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition-colors shadow-md flex items-center gap-2 disabled:opacity-60"
             >
               <AlertTriangle className="w-4 h-4" />
               {isCancelling ? "Membatalkan…" : "Konfirmasi Pembatalan & Berikan Kompensasi"}

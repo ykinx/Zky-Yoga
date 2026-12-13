@@ -37,12 +37,12 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
   };
 
   return (
-    <div className={`flex flex-col items-center bg-prana-offwhite p-5 rounded-2xl border border-prana-peach shadow-sm ${className}`}>
+    <div className={`flex flex-col items-center bg-prana-offwhite p-6 rounded-2xl border border-prana-peach shadow-sm ${className}`}>
       {sessionTitle && (
-        <div className="text-center mb-3">
-          <div className="flex items-center justify-center gap-2 mb-1">
+        <div className="text-center mb-2">
+          <div className="flex items-center justify-center gap-2 mb-2">
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider ${
+              className={`p-2 rounded-full text-xs font-semibold uppercase tracking-wider ${
                 sessionType === "pagi"
                   ? "bg-amber-100 text-prana-earth border border-amber-200"
                   : "bg-indigo-100 text-indigo-800 border border-indigo-200"
@@ -51,7 +51,7 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
               Sesi {sessionType || "Kelas"}
             </span>
             <span
-              className={`px-2 py-0.5 rounded-full text-xs font-medium flex items-center gap-1 ${
+              className={`p-2 rounded-full text-xs font-medium flex items-center gap-2 ${
                 isActive
                   ? "bg-prana-sand text-prana-earth border border-prana-sand"
                   : "bg-prana-offwhite text-prana-brown border border-prana-sand"
@@ -73,14 +73,14 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
       )}
 
       {/* QR Code Container */}
-      <div className="relative p-3 bg-prana-offwhite rounded-xl border border-prana-peach shadow-inner group">
+      <div className="relative p-4 bg-prana-offwhite rounded-xl border border-prana-peach shadow-inner group">
         <div
           dangerouslySetInnerHTML={{ __html: svgString }}
           className={`transition-opacity ${!isActive ? "opacity-35 grayscale" : ""}`}
         />
         {!isActive && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-prana-offwhite/70 backdrop-blur-[1px] rounded-xl text-center p-2">
-            <Lock className="w-8 h-8 text-prana-brown mb-1" />
+            <Lock className="w-8 h-8 text-prana-brown mb-2" />
             <span className="text-xs font-bold text-prana-earth">QR Sesi Ditutup</span>
             <span className="text-[10px] text-prana-brown">Buka absensi untuk mengaktifkan</span>
           </div>
@@ -88,11 +88,11 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
       </div>
 
       {/* Token details and copy */}
-      <div className="mt-3 w-full flex items-center justify-between gap-2 px-2 py-1.5 bg-prana-cream rounded-lg border border-prana-sand text-xs">
+      <div className="mt-2 w-full flex items-center justify-between gap-2 p-2 bg-prana-cream rounded-lg border border-prana-sand text-xs">
         <span className="font-mono text-prana-earth truncate font-medium">{token}</span>
         <button
           onClick={handleCopy}
-          className="shrink-0 p-1 hover:bg-prana-peach rounded text-prana-brown transition-colors"
+          className="shrink-0 p-2 hover:bg-prana-peach rounded text-prana-brown transition-colors"
           title="Salin Token QR"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-prana-earth" /> : <Copy className="w-3.5 h-3.5" />}
@@ -103,7 +103,7 @@ export const QRCodeView: React.FC<QRCodeViewProps> = ({
       {onOpenFullscreen && (
         <button
           onClick={onOpenFullscreen}
-          className="mt-3 w-full flex items-center justify-center gap-1.5 text-xs font-medium text-prana-earth hover:text-prana-espresso bg-prana-cream hover:bg-prana-sand/80 py-2 rounded-xl transition-colors border border-prana-sand"
+          className="mt-2 w-full flex items-center justify-center gap-2 text-xs font-medium text-prana-earth hover:text-prana-espresso bg-prana-cream hover:bg-prana-sand/80 py-2 rounded-xl transition-colors border border-prana-sand"
         >
           <Maximize2 className="w-3.5 h-3.5" />
           Tampilkan Layar Studio (Tablet/Layar)

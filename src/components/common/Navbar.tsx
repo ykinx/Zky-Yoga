@@ -101,8 +101,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E8E2D9] bg-[#FDFBF7]/95 text-[#2C2621] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 page-gutter sm:h-16">
+        <div className="flex min-w-0 items-center gap-2">
           {leadingContent}
           {showBrand && (
             <>
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ZKY Yoga
               </span>
               {currentRole === "tutor" && (
-                <span className="hidden items-center gap-1 rounded-full border border-[#C3D9CE] bg-[#E1ECE6] px-2 py-0.5 text-[10px] font-bold text-[#385546] min-[360px]:inline-flex sm:gap-1.5 sm:px-2.5 sm:text-xs">
+                <span className="hidden items-center gap-2 rounded-full border border-[#C3D9CE] bg-[#E1ECE6] p-2 text-[10px] font-bold text-[#385546] min-[360px]:inline-flex sm:gap-2 sm:px-2 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#476B58]" />
                   Tutor
                 </span>
@@ -137,14 +137,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 value={searchValue ?? ""}
                 onChange={(event) => onSearchChange(event.target.value)}
                 placeholder="Cari jadwal atau kelas..."
-                className="h-10 w-full rounded-xl border border-prana-sand bg-white pl-9 pr-9 text-sm text-prana-espresso placeholder:text-prana-brown/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="h-11 w-full rounded-xl border border-prana-sand bg-white pl-9 pr-12 text-sm text-prana-espresso placeholder:text-prana-brown/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
               {searchValue && (
                 <button
                   type="button"
                   onClick={() => onSearchChange("")}
                   aria-label="Hapus pencarian"
-                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-prana-brown hover:bg-prana-cream"
+                  className="thumb-target absolute right-0 top-1/2 -translate-y-1/2 text-prana-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -153,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
 
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2">
           {currentRole === "tutor" && onSearchChange && (
             <button
               type="button"
@@ -167,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
           {currentRole === "tutor" && (
-            <span className="hidden h-9 items-center gap-2 rounded-xl border border-[#E8CEB7]/80 bg-[#F3E5D8]/70 px-3.5 text-xs font-medium text-[#7A593E] lg:inline-flex">
+            <span className="hidden h-9 items-center gap-2 rounded-xl border border-[#E8CEB7]/80 bg-[#F3E5D8]/70 px-4 text-xs font-medium text-[#7A593E] lg:inline-flex">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {new Date().toLocaleDateString("id-ID", {
                 weekday: "long",
@@ -187,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
               {notifications.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-prana-earth px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-prana-earth px-2 text-[10px] font-bold text-white">
                   {notifications.length > 9 ? "9+" : notifications.length}
                 </span>
               )}
@@ -199,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-label="Notifikasi"
                 className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(90vw,24rem)] overflow-hidden rounded-2xl border border-prana-sand bg-prana-offwhite text-prana-espresso shadow-xl"
               >
-                <div className="flex items-center justify-between border-b border-prana-sand px-4 py-3">
+                <div className="flex items-center justify-between border-b border-prana-sand p-4">
                   <h2 className="font-serif text-base font-bold">Notifikasi</h2>
                   <button
                     type="button"
@@ -212,30 +212,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <div className="max-h-[min(65vh,28rem)] overflow-y-auto">
                   {notificationsError ? (
-                    <p role="alert" className="px-4 py-4 text-sm text-rose-800">
+                    <p role="alert" className="p-4 text-sm text-rose-800">
                       {notificationsError}
                     </p>
                   ) : isLoadingNotifications && notifications.length === 0 ? (
-                    <p role="status" className="px-4 py-4 text-sm text-prana-brown">
+                    <p role="status" className="p-4 text-sm text-prana-brown">
                       Memuat notifikasi…
                     </p>
                   ) : notifications.length === 0 ? (
-                    <p className="px-4 py-6 text-center text-sm text-prana-brown">
+                    <p className="p-6 text-center text-sm text-prana-brown">
                       Belum ada pemberitahuan.
                     </p>
                   ) : (
                     <ul className="divide-y divide-prana-sand">
                       {notifications.map((notification) => (
-                        <li key={notification.id} className="px-4 py-3">
+                        <li key={notification.id} className="p-4">
                           <p className="text-sm font-semibold text-prana-espresso">
                             {notification.title}
                           </p>
-                          <p className="mt-1 text-sm leading-5 text-prana-brown">
+                          <p className="mt-2 text-sm leading-5 text-prana-brown">
                             {notification.message}
                           </p>
                           <time
                             dateTime={notification.createdAt}
-                            className="mt-1 block text-xs text-prana-brown/80"
+                            className="mt-2 block text-xs text-prana-brown/80"
                           >
                             {new Date(notification.createdAt).toLocaleString("id-ID")}
                           </time>
@@ -252,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onProfileClick}
               aria-label="Buka profil tutor"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#F3E5D8] bg-[#634832] text-[11px] font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] sm:w-auto sm:gap-2 sm:rounded-xl sm:border sm:border-transparent sm:px-2.5 sm:py-1 sm:text-left sm:text-[#2C2621] sm:hover:border-[#E8E2D9] sm:hover:bg-[#F5F0E8]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#F3E5D8] bg-[#634832] text-[11px] font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] sm:w-auto sm:gap-2 sm:rounded-xl sm:border sm:border-transparent sm:p-2 sm:text-left sm:text-[#2C2621] sm:hover:border-[#E8E2D9] sm:hover:bg-[#F5F0E8]"
             >
               <span className="sm:hidden">
                 {(accountName ?? currentRole).split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
@@ -265,7 +265,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </button>
           ) : (
-          <div className="flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-1 text-left sm:h-9 sm:border sm:border-transparent sm:hover:border-[#E8E2D9] sm:hover:bg-[#F5F0E8]">
+          <div className="flex min-w-0 items-center gap-2 rounded-xl p-2 text-left sm:h-9 sm:border sm:border-transparent sm:hover:border-[#E8E2D9] sm:hover:bg-[#F5F0E8]">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#634832] text-[11px] font-bold text-white">
               {(accountName ?? currentRole).split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
             </span>
@@ -278,7 +278,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className={`${currentRole === "tutor" ? "hidden sm:flex" : "flex"} h-9 shrink-0 items-center gap-1.5 rounded-xl border border-[#E8E2D9] bg-white px-3 text-xs font-semibold text-[#4A433B] transition-colors hover:bg-[#F3E5D8]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] disabled:cursor-wait disabled:opacity-60`}
+            className={`${currentRole === "tutor" ? "hidden sm:flex" : "flex"} h-9 shrink-0 items-center gap-2 rounded-xl border border-[#E8E2D9] bg-white px-4 text-xs font-semibold text-[#4A433B] transition-colors hover:bg-[#F3E5D8]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] disabled:cursor-wait disabled:opacity-60`}
             aria-label="Keluar dari akun"
           >
             {isLoggingOut ? (
@@ -291,7 +291,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
       {currentRole === "tutor" && onSearchChange && isTutorSearchOpen && (
-        <div id="tutor-mobile-search" className="border-t border-[#E8E2D9]/70 bg-[#FDFBF7] px-4 py-2 md:hidden">
+        <div id="tutor-mobile-search" className="border-t border-[#E8E2D9]/70 bg-[#FDFBF7] p-4 md:hidden">
           <label className="relative block">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-prana-brown"
@@ -303,14 +303,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               value={searchValue ?? ""}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Cari jadwal atau kelas..."
-              className="h-10 w-full rounded-xl border border-prana-sand bg-white pl-9 pr-9 text-sm text-prana-espresso placeholder:text-prana-brown/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="h-11 w-full rounded-xl border border-prana-sand bg-white pl-9 pr-12 text-sm text-prana-espresso placeholder:text-prana-brown/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             />
             {searchValue && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Hapus pencarian"
-                className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-prana-brown hover:bg-prana-cream"
+                className="thumb-target absolute right-0 top-1/2 -translate-y-1/2 text-prana-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

@@ -32,10 +32,10 @@ export const AuditLogManagement: React.FC = () => {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="font-serif text-xl font-bold text-prana-espresso sm:text-2xl">Activity log</h2>
-          <p className="mt-1 text-sm leading-5 text-prana-brown">
+          <p className="mt-2 text-sm leading-5 text-prana-brown">
             Catatan aktivitas server terbaru, termasuk pelaku, waktu, dan objek yang berubah.
           </p>
         </div>
@@ -43,7 +43,7 @@ export const AuditLogManagement: React.FC = () => {
           type="button"
           onClick={() => void loadRecords(true)}
           disabled={loading || refreshing}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-prana-sand bg-prana-offwhite px-3 text-sm font-semibold text-prana-earth hover:bg-prana-cream disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-prana-sand bg-prana-offwhite px-4 text-sm font-semibold text-prana-earth hover:bg-prana-cream disabled:cursor-wait disabled:opacity-60"
         >
           <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
           Perbarui
@@ -51,28 +51,28 @@ export const AuditLogManagement: React.FC = () => {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {error}
         </div>
       )}
 
       <div className="overflow-hidden rounded-2xl border border-prana-peach bg-prana-offwhite">
         {loading ? (
-          <p className="px-4 py-8 text-center text-sm text-prana-brown" role="status">
+          <p className="p-6 text-center text-sm text-prana-brown" role="status">
             Memuat activity log…
           </p>
         ) : records.length === 0 ? (
-          <div className="px-4 py-10 text-center">
+          <div className="p-8 text-center">
             <ClipboardList className="mx-auto h-8 w-8 text-prana-brown/70" aria-hidden="true" />
             <p className="mt-2 text-sm text-prana-brown">Belum ada aktivitas tercatat.</p>
           </div>
         ) : (
           <ol className="divide-y divide-prana-sand">
             {records.map((record) => (
-              <li key={record.id} className="grid gap-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
+              <li key={record.id} className="grid gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-prana-espresso">{record.summary}</p>
-                  <p className="mt-1 break-all text-xs text-prana-brown">
+                  <p className="mt-2 break-all text-xs text-prana-brown">
                     {record.action} · {record.entityType} · {record.entityId}
                   </p>
                 </div>

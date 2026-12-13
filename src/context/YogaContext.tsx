@@ -159,6 +159,12 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const lastAdminMembersRefresh = useRef(0);
   const lastAdminTutorsRefresh = useRef(0);
   const lastSessionsRefresh = useRef(0);
+  const isCurrentMemberActive =
+    currentRole !== "member" ||
+    members.some(
+      (member) =>
+        member.id === currentMemberId && member.status === "active" && !member.archivedAt
+    );
 
   // Toasts
   const [toasts, setToasts] = useState<ToastInfo[]>([]);
@@ -390,6 +396,11 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     if (!isAuthenticated || !isLocalDataLoaded) return;
+    if (!isCurrentMemberActive) {
+      setWeeklySchedules([]);
+      setWeeklySchedulesLoading(false);
+      return;
+    }
 
     let active = true;
     const localSchedules = weeklySchedules;
@@ -430,10 +441,15 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       active = false;
     };
-  }, [currentRole, isAuthenticated, isLocalDataLoaded]);
+  }, [currentMemberId, currentRole, isAuthenticated, isCurrentMemberActive, isLocalDataLoaded]);
 
   useEffect(() => {
     if (!isAuthenticated || !isLocalDataLoaded) return;
+    if (!isCurrentMemberActive) {
+      setDailySessions([]);
+      lastSessionsRefresh.current = 0;
+      return;
+    }
 
     let active = true;
     const localSessions = dailySessions;
@@ -476,10 +492,10 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       active = false;
     };
-  }, [currentRole, isAuthenticated, isLocalDataLoaded]);
+  }, [currentMemberId, currentRole, isAuthenticated, isCurrentMemberActive, isLocalDataLoaded]);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || !isCurrentMemberActive) return;
     let active = true;
     let requestPending = false;
 
@@ -521,7 +537,7 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
       window.removeEventListener("focus", refreshIfStale);
       document.removeEventListener("visibilitychange", refreshIfStale);
     };
-  }, [isAuthenticated, currentRole]);
+  }, [currentMemberId, isAuthenticated, currentRole, isCurrentMemberActive]);
 
   useEffect(() => {
     if (!isAuthenticated || currentRole !== "admin") return;
@@ -681,6 +697,11 @@ export const YogaProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const refreshDailySessions = async (): Promise<DailyClassSession[]> => {
+    if (!isCurrentMemberActive) {
+      setDailySessions([]);
+      return [];
+    }
+
     const { fetchSessions } = await import("@/lib/firebase-auth-client");
     const result = await fetchSessions();
     setDailySessions(result.sessions);

@@ -44,7 +44,7 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
       <header className="flex flex-col justify-between gap-4 border-b border-prana-sand pb-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-xl font-semibold text-prana-espresso">Riwayat kehadiran</h2>
-          <p className="mt-1 text-sm text-prana-brown">
+          <p className="mt-2 text-sm text-prana-brown">
             Daftar kelas yang pernah Anda ikuti.
           </p>
         </div>
@@ -52,24 +52,24 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
         <div className="grid grid-cols-3 gap-4 sm:w-auto">
           <div>
             <span className="block text-xs font-medium text-prana-brown">Total hadir</span>
-            <span className="mt-1 block text-base font-semibold tabular-nums text-prana-espresso">
+            <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">
               {totalAttendanceCount}x
             </span>
           </div>
           <div>
             <span className="block text-xs font-medium text-prana-brown">Reguler</span>
-            <span className="mt-1 block text-base font-semibold tabular-nums text-prana-espresso">{regularUsed}</span>
+            <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">{regularUsed}</span>
           </div>
           <div>
             <span className="block text-xs font-medium text-prana-brown">Kompensasi</span>
-            <span className="mt-1 block text-base font-semibold tabular-nums text-prana-espresso">+{compUsed}</span>
+            <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">+{compUsed}</span>
           </div>
         </div>
       </header>
 
-      <section className="grid gap-3 rounded-xl border border-prana-sand bg-white p-4 sm:grid-cols-3">
+      <section className="grid gap-2 rounded-xl border border-prana-sand bg-white p-4 sm:grid-cols-3">
         <div>
-          <label htmlFor="attendance-start-date" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="attendance-start-date" className="mb-2 block text-sm font-medium text-prana-espresso">
             Dari tanggal
           </label>
           <input
@@ -77,11 +77,11 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
             type="date"
             value={startDate}
             onChange={(event) => setStartDate(event.target.value)}
-            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="attendance-end-date" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="attendance-end-date" className="mb-2 block text-sm font-medium text-prana-espresso">
             Sampai tanggal
           </label>
           <input
@@ -89,18 +89,18 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
             type="date"
             value={endDate}
             onChange={(event) => setEndDate(event.target.value)}
-            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="attendance-session-filter" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="attendance-session-filter" className="mb-2 block text-sm font-medium text-prana-espresso">
             Sesi kelas
           </label>
           <select
             id="attendance-session-filter"
             value={sessionFilter}
             onChange={(event) => setSessionFilter(event.target.value as typeof sessionFilter)}
-            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           >
             <option value="all">Semua sesi</option>
             <option value="pagi">Pagi</option>
@@ -117,12 +117,12 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
       {/* Attendance List */}
       <section className="overflow-hidden rounded-xl border border-prana-sand bg-white">
         {error && (
-          <p role="alert" className="border-b border-rose-200 bg-rose-50 px-5 py-3 text-sm text-rose-800">
+          <p role="alert" className="border-b border-rose-200 bg-rose-50 p-6 text-sm text-rose-800">
             Riwayat kehadiran gagal diperbarui: {error}
           </p>
         )}
         {unavailableHistoryCount > 0 && (
-          <p className="border-b border-prana-sand bg-prana-cream px-5 py-4 text-sm text-prana-brown">
+          <p className="border-b border-prana-sand bg-prana-cream p-6 text-sm text-prana-brown">
             Ada {unavailableHistoryCount} absensi sebelumnya yang tercatat, tetapi tanggal dan kelasnya
             tidak tersedia pada data lama.
           </p>
@@ -162,21 +162,21 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
               return (
                 <div
                   key={record.id}
-                  className="flex flex-col justify-between gap-4 px-4 py-4 transition-colors hover:bg-prana-cream/50 sm:flex-row sm:items-center sm:px-5"
+                  className="flex flex-col justify-between gap-4 p-4 transition-colors hover:bg-prana-cream/50 sm:flex-row sm:items-center sm:px-6"
                 >
                   <div className="flex items-start gap-4">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-prana-earth" aria-hidden="true" />
+                    <CheckCircle2 className="mt-2 h-5 w-5 shrink-0 text-prana-earth" aria-hidden="true" />
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="text-sm font-semibold text-prana-espresso">
                           {record.className}
                         </h4>
-                        <span className="rounded-md bg-prana-cream px-2 py-1 text-xs font-medium capitalize text-prana-earth">
+                        <span className="rounded-md bg-prana-cream p-2 text-xs font-medium capitalize text-prana-earth">
                           Sesi {record.sessionType}
                         </span>
                       </div>
-                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-prana-brown">
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-prana-brown">
                         <span>Instruktur: <strong>{record.tutorName}</strong></span>
                         <span>Tanggal: <strong>{formattedDate}</strong></span>
                         <span>Waktu Scan: <strong>Pukul {formattedTime}</strong></span>
@@ -186,7 +186,7 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
 
                   <div className="shrink-0 text-left sm:self-center sm:text-right">
                     <span
-                      className={`inline-block rounded-md px-2 py-1 text-xs font-semibold ${
+                      className={`inline-block rounded-md p-2 text-xs font-semibold ${
                         record.quotaTypeUsed === "reguler"
                           ? "bg-prana-cream text-prana-earth border border-prana-sand"
                           : "bg-prana-cream text-prana-espresso border border-amber-200"
@@ -194,7 +194,7 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
                     >
                       -1 Kuota {record.quotaTypeUsed.toUpperCase()}
                     </span>
-                    <div className="mt-1 text-xs text-prana-brown">
+                    <div className="mt-2 text-xs text-prana-brown">
                       {record.verifiedBy === "qr_scanner"
                         ? "Terverifikasi QR Kamera"
                         : "Bantuan Manual"}
@@ -205,7 +205,7 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
             })}
           </div>
         ) : myAttendances.length > 0 ? (
-          <p className="px-5 py-10 text-center text-sm text-prana-brown">
+          <p className="p-8 text-center text-sm text-prana-brown">
             Tidak ada kehadiran yang cocok dengan filter.
           </p>
         ) : null}

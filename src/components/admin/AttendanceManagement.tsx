@@ -156,12 +156,12 @@ export const AttendanceManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header */}
-    <header className="flex flex-col gap-3 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="flex flex-col gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
         <h2 className="text-xl font-semibold text-prana-espresso">Rekap absensi</h2>
-        <p className="mt-1 text-sm text-prana-brown">
+        <p className="mt-2 text-sm text-prana-brown">
           Tinjau kehadiran dan catat absensi manual bila diperlukan.
           </p>
         </div>
@@ -176,40 +176,40 @@ export const AttendanceManagement: React.FC = () => {
     </header>
 
       {reportError && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {reportError}
         </div>
       )}
       {reportTruncated && (
-        <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           Hasil dibatasi hingga 5.000 catatan. Persempit rentang tanggal untuk melihat laporan lengkap.
         </p>
       )}
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Ringkasan laporan">
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Ringkasan laporan">
         <div className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Total kehadiran</p>
-          <p className="mt-1 text-xl font-bold tabular-nums text-prana-espresso">{filteredAttendance.length}</p>
+          <p className="mt-2 text-xl font-bold tabular-nums text-prana-espresso">{filteredAttendance.length}</p>
         </div>
         <div className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Kuota reguler</p>
-          <p className="mt-1 text-xl font-bold tabular-nums text-prana-espresso">{regularAttendanceCount}</p>
+          <p className="mt-2 text-xl font-bold tabular-nums text-prana-espresso">{regularAttendanceCount}</p>
         </div>
         <div className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Kompensasi terpakai</p>
-          <p className="mt-1 text-xl font-bold tabular-nums text-prana-espresso">{compensationAttendanceCount}</p>
+          <p className="mt-2 text-xl font-bold tabular-nums text-prana-espresso">{compensationAttendanceCount}</p>
         </div>
         <div className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Sesi pada laporan</p>
-          <p className="mt-1 text-xl font-bold tabular-nums text-prana-espresso">
+          <p className="mt-2 text-xl font-bold tabular-nums text-prana-espresso">
             {new Set(filteredAttendance.map((record) => record.sessionId)).size}
           </p>
         </div>
       </section>
 
       {/* Real-time Session Capacity Monitoring Cards */}
-      <section className="rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
-        <h3 className="mb-3 text-base font-semibold text-prana-espresso">
+      <section className="rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
+        <h3 className="mb-2 text-base font-semibold text-prana-espresso">
           Peserta per sesi
         </h3>
 
@@ -224,7 +224,7 @@ export const AttendanceManagement: React.FC = () => {
                 key={session.id}
                 onClick={() => setSelectedSessionFilter(session.id)}
                 aria-pressed={selectedSessionFilter === session.id}
-                className={`w-full rounded-lg border p-3 text-left transition-colors ${
+                className={`w-full rounded-lg border p-4 text-left transition-colors ${
                   selectedSessionFilter === session.id
                     ? "border-prana-earth bg-prana-cream"
                     : "border-prana-sand bg-white hover:bg-prana-cream"
@@ -234,7 +234,7 @@ export const AttendanceManagement: React.FC = () => {
                   <span className="truncate text-sm font-semibold text-prana-espresso">{session.className}</span>
                   <span className="shrink-0 text-sm capitalize text-prana-brown">{session.sessionType}</span>
                 </div>
-                <div className="mt-1 text-sm text-prana-brown">
+                <div className="mt-2 text-sm text-prana-brown">
                   {session.dayOfWeek}, {session.date}
                 </div>
                 <div className="mt-2 text-sm font-medium text-prana-earth">
@@ -247,7 +247,7 @@ export const AttendanceManagement: React.FC = () => {
       </section>
 
       {/* Filter and Search Bar */}
-      <div className="bg-prana-offwhite p-4 rounded-2xl border border-prana-peach shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-prana-offwhite p-4 rounded-2xl border border-prana-peach shadow-sm flex flex-col sm:flex-row items-center justify-between gap-2">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-prana-brown/70" />
           <input
@@ -268,7 +268,7 @@ export const AttendanceManagement: React.FC = () => {
             id="attendance-session-filter"
             value={selectedSessionFilter}
             onChange={(e) => setSelectedSessionFilter(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl bg-prana-cream border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown w-full sm:w-auto"
+            className="text-xs p-4 rounded-xl bg-prana-cream border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown w-full sm:w-auto"
           >
             <option value="all">Semua Sesi Kelas ({attendanceRecords.length} Kehadiran)</option>
             {dailySessions.map((s) => (
@@ -280,9 +280,9 @@ export const AttendanceManagement: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid gap-3 rounded-2xl border border-prana-peach bg-prana-offwhite p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <div className="grid gap-2 rounded-2xl border border-prana-peach bg-prana-offwhite p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <div>
-          <label htmlFor="attendance-start-date" className="mb-1 block text-sm font-semibold text-prana-earth">
+          <label htmlFor="attendance-start-date" className="mb-2 block text-sm font-semibold text-prana-earth">
             Dari tanggal
           </label>
           <input
@@ -291,11 +291,11 @@ export const AttendanceManagement: React.FC = () => {
             value={startDate}
             max={endDate}
             onChange={(event) => setStartDate(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-3 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-4 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="attendance-end-date" className="mb-1 block text-sm font-semibold text-prana-earth">
+          <label htmlFor="attendance-end-date" className="mb-2 block text-sm font-semibold text-prana-earth">
             Sampai tanggal
           </label>
           <input
@@ -304,7 +304,7 @@ export const AttendanceManagement: React.FC = () => {
             value={endDate}
             min={startDate}
             onChange={(event) => setEndDate(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-3 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-4 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <button
@@ -325,7 +325,7 @@ export const AttendanceManagement: React.FC = () => {
       )}
 
       {/* Mobile Attendance Log Cards (sm:hidden) */}
-      <div className="sm:hidden space-y-2.5">
+      <div className="sm:hidden space-y-2">
         {filteredAttendance.length === 0 ? (
           <div className="bg-prana-offwhite p-6 rounded-2xl border border-prana-sand text-center text-prana-brown/70 text-xs">
             {isLoadingReport ? "Memuat kehadiran…" : "Belum ada data kehadiran pada filter ini."}
@@ -334,7 +334,7 @@ export const AttendanceManagement: React.FC = () => {
           filteredAttendance.map((record) => (
             <div
               key={record.id}
-              className="bg-prana-offwhite p-3.5 rounded-2xl border border-prana-peach shadow-xs space-y-2 text-xs"
+              className="bg-prana-offwhite p-4 rounded-2xl border border-prana-peach shadow-xs space-y-2 text-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -342,7 +342,7 @@ export const AttendanceManagement: React.FC = () => {
                   <div className="text-[11px] text-prana-brown font-medium">{record.className}</div>
                 </div>
                 <span
-                  className={`inline-block font-mono font-bold text-[10px] px-2 py-0.5 rounded-md ${
+                  className={`inline-block font-mono font-bold text-[10px] p-2 rounded-md ${
                     record.quotaTypeUsed === "reguler"
                       ? "bg-prana-sand/60 text-prana-teal"
                       : "bg-amber-100 text-prana-earth"
@@ -367,12 +367,12 @@ export const AttendanceManagement: React.FC = () => {
           <table className="w-full text-left text-xs text-prana-brown">
             <thead className="bg-prana-cream/80 text-prana-earth font-semibold uppercase tracking-wider border-b border-prana-peach">
               <tr>
-                <th className="py-3.5 px-4">Nama Member</th>
-                <th className="py-3.5 px-4">Kelas & Sesi</th>
-                <th className="py-3.5 px-4">Instruktur</th>
-                <th className="py-3.5 px-4">Tanggal & Waktu Absen</th>
-                <th className="py-3.5 px-4 text-center">Kuota Terpotong</th>
-                <th className="py-3.5 px-4 text-right">Metode Verifikasi</th>
+                <th className="p-4">Nama Member</th>
+                <th className="p-4">Kelas & Sesi</th>
+                <th className="p-4">Instruktur</th>
+                <th className="p-4">Tanggal & Waktu Absen</th>
+                <th className="p-4 text-center">Kuota Terpotong</th>
+                <th className="p-4 text-right">Metode Verifikasi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">
@@ -386,17 +386,17 @@ export const AttendanceManagement: React.FC = () => {
                 filteredAttendance.map((record) => (
                   <tr key={record.id} className="hover:bg-prana-cream/60 transition-colors">
                     {/* Member */}
-                    <td className="py-3.5 px-4">
+                    <td className="p-4">
                       <div className="font-semibold text-prana-espresso text-sm">{record.memberName}</div>
                       <div className="text-[11px] text-prana-brown/70 font-mono">{record.memberEmail}</div>
                     </td>
 
                     {/* Class & Session */}
-                    <td className="py-3.5 px-4">
+                    <td className="p-4">
                       <div className="font-medium text-prana-espresso">{record.className}</div>
-                      <div className="flex items-center gap-1.5 mt-0.5">
+                      <div className="flex items-center gap-2 mt-2">
                         <span
-                          className={`text-[9px] font-bold uppercase px-1.5 py-0.2 rounded ${
+                          className={`text-[9px] font-bold uppercase p-2 rounded ${
                             record.sessionType === "pagi"
                               ? "bg-amber-100 text-prana-earth"
                               : "bg-indigo-100 text-indigo-800"
@@ -408,10 +408,10 @@ export const AttendanceManagement: React.FC = () => {
                     </td>
 
                     {/* Tutor */}
-                    <td className="py-3.5 px-4 font-medium text-prana-earth">{record.tutorName}</td>
+                    <td className="p-4 font-medium text-prana-earth">{record.tutorName}</td>
 
                     {/* Date & Time */}
-                    <td className="py-3.5 px-4">
+                    <td className="p-4">
                       <div className="font-mono text-prana-espresso">{record.sessionDate}</div>
                       <div className="text-[10px] text-prana-brown/70 font-mono">
                         Pukul {new Date(record.checkInTime).toLocaleTimeString("id-ID")}
@@ -419,9 +419,9 @@ export const AttendanceManagement: React.FC = () => {
                     </td>
 
                     {/* Quota Deducted */}
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="p-4 text-center">
                       <span
-                        className={`inline-block font-mono font-bold text-xs px-2.5 py-1 rounded-lg ${
+                        className={`inline-block font-mono font-bold text-xs p-2 rounded-lg ${
                           record.quotaTypeUsed === "reguler"
                             ? "bg-prana-sand/60 text-prana-teal border border-prana-sand"
                             : "bg-amber-100 text-prana-earth border border-amber-200"
@@ -432,8 +432,8 @@ export const AttendanceManagement: React.FC = () => {
                     </td>
 
                     {/* Verification Method */}
-                    <td className="py-3.5 px-4 text-right">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-prana-brown bg-prana-offwhite px-2 py-0.5 rounded-full">
+                    <td className="p-4 text-right">
+                      <span className="inline-flex items-center gap-2 text-[11px] font-medium text-prana-brown bg-prana-offwhite p-2 rounded-full">
                         <ShieldCheck className="w-3.5 h-3.5 text-prana-earth" />
                         {record.verifiedBy === "qr_scanner"
                           ? "Scan QR Kamera"
@@ -461,25 +461,25 @@ export const AttendanceManagement: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-2">
                 <UserCheck className="w-4 h-4" />
                 <span>Bantuan Check-in Manual</span>
               </div>
               <h3 className="text-xl font-bold font-serif">Absensi Manual Member</h3>
-              <p className="text-xs text-prana-sand mt-1">
+              <p className="text-xs text-prana-sand mt-2">
                 Digunakan jika smartphone member lowbat atau mengalami kendala pemindaian QR studio.
               </p>
             </div>
 
             <form onSubmit={handleManualCheckInSubmit} className="p-6 space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Pilih Sesi Kelas
                 </label>
                 <select
                   value={manualSessionId}
                   onChange={(e) => setManualSessionId(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-prana-sand font-medium"
+                  className="w-full p-2 rounded-xl border border-prana-sand font-medium"
                 >
                   {dailySessions
                     .filter((s) => s.status !== "cancelled")
@@ -492,13 +492,13 @@ export const AttendanceManagement: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Pilih Member
                 </label>
                 <select
                   value={manualMemberId}
                   onChange={(e) => setManualMemberId(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-prana-sand font-medium"
+                  className="w-full p-2 rounded-xl border border-prana-sand font-medium"
                 >
                   {members.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -508,7 +508,7 @@ export const AttendanceManagement: React.FC = () => {
                 </select>
               </div>
 
-              <div className="bg-prana-cream p-3 rounded-xl border border-prana-sand text-prana-brown space-y-1">
+              <div className="bg-prana-cream p-4 rounded-xl border border-prana-sand text-prana-brown space-y-2">
                 <span className="font-semibold block text-prana-espresso">Ketentuan Otomatis:</span>
                 <p>• Kuota reguler (10/bulan) akan otomatis terpotong 1.</p>
                 <p>• Jika reguler habis, kuota kompensasi akan otomatis terpotong 1.</p>
@@ -519,13 +519,13 @@ export const AttendanceManagement: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsManualModalOpen(false)}
-                  className="px-4 py-2 font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
+                  className="p-4 font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
+                  className="p-4 font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
                 >
                   Konfirmasi Kehadiran
                 </button>

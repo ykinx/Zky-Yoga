@@ -12,6 +12,12 @@
     --color-primary:  #6C452C;
     --color-accent:   #D7AF72;
     --color-teal:     #4D696A;
+    --space-1:        0.5rem;
+    --space-2:        1rem;
+    --space-3:        1.5rem;
+    --space-4:        2rem;
+    --page-gutter:    var(--space-2);
+    --touch-target:   2.75rem;
   }
 
   body {
@@ -24,9 +30,67 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  @media (max-width: 639px) {
+    button {
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
+    }
+  }
+
   ::selection {
     background-color: #6C452C;
     color: #F4EFEA;
+  }
+}
+
+@layer utilities {
+  .page-gutter {
+    padding-inline: var(--page-gutter);
+  }
+
+  .thumb-target {
+    display: inline-grid;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    place-items: center;
+  }
+
+  .thumb-target::before {
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    content: "";
+    transition: background-color 150ms ease-out;
+  }
+
+  .thumb-target:hover::before,
+  .thumb-target:focus-visible::before {
+    background-color: var(--color-surface);
+  }
+
+  .thumb-target > * {
+    position: relative;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: var(--space-3);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb-target::before {
+    transition: none;
   }
 }
 

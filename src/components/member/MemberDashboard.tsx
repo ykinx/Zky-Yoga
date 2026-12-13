@@ -10,7 +10,16 @@ import { MemberAttendanceHistory } from "@/components/member/MemberAttendanceHis
 import { MemberCompensation } from "@/components/member/MemberCompensation";
 import { AccountSettings } from "@/components/common/AccountSettings";
 import { MemberMembershipActivity } from "@/components/member/MemberMembershipActivity";
-import { User, Award, Calendar, History, Gift, QrCode } from "lucide-react";
+import {
+  User,
+  Award,
+  Calendar,
+  History,
+  Gift,
+  QrCode,
+  Clock3,
+  RefreshCw,
+} from "lucide-react";
 
 export type MemberSubTab =
   | "overview"
@@ -96,6 +105,9 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
     );
   }
 
+  const hasActiveMembership = currentMember.status === "active" && !currentMember.archivedAt;
+  const isPendingActivation = currentMember.status === "inactive";
+
   const myAttendanceRecords = new Map<string, AttendanceRecord>();
   [...attendanceRecords, ...serverAttendanceRecords]
     .filter((record) => record.memberId === currentMember.id)
@@ -106,13 +118,43 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      {!hasActiveMembership && (
+        <section
+          role="status"
+          aria-labelledby="member-activation-title"
+          className="flex flex-col items-start gap-4 rounded-2xl border border-prana-sand bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div className="flex items-start gap-2">
+            <Clock3 aria-hidden="true" className="mt-2 h-5 w-5 shrink-0 text-prana-teal" />
+            <div>
+              <h2 id="member-activation-title" className="font-bold text-prana-espresso">
+                {isPendingActivation ? "Akun menunggu aktivasi Admin" : "Membership belum aktif"}
+              </h2>
+              <p className="mt-2 text-sm leading-5 text-prana-brown">
+                {isPendingActivation
+                  ? "Jadwal kelas dan absensi QR tersedia setelah Admin mengaktifkan akun Anda."
+                  : "Jadwal kelas dan absensi QR hanya tersedia untuk membership aktif. Hubungi Admin studio."}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-prana-sand bg-prana-cream px-4 text-sm font-semibold text-prana-earth transition-colors hover:bg-prana-sand/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal focus-visible:ring-offset-2"
+          >
+            <RefreshCw aria-hidden="true" className="h-4 w-4" />
+            Periksa status
+          </button>
+        </section>
+      )}
+
       <nav
         aria-label="Navigasi member"
-        className="hidden items-center gap-1 overflow-x-auto border-b border-prana-sand pb-2 sm:flex"
+        className="hidden items-center gap-2 overflow-x-auto border-b border-prana-sand pb-2 sm:flex"
       >
         <button
           onClick={() => handleTabClick("overview")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+          className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
             activeTab === "overview"
               ? "bg-prana-cream text-prana-earth"
               : "text-prana-brown hover:bg-prana-cream"
@@ -121,31 +163,35 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
           <Award className="h-4 w-4" aria-hidden="true" />
           <span>Dashboard Saya</span>
         </button>
-        <button
-          onClick={() => handleTabClick("qr_scan")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
-            activeTab === "qr_scan"
-              ? "bg-prana-cream text-prana-earth"
-              : "text-prana-brown hover:bg-prana-cream"
-          }`}
-        >
-          <QrCode className="h-4 w-4" aria-hidden="true" />
-          <span>Absensi QR Code</span>
-        </button>
-        <button
-          onClick={() => handleTabClick("schedule")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
-            activeTab === "schedule"
-              ? "bg-prana-cream text-prana-earth"
-              : "text-prana-brown hover:bg-prana-cream"
-          }`}
-        >
-          <Calendar className="h-4 w-4" aria-hidden="true" />
-          <span>Jadwal Kelas</span>
-        </button>
+        {hasActiveMembership && (
+          <>
+            <button
+              onClick={() => handleTabClick("qr_scan")}
+              className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                activeTab === "qr_scan"
+                  ? "bg-prana-cream text-prana-earth"
+                  : "text-prana-brown hover:bg-prana-cream"
+              }`}
+            >
+              <QrCode className="h-4 w-4" aria-hidden="true" />
+              <span>Absensi QR Code</span>
+            </button>
+            <button
+              onClick={() => handleTabClick("schedule")}
+              className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                activeTab === "schedule"
+                  ? "bg-prana-cream text-prana-earth"
+                  : "text-prana-brown hover:bg-prana-cream"
+              }`}
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Jadwal Kelas</span>
+            </button>
+          </>
+        )}
         <button
           onClick={() => handleTabClick("history")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+          className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
             activeTab === "history"
               ? "bg-prana-cream text-prana-earth"
               : "text-prana-brown hover:bg-prana-cream"
@@ -156,7 +202,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </button>
         <button
           onClick={() => handleTabClick("compensation")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+          className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
             activeTab === "compensation"
               ? "bg-prana-cream text-prana-earth"
               : "text-prana-brown hover:bg-prana-cream"
@@ -167,7 +213,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </button>
         <button
           onClick={() => handleTabClick("profile")}
-          className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+          className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
             activeTab === "profile"
               ? "bg-prana-cream text-prana-earth"
               : "text-prana-brown hover:bg-prana-cream"
@@ -179,18 +225,23 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
       </nav>
 
       {activeTab === "overview" && <MemberMobileHome onTabChange={handleTabClick} />}
-      {activeTab === "qr_scan" && (
-        <div className="mx-auto w-full max-w-7xl">
+      {activeTab === "qr_scan" && hasActiveMembership && (
+        <div className="mx-auto w-full max-w-[1360px]">
           <MemberQrScanner onSuccessCheckIn={() => handleTabClick("history")} />
         </div>
       )}
-      {activeTab === "schedule" && (
-        <div className="mx-auto w-full max-w-7xl">
+      {activeTab === "schedule" && hasActiveMembership && (
+        <div className="mx-auto w-full max-w-[1360px]">
           <MemberSchedule />
         </div>
       )}
+      {!hasActiveMembership && (activeTab === "qr_scan" || activeTab === "schedule") && (
+        <p role="status" className="rounded-xl border border-prana-sand bg-white p-6 text-sm text-prana-brown">
+          Jadwal kelas dan absensi QR tersedia setelah membership diaktifkan oleh Admin.
+        </p>
+      )}
       {activeTab === "history" && (
-        <div className="mx-auto w-full max-w-7xl">
+        <div className="mx-auto w-full max-w-[1360px]">
           <MemberAttendanceHistory
             records={myAttendances}
             totalAttended={currentMember.totalAttended}
@@ -200,13 +251,13 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
       )}
       {activeTab === "compensation" && (
-        <div className="mx-auto w-full max-w-7xl">
+        <div className="mx-auto w-full max-w-[1360px]">
           <MemberCompensation />
         </div>
       )}
 
       {activeTab === "profile" && (
-        <div className="mx-auto w-full max-w-2xl space-y-5">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
           <AccountSettings />
           <MemberMembershipActivity memberId={currentMember.id} />
         </div>

@@ -78,22 +78,22 @@ export const StudioHolidayCalendar: React.FC = () => {
 
   return (
     <section className="space-y-4 rounded-2xl border border-prana-peach bg-prana-offwhite p-4 sm:p-6">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-prana-cream text-prana-earth">
           <CalendarOff className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
           <h3 className="font-serif text-lg font-bold text-prana-espresso">Hari libur studio</h3>
-          <p className="mt-1 text-sm leading-5 text-prana-brown">
+          <p className="mt-2 text-sm leading-5 text-prana-brown">
             Tanggal ini tidak dapat digunakan untuk membuat sesi baru. Sesi yang sudah dibuat tetap ada
             sampai dibatalkan secara manual.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">
+      <form onSubmit={handleSubmit} className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">
         <div>
-          <label htmlFor="holiday-date" className="mb-1 block text-sm font-semibold text-prana-earth">
+          <label htmlFor="holiday-date" className="mb-2 block text-sm font-semibold text-prana-earth">
             Tanggal
           </label>
           <input
@@ -102,11 +102,11 @@ export const StudioHolidayCalendar: React.FC = () => {
             required
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-3 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-4 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="holiday-name" className="mb-1 block text-sm font-semibold text-prana-earth">
+          <label htmlFor="holiday-name" className="mb-2 block text-sm font-semibold text-prana-earth">
             Nama / alasan libur
           </label>
           <input
@@ -117,7 +117,7 @@ export const StudioHolidayCalendar: React.FC = () => {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Contoh: Libur nasional"
-            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-3 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-11 w-full rounded-xl border border-prana-sand bg-prana-offwhite px-4 text-sm text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <button
@@ -131,19 +131,19 @@ export const StudioHolidayCalendar: React.FC = () => {
       </form>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800">
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {error}
         </p>
       )}
 
       <div className="divide-y divide-prana-sand rounded-xl border border-prana-sand">
         {loading ? (
-          <p className="px-4 py-3 text-sm text-prana-brown" role="status">Memuat kalender libur…</p>
+          <p className="p-4 text-sm text-prana-brown" role="status">Memuat kalender libur…</p>
         ) : holidays.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-prana-brown">Belum ada hari libur studio.</p>
+          <p className="p-4 text-sm text-prana-brown">Belum ada hari libur studio.</p>
         ) : (
           holidays.map((holiday) => (
-            <div key={holiday.id} className="flex items-center justify-between gap-3 px-4 py-3">
+            <div key={holiday.id} className="flex items-center justify-between gap-2 p-4">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-prana-espresso">{holiday.name}</p>
                 <p className="text-sm text-prana-brown">{holiday.date}</p>

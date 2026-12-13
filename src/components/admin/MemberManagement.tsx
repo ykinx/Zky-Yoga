@@ -143,11 +143,11 @@ export const MemberManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-col gap-3 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-6">
+      <header className="flex flex-col gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-semibold text-prana-espresso">Manajemen member</h2>
-          <p className="mt-1 text-sm text-prana-brown">
+          <p className="mt-2 text-sm text-prana-brown">
             Kelola profil, status membership, kuota, dan riwayat kehadiran.
           </p>
         </div>
@@ -177,13 +177,13 @@ export const MemberManagement: React.FC = () => {
       </header>
 
       {memberDataError && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {memberDataError}
         </div>
       )}
 
       {/* Filters & Search Bar */}
-      <section className="flex flex-col items-stretch justify-between gap-3 rounded-xl border border-prana-sand bg-white p-4 sm:flex-row sm:items-center">
+      <section className="flex flex-col items-stretch justify-between gap-2 rounded-xl border border-prana-sand bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-prana-brown" aria-hidden="true" />
           <input
@@ -196,7 +196,7 @@ export const MemberManagement: React.FC = () => {
         </div>
 
         {/* Status Filter Tabs */}
-        <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto pb-1 sm:w-auto sm:pb-0">
+        <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto pb-2 sm:w-auto sm:pb-2">
           {[
             { id: "all", label: "Semua" },
             { id: "active", label: "Aktif" },
@@ -207,7 +207,7 @@ export const MemberManagement: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              className={`min-h-11 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`min-h-11 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors ${
                 statusFilter === tab.id
                   ? "bg-prana-earth text-white"
                   : "border border-prana-sand bg-white text-prana-earth hover:bg-prana-cream"
@@ -220,7 +220,7 @@ export const MemberManagement: React.FC = () => {
       </section>
 
       {/* Mobile Card View (sm:hidden) */}
-      <div className="sm:hidden space-y-3">
+      <div className="sm:hidden space-y-2">
         {filteredMembers.length === 0 ? (
           <div className="rounded-xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
             {membersLoading ? "Memuat data member..." : "Tidak ada member yang sesuai dengan pencarian."}
@@ -229,10 +229,10 @@ export const MemberManagement: React.FC = () => {
           filteredMembers.map((member) => (
             <div
               key={member.id}
-              className="space-y-3 rounded-xl border border-prana-sand bg-white p-4"
+              className="space-y-2 rounded-xl border border-prana-sand bg-white p-4"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <img
                     src="/zky-yoga-member-default.png"
                     alt={member.name}
@@ -240,12 +240,12 @@ export const MemberManagement: React.FC = () => {
                   />
                   <div>
                     <h4 className="font-bold text-prana-espresso text-sm">{member.name}</h4>
-                    <div className="mt-1 text-sm text-prana-brown">{member.phone}</div>
+                    <div className="mt-2 text-sm text-prana-brown">{member.phone}</div>
                   </div>
                 </div>
 
                 <span
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold ${
+                  className={`inline-flex items-center gap-2 rounded-md p-2 text-xs font-semibold ${
                     member.archivedAt
                       ? "bg-prana-peach text-prana-earth"
                       : member.status === "active"
@@ -259,7 +259,7 @@ export const MemberManagement: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-1 rounded-lg bg-prana-cream p-3 text-center text-sm">
+              <div className="grid grid-cols-3 gap-2 rounded-lg bg-prana-cream p-4 text-center text-sm">
                 <div>
                   <span className="block text-xs font-medium text-prana-brown">Reguler</span>
                   <span className="font-mono font-bold text-prana-teal">{member.regularQuota} / 10</span>
@@ -274,12 +274,12 @@ export const MemberManagement: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-1 text-sm text-prana-brown">
+              <div className="flex items-center justify-between gap-2 pt-2 text-sm text-prana-brown">
                 <span>Berlaku: <strong className="text-prana-earth font-mono">{member.membershipValidUntil}</strong></span>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2">
                   <button
                     onClick={() => setViewHistoryMember(member)}
-                    className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-prana-earth hover:bg-prana-cream"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium text-prana-earth hover:bg-prana-cream"
                   >
                     <History className="w-3.5 h-3.5" />
                     <span>Riwayat</span>
@@ -288,7 +288,7 @@ export const MemberManagement: React.FC = () => {
                     <button
                       onClick={() => void handleRestoreMember(member)}
                       aria-label={`Pulihkan ${member.name}`}
-                      className="flex min-h-11 items-center gap-1 rounded-lg bg-prana-offwhite px-2 text-prana-earth hover:bg-prana-cream"
+                      className="flex min-h-11 items-center gap-2 rounded-lg bg-prana-offwhite px-2 text-prana-earth hover:bg-prana-cream"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>Pulihkan</span>
@@ -297,7 +297,7 @@ export const MemberManagement: React.FC = () => {
                     <>
                       <button
                         onClick={() => setEditingMember(member)}
-                        className="p-1.5 bg-prana-offwhite hover:bg-prana-peach rounded-lg text-prana-earth font-medium flex items-center gap-1 text-[11px]"
+                        className="p-2 bg-prana-offwhite hover:bg-prana-peach rounded-lg text-prana-earth font-medium flex items-center gap-2 text-[11px]"
                       >
                         <Edit className="w-3.5 h-3.5" />
                         <span>Ubah</span>
@@ -324,14 +324,14 @@ export const MemberManagement: React.FC = () => {
           <table className="w-full text-left text-xs text-prana-brown">
             <thead className="bg-prana-cream/80 text-prana-earth font-semibold uppercase tracking-wider border-b border-prana-peach">
               <tr>
-                <th className="py-3.5 px-4">Member</th>
-                <th className="py-3.5 px-4">Kontak</th>
-                <th className="py-3.5 px-4">Status Membership</th>
-                <th className="py-3.5 px-4">Masa Berlaku</th>
-                <th className="py-3.5 px-4 text-center">Kuota Reguler (10/bln)</th>
-                <th className="py-3.5 px-4 text-center">Kompensasi</th>
-                <th className="py-3.5 px-4 text-center">Total Hadir</th>
-                <th className="py-3.5 px-4 text-right">Aksi</th>
+                <th className="p-4">Member</th>
+                <th className="p-4">Kontak</th>
+                <th className="p-4">Status Membership</th>
+                <th className="p-4">Masa Berlaku</th>
+                <th className="p-4 text-center">Kuota Reguler (10/bln)</th>
+                <th className="p-4 text-center">Kompensasi</th>
+                <th className="p-4 text-center">Total Hadir</th>
+                <th className="p-4 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">
@@ -345,8 +345,8 @@ export const MemberManagement: React.FC = () => {
                 filteredMembers.map((member) => (
                   <tr key={member.id} className="hover:bg-prana-cream/60 transition-colors">
                     {/* Member Info */}
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-3">
+                    <td className="p-4">
+                      <div className="flex items-center gap-2">
                         <img
                           src="/zky-yoga-member-default.png"
                           alt={member.name}
@@ -362,17 +362,17 @@ export const MemberManagement: React.FC = () => {
                     </td>
 
                     {/* Contact */}
-                    <td className="py-3 px-4">
-                      <div className="space-y-0.5">
+                    <td className="p-4">
+                      <div className="space-y-2">
                         <div className="text-prana-earth font-mono">{member.phone}</div>
                         <div className="text-[11px] text-prana-brown/70">{member.email}</div>
                       </div>
                     </td>
 
                     {/* Status Badges */}
-                    <td className="py-3 px-4">
+                    <td className="p-4">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                        className={`inline-flex items-center gap-2 p-2 rounded-full text-[11px] font-semibold ${
                           member.archivedAt
                             ? "bg-prana-peach text-prana-earth border border-prana-sand"
                             : member.status === "active"
@@ -391,14 +391,14 @@ export const MemberManagement: React.FC = () => {
                     </td>
 
                     {/* Valid Until */}
-                    <td className="py-3 px-4">
+                    <td className="p-4">
                       <div className="font-mono text-prana-espresso">{member.membershipValidUntil}</div>
                     </td>
 
                     {/* Regular Quota (10 per month) */}
-                    <td className="py-3 px-4 text-center">
+                    <td className="p-4 text-center">
                       <span
-                        className={`inline-block font-mono font-bold px-2 py-0.5 rounded-lg text-xs ${
+                        className={`inline-block font-mono font-bold p-2 rounded-lg text-xs ${
                           member.regularQuota > 3
                             ? "bg-prana-cream text-prana-teal border border-prana-sand"
                             : member.regularQuota > 0
@@ -411,9 +411,9 @@ export const MemberManagement: React.FC = () => {
                     </td>
 
                     {/* Compensation Quota */}
-                    <td className="py-3 px-4 text-center">
+                    <td className="p-4 text-center">
                       <span
-                        className={`inline-block font-mono font-semibold px-2 py-0.5 rounded-lg text-xs ${
+                        className={`inline-block font-mono font-semibold p-2 rounded-lg text-xs ${
                           member.compensationQuota > 0
                             ? "bg-amber-100 text-prana-espresso border border-amber-300 font-bold"
                             : "text-prana-brown/70"
@@ -424,16 +424,16 @@ export const MemberManagement: React.FC = () => {
                     </td>
 
                     {/* Total Attended */}
-                    <td className="py-3 px-4 text-center font-mono font-medium text-prana-earth">
+                    <td className="p-4 text-center font-mono font-medium text-prana-earth">
                       {member.totalAttended}x
                     </td>
 
                     {/* Actions */}
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5">
+                    <td className="p-4 text-right">
+                      <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => setViewHistoryMember(member)}
-                          className="p-1.5 hover:bg-prana-offwhite rounded-lg text-prana-brown transition-colors"
+                          className="p-2 hover:bg-prana-offwhite rounded-lg text-prana-brown transition-colors"
                           title="Lihat Riwayat Kehadiran Member"
                         >
                           <History className="w-4 h-4 text-sky-700" />
@@ -441,7 +441,7 @@ export const MemberManagement: React.FC = () => {
                         {member.archivedAt ? (
                           <button
                             onClick={() => void handleRestoreMember(member)}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-prana-earth hover:bg-prana-cream"
+                            className="inline-flex items-center gap-2 rounded-lg p-2 text-prana-earth hover:bg-prana-cream"
                             title="Pulihkan member"
                             aria-label={`Pulihkan ${member.name}`}
                           >
@@ -452,7 +452,7 @@ export const MemberManagement: React.FC = () => {
                           <>
                             <button
                               onClick={() => setEditingMember(member)}
-                              className="p-1.5 hover:bg-prana-offwhite rounded-lg text-prana-brown transition-colors"
+                              className="p-2 hover:bg-prana-offwhite rounded-lg text-prana-brown transition-colors"
                               title="Ubah Data Member"
                               aria-label={`Ubah data ${member.name}`}
                             >
@@ -460,7 +460,7 @@ export const MemberManagement: React.FC = () => {
                             </button>
                             <button
                               onClick={() => setArchivingMember(member)}
-                              className="p-1.5 hover:bg-prana-cream rounded-lg text-prana-earth transition-colors"
+                              className="p-2 hover:bg-prana-cream rounded-lg text-prana-earth transition-colors"
                               title="Arsipkan Member"
                               aria-label={`Arsipkan ${member.name}`}
                             >
@@ -489,7 +489,7 @@ export const MemberManagement: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-2">
                 <UserPlus className="w-4 h-4" />
                 <span>Pendaftaran Member Baru</span>
               </div>
@@ -498,7 +498,7 @@ export const MemberManagement: React.FC = () => {
 
             <form onSubmit={handleCreateMember} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Nama Lengkap <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -507,13 +507,13 @@ export const MemberManagement: React.FC = () => {
                   placeholder="e.g. Dian Sastrowardoyo"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                  className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Email <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -522,11 +522,11 @@ export const MemberManagement: React.FC = () => {
                     placeholder="nama@email.com"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Nomor WhatsApp <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -535,14 +535,14 @@ export const MemberManagement: React.FC = () => {
                     placeholder="0812-xxxx-xxxx"
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Kuota Awal Kelas
                   </label>
                   <input
@@ -551,18 +551,18 @@ export const MemberManagement: React.FC = () => {
                     max={30}
                     value={newQuota}
                     onChange={(e) => setNewQuota(Number(e.target.value))}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-mono"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-mono"
                   />
                   <span className="text-[10px] text-prana-brown/70">Standar 10 kelas / bulan</span>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Masa Berlaku
                   </label>
                   <select
                     value={newValidMonths}
                     onChange={(e) => setNewValidMonths(Number(e.target.value))}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                   >
                     <option value={1}>1 Bulan</option>
                     <option value={3}>3 Bulan</option>
@@ -573,7 +573,7 @@ export const MemberManagement: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Catatan Khusus (Opsional)
                 </label>
                 <textarea
@@ -581,21 +581,21 @@ export const MemberManagement: React.FC = () => {
                   placeholder="Kondisi kesehatan, preferensi kelas, dll..."
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                  className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
+              <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
+                  className="p-4 text-xs font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
+                  className="p-4 text-xs font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
                 >
                   Simpan Member
                 </button>
@@ -616,7 +616,7 @@ export const MemberManagement: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-2">
                 <Edit className="w-4 h-4" />
                 <span>Ubah Data & Status Member</span>
               </div>
@@ -625,7 +625,7 @@ export const MemberManagement: React.FC = () => {
 
             <form onSubmit={handleUpdateMember} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Nama Member
                 </label>
                 <input
@@ -633,13 +633,13 @@ export const MemberManagement: React.FC = () => {
                   required
                   value={editingMember.name}
                   onChange={(e) => setEditingMember({ ...editingMember, name: e.target.value })}
-                  className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                  className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Email
                   </label>
                   <input
@@ -647,11 +647,11 @@ export const MemberManagement: React.FC = () => {
                     required
                     value={editingMember.email}
                     onChange={(e) => setEditingMember({ ...editingMember, email: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Nomor WhatsApp
                   </label>
                   <input
@@ -659,14 +659,14 @@ export const MemberManagement: React.FC = () => {
                     required
                     value={editingMember.phone}
                     onChange={(e) => setEditingMember({ ...editingMember, phone: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Status Member
                   </label>
                   <select
@@ -674,7 +674,7 @@ export const MemberManagement: React.FC = () => {
                     onChange={(e) =>
                       setEditingMember({ ...editingMember, status: e.target.value as MemberStatus })
                     }
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-semibold"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-semibold"
                   >
                     <option value="active">Aktif</option>
                     <option value="inactive">Non-aktif / Suspended</option>
@@ -682,7 +682,7 @@ export const MemberManagement: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Masa Berlaku (YYYY-MM-DD)
                   </label>
                   <input
@@ -691,34 +691,34 @@ export const MemberManagement: React.FC = () => {
                     onChange={(e) =>
                       setEditingMember({ ...editingMember, membershipValidUntil: e.target.value })
                     }
-                    className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-mono"
+                    className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Catatan Khusus
                 </label>
                 <textarea
                   rows={2}
                   value={editingMember.notes || ""}
                   onChange={(e) => setEditingMember({ ...editingMember, notes: e.target.value })}
-                  className="w-full text-xs p-2.5 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
+                  className="w-full text-xs p-2 rounded-xl border border-prana-sand focus:outline-none focus:ring-2 focus:ring-prana-brown"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
+              <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingMember(null)}
-                  className="px-4 py-2 text-xs font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
+                  className="p-4 text-xs font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
+                  className="p-4 text-xs font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
                 >
                   Perbarui Data
                 </button>
@@ -739,18 +739,18 @@ export const MemberManagement: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-2">
                 <History className="w-4 h-4" />
                 <span>Riwayat Kehadiran & Pemotongan Kuota</span>
               </div>
               <h3 className="text-xl font-bold font-serif">{viewHistoryMember.name}</h3>
-              <p className="text-xs text-sky-200 mt-1">
+              <p className="text-xs text-sky-200 mt-2">
                 Total Kehadiran: {viewHistoryMember.totalAttended} kelas • Sisa Kuota Reguler:{" "}
                 {viewHistoryMember.regularQuota} • Kompensasi: +{viewHistoryMember.compensationQuota}
               </p>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-3">
+            <div className="p-6 overflow-y-auto space-y-2">
               {attendanceRecords.filter((a) => a.memberId === viewHistoryMember.id).length === 0 ? (
                 <div className="py-12 text-center text-prana-brown/70 text-xs">
                   Belum ada catatan kehadiran untuk member ini.
@@ -761,11 +761,11 @@ export const MemberManagement: React.FC = () => {
                   .map((record) => (
                     <div
                       key={record.id}
-                      className="p-3.5 rounded-2xl bg-prana-cream border border-prana-sand flex items-center justify-between gap-3 text-xs"
+                      className="p-4 rounded-2xl bg-prana-cream border border-prana-sand flex items-center justify-between gap-2 text-xs"
                     >
                       <div>
                         <div className="font-bold text-prana-espresso">{record.className}</div>
-                        <div className="text-[11px] text-prana-brown mt-0.5 flex items-center gap-3">
+                        <div className="text-[11px] text-prana-brown mt-2 flex items-center gap-2">
                           <span>Instruktur: <strong>{record.tutorName}</strong></span>
                           <span>Tanggal: <strong>{record.sessionDate}</strong></span>
                           <span>Sesi: <strong>{record.sessionType.toUpperCase()}</strong></span>
@@ -774,7 +774,7 @@ export const MemberManagement: React.FC = () => {
 
                       <div className="text-right">
                         <span
-                          className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                          className={`inline-block p-2 rounded-full text-[11px] font-bold ${
                             record.quotaTypeUsed === "reguler"
                               ? "bg-prana-sand/60 text-prana-teal border border-prana-sand"
                               : "bg-amber-100 text-prana-earth border border-amber-200"
@@ -782,7 +782,7 @@ export const MemberManagement: React.FC = () => {
                         >
                           Pakai Kuota {record.quotaTypeUsed.toUpperCase()}
                         </span>
-                        <div className="text-[10px] text-prana-brown/70 mt-1">
+                        <div className="text-[10px] text-prana-brown/70 mt-2">
                           Waktu Absen: {new Date(record.checkInTime).toLocaleTimeString("id-ID")}
                         </div>
                       </div>
@@ -794,7 +794,7 @@ export const MemberManagement: React.FC = () => {
             <div className="p-4 bg-prana-cream border-t border-prana-sand flex justify-end">
               <button
                 onClick={() => setViewHistoryMember(null)}
-                className="px-4 py-2 bg-prana-peach hover:bg-prana-sand text-prana-earth font-semibold rounded-xl text-xs transition-colors"
+                className="p-4 bg-prana-peach hover:bg-prana-sand text-prana-earth font-semibold rounded-xl text-xs transition-colors"
               >
                 Tutup
               </button>
@@ -810,9 +810,9 @@ export const MemberManagement: React.FC = () => {
             aria-modal="true"
             aria-labelledby="archive-member-title"
             aria-describedby="archive-member-description"
-            className="w-full max-w-md rounded-2xl border border-prana-sand bg-prana-offwhite p-5 shadow-2xl sm:p-6"
+            className="w-full max-w-md rounded-2xl border border-prana-sand bg-prana-offwhite p-6 shadow-2xl sm:p-6"
           >
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-2">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-prana-cream text-prana-earth">
                 <Archive className="h-5 w-5" />
               </span>
@@ -820,7 +820,7 @@ export const MemberManagement: React.FC = () => {
                 <h3 id="archive-member-title" className="text-lg font-bold text-prana-espresso">
                   Arsipkan member?
                 </h3>
-                <p id="archive-member-description" className="mt-1 text-sm leading-5 text-prana-brown">
+                <p id="archive-member-description" className="mt-2 text-sm leading-5 text-prana-brown">
                   Akun login <strong className="text-prana-espresso">{archivingMember.name}</strong> akan
                   dinonaktifkan dan disembunyikan dari daftar aktif. Riwayat absensi serta kompensasi
                   tetap tersimpan dan akun dapat dipulihkan dari tab Arsip.

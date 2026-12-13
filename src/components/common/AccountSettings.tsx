@@ -121,23 +121,23 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-5">
+    <div className="mx-auto w-full max-w-2xl space-y-6">
       <header className="border-b border-prana-sand pb-4">
         <h2 className="text-xl font-semibold text-prana-espresso">Pengaturan profil</h2>
-        <p className="mt-1 text-sm text-prana-brown">
+        <p className="mt-2 text-sm text-prana-brown">
           Perbarui informasi akun dan kelola password Anda.
         </p>
       </header>
 
-      <form onSubmit={handleProfileSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+      <form onSubmit={handleProfileSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
         <h3 className="text-base font-semibold text-prana-espresso">Informasi profil</h3>
         {profileError && (
-          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
             {profileError}
           </p>
         )}
         <div>
-          <label htmlFor="account-name" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="account-name" className="mb-2 block text-sm font-medium text-prana-espresso">
             Nama
           </label>
           <input
@@ -148,12 +148,12 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
             maxLength={100}
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         {currentRole !== "admin" && (
           <div>
-            <label htmlFor="account-phone" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="account-phone" className="mb-2 block text-sm font-medium text-prana-espresso">
               Nomor telepon
             </label>
             <input
@@ -163,14 +163,14 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
               maxLength={30}
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
-              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             />
           </div>
         )}
         {currentRole === "tutor" && (
           <>
             <div>
-              <label htmlFor="account-bio" className="mb-1 block text-sm font-medium text-prana-espresso">
+              <label htmlFor="account-bio" className="mb-2 block text-sm font-medium text-prana-espresso">
                 Tentang saya
               </label>
               <textarea
@@ -179,11 +179,11 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
                 rows={3}
                 value={bio}
                 onChange={(event) => setBio(event.target.value)}
-                className="w-full rounded-lg border border-prana-sand bg-white px-3 py-2 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="w-full rounded-lg border border-prana-sand bg-white p-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
             </div>
             <div>
-              <label htmlFor="account-specialties" className="mb-1 block text-sm font-medium text-prana-espresso">
+              <label htmlFor="account-specialties" className="mb-2 block text-sm font-medium text-prana-espresso">
                 Spesialisasi
               </label>
               <input
@@ -192,9 +192,9 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
                 value={specialties}
                 onChange={(event) => setSpecialties(event.target.value)}
                 aria-describedby="specialties-hint"
-                className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
-              <p id="specialties-hint" className="mt-1 text-sm text-prana-brown">
+              <p id="specialties-hint" className="mt-2 text-sm text-prana-brown">
                 Pisahkan setiap spesialisasi dengan koma.
               </p>
             </div>
@@ -209,15 +209,15 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
         </button>
       </form>
 
-      <form onSubmit={handlePasswordSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+      <form onSubmit={handlePasswordSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
         <h3 className="text-base font-semibold text-prana-espresso">Ganti password</h3>
         {passwordError && (
-          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
             {passwordError}
           </p>
         )}
         <div>
-          <label htmlFor="current-password" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="current-password" className="mb-2 block text-sm font-medium text-prana-espresso">
             Password saat ini
           </label>
           <input
@@ -227,11 +227,11 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
             required
             value={currentPassword}
             onChange={(event) => setCurrentPassword(event.target.value)}
-            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="new-password" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="new-password" className="mb-2 block text-sm font-medium text-prana-espresso">
             Password baru
           </label>
           <input
@@ -242,11 +242,11 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
             required
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
-            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <div>
-          <label htmlFor="confirm-password" className="mb-1 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="confirm-password" className="mb-2 block text-sm font-medium text-prana-espresso">
             Konfirmasi password baru
           </label>
           <input
@@ -257,7 +257,7 @@ export const AccountSettings: React.FC<AccountSettingsProps> = ({
             required
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
-            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           />
         </div>
         <button

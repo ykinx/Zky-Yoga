@@ -5,6 +5,7 @@ import {
   getFirebaseAdminFirestore,
 } from "@/lib/firebase-admin";
 import { prepareAuditLog } from "@/lib/firebase-audit";
+import { getFirebaseMemberProfile } from "@/lib/firebase-member-profile";
 import { getFirebaseTutorProfile } from "@/lib/firebase-tutor-profile";
 import type { DayOfWeek, SessionType, WeeklyScheduleTemplate } from "@/types/yoga";
 
@@ -105,6 +106,16 @@ export async function GET(request: Request) {
 
   try {
     const firestore = getFirebaseAdminFirestore();
+    if (user.role === "member") {
+      const member = await getFirebaseMemberProfile(user.uid);
+      if (!member || member.status !== "active" || member.archivedAt) {
+        return NextResponse.json(
+          { error: "Jadwal tersedia setelah membership diaktifkan oleh Admin." },
+          { status: 403 }
+        );
+      }
+    }
+
     const [snapshot, scheduleMetadata] = await Promise.all([
       firestore.collection("schedules").get(),
       firestore.collection("studio_config").doc("schedules").get(),

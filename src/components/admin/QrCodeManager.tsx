@@ -83,7 +83,7 @@ export const QrCodeManager: React.FC = () => {
       <header className="flex flex-col gap-4 border-b border-prana-sand pb-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <h2 className="text-xl font-semibold text-prana-espresso">QR absensi</h2>
-          <p className="mt-1 text-sm leading-5 text-prana-brown">
+          <p className="mt-2 text-sm leading-5 text-prana-brown">
             Setiap sesi memiliki QR tersendiri. Buka absensi saat kelas dimulai dan tutup setelah selesai.
           </p>
         </div>
@@ -100,7 +100,7 @@ export const QrCodeManager: React.FC = () => {
             value={activeTemplateId}
             onChange={(e) => setSelectedTemplateId(e.target.value)}
             disabled={templatesForDate.length === 0}
-            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus:outline-none focus:ring-2 focus:ring-prana-earth disabled:opacity-50"
+            className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus:outline-none focus:ring-2 focus:ring-prana-earth disabled:opacity-50"
           >
             {templatesForDate.length === 0 ? (
               <option value="">Tidak ada kelas di tanggal ini</option>
@@ -142,9 +142,9 @@ export const QrCodeManager: React.FC = () => {
       {/* Grid of Morning vs Afternoon QR Sessions */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Sesi Pagi */}
-        <section className="flex flex-col justify-between rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+        <section className="flex flex-col justify-between rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-prana-peach mb-4">
+            <div className="flex items-center justify-between pb-4 border-b border-prana-peach mb-4">
               <div className="flex items-center gap-2">
                 <Sun className="h-5 w-5 text-prana-earth" aria-hidden="true" />
                 <div>
@@ -159,7 +159,7 @@ export const QrCodeManager: React.FC = () => {
 
               {morningSession && (
                 <span
-                  className={`rounded-md px-2 py-1 text-sm font-medium ${
+                  className={`rounded-md p-2 text-sm font-medium ${
                     morningSession.qrCodeActive
                       ? "bg-prana-sand text-prana-earth border border-prana-sand"
                       : "bg-prana-offwhite text-prana-brown border border-prana-sand"
@@ -172,10 +172,10 @@ export const QrCodeManager: React.FC = () => {
 
             {morningSession ? (
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-prana-sand p-3 text-sm">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-prana-sand p-4 text-sm">
                   <div>
                     <div className="font-bold text-prana-espresso">{morningSession.className}</div>
-                    <div className="mt-1 text-sm text-prana-brown">
+                    <div className="mt-2 text-sm text-prana-brown">
                       Instruktur: {morningSession.tutorName} • {morningSession.room}
                     </div>
                   </div>
@@ -212,7 +212,7 @@ export const QrCodeManager: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-prana-peach flex items-center justify-between gap-2">
               <button
                 onClick={() => regenerateSessionQr(morningSession.id)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-prana-brown hover:text-prana-espresso bg-prana-offwhite hover:bg-prana-peach px-3 py-2 rounded-xl transition-colors"
+                className="flex items-center gap-2 text-xs font-semibold text-prana-brown hover:text-prana-espresso bg-prana-offwhite hover:bg-prana-peach p-4 rounded-xl transition-colors"
                 title="Regenerasi token QR pagi"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export const QrCodeManager: React.FC = () => {
 
               <button
                 onClick={() => toggleSessionQr(morningSession.id)}
-                className={`flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl transition-colors shadow-sm ${
+                className={`flex items-center gap-2 text-xs font-bold p-4 rounded-xl transition-colors shadow-sm ${
                   morningSession.qrCodeActive
                     ? "bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200"
                     : "bg-prana-earth hover:bg-prana-earth text-white"
@@ -235,9 +235,9 @@ export const QrCodeManager: React.FC = () => {
         </section>
 
         {/* Sesi Sore */}
-        <section className="flex flex-col justify-between rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+        <section className="flex flex-col justify-between rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-prana-peach mb-4">
+            <div className="flex items-center justify-between pb-4 border-b border-prana-peach mb-4">
               <div className="flex items-center gap-2">
                 <Moon className="h-5 w-5 text-prana-earth" aria-hidden="true" />
                 <div>
@@ -252,7 +252,7 @@ export const QrCodeManager: React.FC = () => {
 
               {afternoonSession && (
                 <span
-                  className={`rounded-md px-2 py-1 text-sm font-medium ${
+                  className={`rounded-md p-2 text-sm font-medium ${
                     afternoonSession.qrCodeActive
                       ? "bg-prana-sand text-prana-earth border border-prana-sand"
                       : "bg-prana-offwhite text-prana-brown border border-prana-sand"
@@ -265,10 +265,10 @@ export const QrCodeManager: React.FC = () => {
 
             {afternoonSession ? (
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-prana-sand p-3 text-sm">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-prana-sand p-4 text-sm">
                   <div>
                     <div className="font-bold text-prana-espresso">{afternoonSession.className}</div>
-                    <div className="mt-1 text-sm text-prana-brown">
+                    <div className="mt-2 text-sm text-prana-brown">
                       Instruktur: {afternoonSession.tutorName} • {afternoonSession.room}
                     </div>
                   </div>
@@ -305,7 +305,7 @@ export const QrCodeManager: React.FC = () => {
             <div className="mt-6 flex items-center justify-between gap-2 border-t border-prana-sand pt-4">
               <button
                 onClick={() => regenerateSessionQr(afternoonSession.id)}
-                className="flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
                 title="Regenerasi token QR sore"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -314,7 +314,7 @@ export const QrCodeManager: React.FC = () => {
 
               <button
                 onClick={() => toggleSessionQr(afternoonSession.id)}
-                className={`flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                className={`flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
                   afternoonSession.qrCodeActive
                     ? "bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200"
                     : "bg-prana-earth text-white hover:bg-prana-espresso"

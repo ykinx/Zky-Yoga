@@ -100,37 +100,37 @@ export const PaymentManagement: React.FC = () => {
     : payments;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <header className="border-b border-prana-sand pb-4">
         <h2 className="text-xl font-semibold text-prana-espresso">Pembayaran & riwayat membership</h2>
-        <p className="mt-1 text-sm text-prana-brown">
+        <p className="mt-2 text-sm text-prana-brown">
           Catat pembayaran secara manual. Pembayaran ini tidak memproses transaksi online atau memperpanjang membership otomatis.
         </p>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         <section className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Pembayaran tercatat</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-prana-espresso">{payments.length}</p>
+          <p className="mt-2 text-xl font-semibold tabular-nums text-prana-espresso">{payments.length}</p>
         </section>
         <section className="rounded-xl border border-prana-sand bg-white p-4">
           <p className="text-sm text-prana-brown">Jumlah pembayaran</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-prana-espresso">
+          <p className="mt-2 text-xl font-semibold tabular-nums text-prana-espresso">
             {formatCurrency(totalCollected)}
           </p>
         </section>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
         <h3 className="text-base font-semibold text-prana-espresso">Catat pembayaran</h3>
         {error && (
-          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
             {error}
           </p>
         )}
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="payment-member" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="payment-member" className="mb-2 block text-sm font-medium text-prana-espresso">
               Member
             </label>
             <select
@@ -138,7 +138,7 @@ export const PaymentManagement: React.FC = () => {
               required
               value={selectedMemberId}
               onChange={(event) => setSelectedMemberId(event.target.value)}
-              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             >
               <option value="">Pilih member</option>
               {members.map((member) => (
@@ -147,7 +147,7 @@ export const PaymentManagement: React.FC = () => {
             </select>
           </div>
           <div>
-            <label htmlFor="payment-amount" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="payment-amount" className="mb-2 block text-sm font-medium text-prana-espresso">
               Jumlah (rupiah)
             </label>
             <input
@@ -160,11 +160,11 @@ export const PaymentManagement: React.FC = () => {
               required
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
-              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             />
           </div>
           <div>
-            <label htmlFor="payment-date" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="payment-date" className="mb-2 block text-sm font-medium text-prana-espresso">
               Tanggal pembayaran
             </label>
             <input
@@ -173,18 +173,18 @@ export const PaymentManagement: React.FC = () => {
               required
               value={paymentDate}
               onChange={(event) => setPaymentDate(event.target.value)}
-              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="payment-method" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="payment-method" className="mb-2 block text-sm font-medium text-prana-espresso">
               Metode pembayaran
             </label>
             <select
               id="payment-method"
               value={paymentMethod}
               onChange={(event) => setPaymentMethod(event.target.value as PaymentRecord["paymentMethod"])}
-              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="min-h-12 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             >
               <option value="cash">Tunai</option>
               <option value="transfer">Transfer</option>
@@ -192,7 +192,7 @@ export const PaymentManagement: React.FC = () => {
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="payment-notes" className="mb-1 block text-sm font-medium text-prana-espresso">
+            <label htmlFor="payment-notes" className="mb-2 block text-sm font-medium text-prana-espresso">
               Catatan (opsional)
             </label>
             <textarea
@@ -201,7 +201,7 @@ export const PaymentManagement: React.FC = () => {
               rows={2}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
-              className="w-full rounded-lg border border-prana-sand bg-white px-3 py-2 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="w-full rounded-lg border border-prana-sand bg-white p-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             />
           </div>
         </div>
@@ -214,17 +214,17 @@ export const PaymentManagement: React.FC = () => {
         </button>
       </form>
 
-      <section className="space-y-3 rounded-xl border border-prana-sand bg-white p-4 sm:p-5">
+      <section className="space-y-2 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
         <div>
           <h3 className="text-base font-semibold text-prana-espresso">Riwayat transaksi</h3>
-          <label htmlFor="payment-history-member" className="mt-3 block text-sm font-medium text-prana-espresso">
+          <label htmlFor="payment-history-member" className="mt-2 block text-sm font-medium text-prana-espresso">
             Filter member
           </label>
           <select
             id="payment-history-member"
             value={selectedMemberId}
             onChange={(event) => setSelectedMemberId(event.target.value)}
-            className="mt-1 min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso sm:max-w-sm"
+            className="mt-2 min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso sm:max-w-sm"
           >
             <option value="">Semua member</option>
             {members.map((member) => (

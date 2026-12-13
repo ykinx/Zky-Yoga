@@ -4,6 +4,12 @@ import type { Member } from "@/types/yoga";
 import { getFirebaseAdminFirestore } from "@/lib/firebase-admin";
 import { DEFAULT_MEMBER_AVATAR } from "@/lib/member-avatar";
 
+export async function getFirebaseMemberProfile(uid: string): Promise<Member | null> {
+  const snapshot = await getFirebaseAdminFirestore().collection("members").doc(uid).get();
+  if (!snapshot.exists) return null;
+  return { ...snapshot.data(), id: snapshot.id } as Member;
+}
+
 export async function ensureFirebaseMemberProfile(
   uid: string,
   email: string,

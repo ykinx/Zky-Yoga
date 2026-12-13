@@ -6,6 +6,7 @@ import {
   getFirebaseAdminFirestore,
 } from "@/lib/firebase-admin";
 import { prepareAuditLog } from "@/lib/firebase-audit";
+import { getFirebaseMemberProfile } from "@/lib/firebase-member-profile";
 import { getFirebaseTutorProfile } from "@/lib/firebase-tutor-profile";
 import type {
   DailyClassSession,
@@ -199,6 +200,16 @@ export async function GET(request: Request) {
 
   try {
     const firestore = getFirebaseAdminFirestore();
+    if (user.role === "member") {
+      const member = await getFirebaseMemberProfile(user.uid);
+      if (!member || member.status !== "active" || member.archivedAt) {
+        return NextResponse.json(
+          { error: "Absensi dan sesi kelas tersedia setelah membership diaktifkan oleh Admin." },
+          { status: 403 }
+        );
+      }
+    }
+
     const [snapshot, metadata] = await Promise.all([
       firestore.collection("sessions").get(),
       firestore.collection("studio_config").doc("sessions").get(),

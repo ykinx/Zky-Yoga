@@ -31,9 +31,9 @@ export default function AuthShell({
 }) {
   return (
     <main className="min-h-screen bg-prana-offwhite font-auth text-prana-espresso lg:flex">
-      <aside className="relative hidden min-h-screen w-[46%] flex-col overflow-hidden bg-prana-cream px-12 py-10 lg:flex xl:px-16">
+      <aside className="relative hidden min-h-screen w-[46%] flex-col overflow-hidden bg-prana-cream p-12 lg:flex xl:px-16">
         <div className="absolute inset-y-0 right-0 w-2 bg-prana-earth/10" />
-        <Link href="/login" className="relative flex w-fit items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal">
+        <Link href="/login" className="relative flex w-fit items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal">
           <Image
             src="/zky-yoga-logo.png"
             alt=""
@@ -50,7 +50,7 @@ export default function AuthShell({
         </Link>
 
         <div className="relative my-auto max-w-xl py-16">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-prana-teal">
+          <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-prana-teal">
             Temukan ritme Anda
           </p>
           <h1 className="font-display text-6xl font-semibold leading-[0.98] tracking-tight text-prana-earth xl:text-7xl">
@@ -61,7 +61,7 @@ export default function AuthShell({
             tenang.
           </p>
 
-          <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-4">
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-4">
             {studioFeatures.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-2 text-sm font-medium text-prana-espresso">
                 <Icon aria-hidden="true" className="h-4 w-4 text-prana-teal" />
@@ -70,11 +70,11 @@ export default function AuthShell({
             ))}
           </ul>
 
-          <div className="mt-14 border-l-2 border-prana-gold pl-5">
+          <div className="mt-14 border-l-2 border-prana-gold pl-6">
             <p className="font-display text-3xl leading-tight text-prana-earth">
               “Ambil jeda. Hadir untuk diri sendiri.”
             </p>
-            <p className="mt-3 text-xs font-semibold tracking-wide text-prana-brown">
+            <p className="mt-2 text-xs font-semibold tracking-wide text-prana-brown">
               ZKY YOGA STUDIO
             </p>
           </div>
@@ -85,9 +85,9 @@ export default function AuthShell({
         </p>
       </aside>
 
-      <section className="flex min-h-screen flex-1 items-start justify-center px-4 py-6 sm:px-8 sm:py-10 lg:items-center lg:px-12 lg:py-12">
+      <section className="flex min-h-screen flex-1 items-start justify-center p-4 sm:p-10 lg:items-center lg:p-12">
         <div className="w-full max-w-[660px]">
-          <div className="mb-6 flex items-center gap-3 lg:hidden">
+          <div className="mb-6 flex items-center gap-2 lg:hidden">
             <Image
               src="/zky-yoga-logo.png"
               alt=""
@@ -105,7 +105,7 @@ export default function AuthShell({
 
           <nav
             aria-label="Navigasi autentikasi"
-            className="mb-7 grid grid-cols-2 rounded-xl border border-prana-sand bg-prana-cream/70 p-1"
+            className="mb-6 grid grid-cols-2 rounded-xl border border-prana-sand bg-prana-cream/70 p-2"
           >
             {authLinks.map(({ href, label, mode: linkMode, icon: Icon }) => {
               const isActive = mode === linkMode;
@@ -114,7 +114,7 @@ export default function AuthShell({
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal ${
+                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal ${
                     isActive
                       ? "bg-white font-bold text-prana-espresso shadow-sm"
                       : "font-semibold text-prana-brown hover:text-prana-earth"
@@ -131,7 +131,7 @@ export default function AuthShell({
             {children}
           </div>
 
-          <p className="mt-7 text-center text-xs leading-5 text-prana-brown">
+          <p className="mt-6 text-center text-xs leading-5 text-prana-brown">
             Butuh bantuan aktivasi akun? Hubungi Admin studio.
           </p>
         </div>

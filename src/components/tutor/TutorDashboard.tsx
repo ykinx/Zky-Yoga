@@ -339,8 +339,8 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
   }
 
   return (
-    <div className="min-w-0 w-full space-y-5 sm:space-y-6">
-      <section className="relative space-y-3.5 overflow-hidden rounded-3xl border border-[#E8E2D9] bg-gradient-to-br from-[#FDFBF7] via-[#FDFBF7] to-[#F3E5D8] p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:space-y-0 sm:bg-gradient-to-r sm:p-7 sm:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)]">
+    <div className="min-w-0 w-full space-y-6 sm:space-y-6">
+      <section className="relative space-y-4 overflow-hidden rounded-3xl border border-[#E8E2D9] bg-gradient-to-br from-[#FDFBF7] via-[#FDFBF7] to-[#F3E5D8] p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:space-y-2 sm:bg-gradient-to-r sm:p-6 sm:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)]">
         <svg
           className="pointer-events-none absolute -right-3 -top-2 h-36 w-36 text-[#7A593E]/10 sm:right-0 sm:top-0 sm:h-full sm:w-80"
           viewBox="0 0 320 180"
@@ -355,7 +355,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
         </svg>
 
         <div className="relative z-10 flex min-w-0 flex-col gap-4 sm:gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-start gap-4 sm:items-center sm:gap-5">
+          <div className="flex min-w-0 items-start gap-4 sm:items-center sm:gap-6">
             <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#E8E2D9] bg-gradient-to-br from-[#F7EFE6] to-[#EDE3D5] shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:flex sm:h-[74px] sm:w-[74px]">
               {currentTutor.avatarUrl ? (
                 <img
@@ -370,8 +370,8 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
               )}
             </div>
             <div className="min-w-0">
-              <div className="relative z-10 mb-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8CEB7]/80 bg-[#F3E5D8]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#7A593E] sm:px-3 sm:py-1 sm:text-xs">
+              <div className="relative z-10 mb-2 flex flex-wrap items-center gap-2 sm:gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#E8CEB7]/80 bg-[#F3E5D8]/90 p-2 text-[11px] font-semibold text-[#7A593E] sm:p-4 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#634832] sm:hidden" />
                   <Calendar className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
                   {today.toLocaleDateString("id-ID", {
@@ -380,22 +380,22 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                     month: "long",
                   })}
                 </span>
-                <span className="inline-flex rounded-full border border-[#E8E2D9] bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#5A5248] sm:px-3 sm:py-1 sm:text-xs">
+                <span className="inline-flex rounded-full border border-[#E8E2D9] bg-white/90 p-2 text-[11px] font-semibold text-[#5A5248] sm:p-4 sm:text-xs">
                   Portal pengajar
                 </span>
               </div>
               <h1 className="relative z-10 break-words font-heading text-xl font-extrabold leading-snug tracking-tight text-[#2C2621] sm:text-2xl sm:leading-normal lg:text-[26px]">
                 Selamat datang, {tutorName}
               </h1>
-              <p className="relative z-10 mt-0.5 text-xs text-[#6E6559] sm:mt-1.5 sm:text-sm">
+              <p className="relative z-10 mt-2 text-xs text-[#6E6559] sm:mt-2 sm:text-sm">
                 Kelola jadwal mengajar dan pantau kehadiran kelas Anda.
               </p>
             </div>
           </div>
 
-          <div className="relative z-10 grid min-w-0 shrink-0 grid-cols-2 gap-2.5 pt-0.5 sm:gap-4 sm:pt-0 lg:w-auto">
-            <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/95 p-3 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:min-w-[185px] sm:justify-between sm:px-4 sm:py-3.5">
-              <div className="flex min-w-0 items-center gap-3">
+          <div className="relative z-10 grid min-w-0 shrink-0 grid-cols-2 gap-2 pt-2 sm:gap-4 sm:pt-2 lg:w-auto">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/95 p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:min-w-[185px] sm:justify-between sm:p-4">
+              <div className="flex min-w-0 items-center gap-2">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8CEB7]/70 bg-[#F3E5D8]/70 text-[#7A593E]">
                   <Calendar className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -403,12 +403,12 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                   <strong className="block font-heading text-lg leading-none tabular-nums text-[#2C2621] sm:text-xl">
                     {assignedWeeklySchedules.length}
                   </strong>
-                  <span className="mt-1 block truncate text-[11px] font-medium leading-tight text-[#6E6559]">Jadwal Rutin</span>
+                  <span className="mt-2 block truncate text-[11px] font-medium leading-tight text-[#6E6559]">Jadwal Rutin</span>
                 </div>
               </div>
               <span className="hidden h-7 w-7 shrink-0 rounded-full border-[3px] border-[#E5DFD5] border-r-[#476B58] border-b-[#476B58] sm:block" aria-hidden="true" />
             </div>
-            <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/95 p-3 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:min-w-[195px] sm:gap-3 sm:px-4 sm:py-3.5">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/95 p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:min-w-[195px] sm:gap-2 sm:p-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8CEB7]/70 bg-[#F3E5D8]/70 text-[#7A593E]">
                 <QrCode className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -416,7 +416,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 <strong className="block font-heading text-lg leading-none tabular-nums text-[#2C2621] sm:text-xl">
                   {upcomingScheduleEntries.length}
                 </strong>
-                <span className="mt-1 block break-words text-[11px] font-medium leading-tight text-[#6E6559]">Jadwal hari ini &amp; besok</span>
+                <span className="mt-2 block break-words text-[11px] font-medium leading-tight text-[#6E6559]">Jadwal hari ini &amp; besok</span>
               </div>
             </div>
           </div>
@@ -424,7 +424,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
       </section>
 
       {/* Navigation Tabs */}
-      <nav aria-label="Menu utama portal pengajar" className="no-scrollbar hidden items-center gap-2 overflow-x-auto pb-1 sm:flex">
+      <nav aria-label="Menu utama portal pengajar" className="no-scrollbar hidden items-center gap-2 overflow-x-auto pb-2 sm:flex">
         <button
           onClick={() => handleTabClick("jadwal")}
           aria-current={activeTab === "jadwal" ? "page" : undefined}
@@ -484,29 +484,29 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
       {/* TAB 1: Jadwal Mengajar & Pembatalan Kelas */}
       {activeTab === "jadwal" && (
         <div className="grid min-w-0 items-start gap-6 lg:grid-cols-12">
-          <aside className="order-3 min-w-0 space-y-3 bg-transparent p-0 lg:order-2 lg:col-span-4 lg:row-span-2 lg:row-start-1 lg:space-y-4 lg:rounded-3xl lg:border lg:border-[#E8E2D9] lg:bg-[#FDFBF7] lg:p-5 lg:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)]">
-            <div className="flex min-w-0 items-center justify-between gap-3">
+          <aside className="order-3 min-w-0 space-y-2 bg-transparent p-2 lg:order-2 lg:col-span-4 lg:row-span-2 lg:row-start-1 lg:space-y-4 lg:rounded-3xl lg:border lg:border-[#E8E2D9] lg:bg-[#FDFBF7] lg:p-6 lg:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)]">
+            <div className="flex min-w-0 items-center justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="font-heading text-[15px] font-bold text-[#2C2621] lg:text-base">Jadwal rutin yang ditugaskan</h3>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-[#6E6559] lg:text-xs">
+                <p className="mt-2 text-[11px] leading-relaxed text-[#6E6559] lg:text-xs">
                   Semua jadwal mingguan yang diberikan admin untuk Anda.
                 </p>
               </div>
               {!weeklySchedulesLoading && (
-                <span className="shrink-0 pt-0.5 text-xs font-bold text-[#4A433B]">
+                <span className="shrink-0 pt-2 text-xs font-bold text-[#4A433B]">
                   {searchedRoutineSchedules.length} jadwal
                 </span>
               )}
             </div>
 
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 lg:mx-0 lg:flex-wrap lg:gap-1.5 lg:overflow-visible lg:px-0 lg:pb-1">
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-2 lg:flex-wrap lg:gap-2 lg:overflow-visible lg:px-2 lg:pb-2">
               {["all", ...weekdays].map((day) => (
                 <button
                   key={day}
                   type="button"
                   onClick={() => setRoutineDayFilter(day)}
                   aria-pressed={routineDayFilter === day}
-                  className={`min-h-9 shrink-0 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#634832] lg:min-h-11 lg:rounded-xl lg:px-3 ${
+                  className={`min-h-9 shrink-0 rounded-full border px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#634832] lg:min-h-11 lg:rounded-xl lg:px-4 ${
                     routineDayFilter === day
                       ? "border-[#634832] bg-[#634832] text-white"
                       : "border-[#E8E2D9] bg-[#FDFBF7] text-[#4A433B] hover:bg-[#F3E5D8] lg:border-transparent lg:bg-[#F5F0E8]"
@@ -543,37 +543,37 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             </div>}
 
             {weeklySchedulesLoading ? (
-              <p role="status" className="mt-4 rounded-xl bg-prana-cream px-3 py-3 text-sm text-prana-brown">
+              <p role="status" className="mt-4 rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
                 Memuat jadwal Anda…
               </p>
             ) : assignedWeeklySchedules.length === 0 ? (
-              <p className="mt-4 rounded-xl bg-prana-cream px-3 py-3 text-sm text-prana-brown">
+              <p className="mt-4 rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
                 Belum ada jadwal mingguan yang ditugaskan. Hubungi admin untuk menetapkan jadwal Anda.
               </p>
             ) : (
-              <div className="space-y-2.5 lg:max-h-[36rem] lg:overflow-y-auto lg:pr-1">
+              <div className="space-y-2 lg:max-h-[36rem] lg:overflow-y-auto lg:pr-2">
                 {filteredRoutineSchedules.length === 0 ? (
-                  <p className="rounded-xl bg-prana-cream px-3 py-3 text-sm text-prana-brown">
+                  <p className="rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
                     Tidak ada jadwal untuk hari {routineDayFilter}.
                   </p>
                 ) : searchedRoutineSchedules.length === 0 ? (
-                  <p className="rounded-xl bg-prana-cream px-3 py-3 text-sm text-prana-brown">
+                  <p className="rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
                     Tidak ada jadwal yang cocok dengan pencarian.
                   </p>
                 ) : searchedRoutineSchedules.map((schedule) => (
                   <article
                     key={schedule.id}
-                    className="space-y-1.5 rounded-2xl border border-[#E8E2D9] bg-[#F5F0E8]/75 p-3.5 transition-colors hover:border-[#C3D9CE] hover:bg-white"
+                    className="space-y-2 rounded-2xl border border-[#E8E2D9] bg-[#F5F0E8]/75 p-4 transition-colors hover:border-[#C3D9CE] hover:bg-white"
                   >
                     <div className="flex min-w-0 items-start justify-between gap-2">
                       <p className="min-w-0 break-words font-heading text-[13px] font-bold leading-snug text-[#2C2621]">
                         {schedule.className}
                       </p>
-                      <span className="shrink-0 rounded-full bg-[#F3E5D8] px-2.5 py-0.5 font-heading text-[11px] font-semibold capitalize text-[#7A593E]">
+                      <span className="shrink-0 rounded-full bg-[#F3E5D8] p-2 font-heading text-[11px] font-semibold capitalize text-[#7A593E]">
                         {schedule.sessionType}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#5A5248]">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 text-[11px] text-[#5A5248]">
                       <span className="min-w-0">{schedule.dayOfWeek} · {schedule.timeRange}</span>
                       <span className="min-w-0 max-w-[48%] truncate text-right">{schedule.room}</span>
                     </div>
@@ -586,15 +586,15 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             )}
           </aside>
 
-          <section className="order-1 min-w-0 space-y-3 rounded-3xl border border-[#E8E2D9] bg-[#F3E5D8]/60 p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:space-y-4 sm:p-5 lg:order-1 lg:col-span-8 lg:row-start-1">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8CEB7] bg-[#F3E5D8] text-[#7A593E]">
+          <section className="order-1 min-w-0 space-y-2 rounded-3xl border border-[#E8E2D9] bg-[#F3E5D8]/60 p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] sm:space-y-4 sm:p-6 lg:order-1 lg:col-span-8 lg:row-start-1">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2">
+                <span className="mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8CEB7] bg-[#F3E5D8] text-[#7A593E]">
                   <QrCode className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                 <h3 className="font-heading text-base font-bold text-[#2C2621]">QR untuk jadwal hari ini</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#6E6559]">
+                <p className="mt-2 text-xs leading-relaxed text-[#6E6559]">
                   Buat sesi dari jadwal Anda, lalu buka absensi agar member dapat memindai QR.
                 </p>
                 </div>
@@ -602,14 +602,14 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             </div>
 
             {todayTemplates.length === 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/90 px-3.5 py-3.5 sm:px-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8E2D9] bg-[#FDFBF7]/90 p-4 sm:px-4">
                 <span className="text-xs text-[#6E6559]">Tidak ada jadwal mengajar Anda hari ini.</span>
-                <span className="hidden items-center gap-1 rounded-full border border-[#C3D9CE]/70 bg-[#F2F6F4] px-2.5 py-0.5 text-[11px] font-medium text-[#385546] sm:inline-flex">
+                <span className="hidden items-center gap-2 rounded-full border border-[#C3D9CE]/70 bg-[#F2F6F4] p-2 text-[11px] font-medium text-[#385546] sm:inline-flex">
                   Hari Libur Mengajar
                 </span>
               </div>
             ) : templatesToGenerate.length === 0 ? (
-              <p className="mt-4 rounded-xl bg-prana-cream px-3 py-3 text-xs text-prana-earth">
+              <p className="mt-4 rounded-xl bg-prana-cream p-4 text-xs text-prana-earth">
                 Semua sesi dari jadwal hari ini sudah dibuat. Buka absensi QR pada kartu sesi di bawah.
               </p>
             ) : (
@@ -617,13 +617,13 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 {templatesToGenerate.map((template) => (
                   <div
                     key={template.id}
-                    className="flex min-w-0 flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                    className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-4 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-prana-espresso">
                         {template.className}
                       </p>
-                      <p className="mt-0.5 break-words text-xs text-prana-brown">
+                      <p className="mt-2 break-words text-xs text-prana-brown">
                         {template.sessionType} · {template.timeRange} · {template.room}
                       </p>
                     </div>
@@ -631,7 +631,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                       type="button"
                       disabled={generatingTemplateId !== null}
                       onClick={() => void handleGenerateTodaySession(template.id)}
-                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#476B58] px-3.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#385546] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-[#476B58] px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#385546] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <QrCode className="h-4 w-4" />
                       {generatingTemplateId === template.id ? "Membuat..." : "Buat QR"}
@@ -642,13 +642,13 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             )}
           </section>
 
-          <section className="order-2 min-w-0 space-y-2.5 lg:col-span-8 lg:row-start-2 lg:space-y-4">
-            <div className="flex items-end justify-between gap-2 px-0.5">
+          <section className="order-2 min-w-0 space-y-2 lg:col-span-8 lg:row-start-2 lg:space-y-4">
+            <div className="flex items-end justify-between gap-2 px-2">
               <div>
                 <h2 className="font-heading text-lg font-bold text-[#2C2621]">
                   Jadwal mengajar Anda
                 </h2>
-                <p className="mt-0.5 text-xs text-[#6E6559]">
+                <p className="mt-2 text-xs text-[#6E6559]">
                   Sesi pagi dan sore yang ditugaskan kepada Anda.
                 </p>
               </div>
@@ -658,7 +658,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             </div>
 
           {upcomingScheduleEntries.length === 0 ? (
-            <p className="rounded-2xl border border-prana-sand bg-white px-4 py-8 text-center text-sm text-prana-brown">
+            <p className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
               Tidak ada jadwal mengajar untuk hari ini atau besok.
             </p>
           ) : (
@@ -675,7 +675,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
               return (
                 <div
                   key={`${date}-${schedule.id}`}
-                  className={`flex flex-col justify-between rounded-3xl border bg-[#FDFBF7] p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] transition-colors sm:p-5 sm:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)] ${
+                  className={`flex flex-col justify-between rounded-3xl border bg-[#FDFBF7] p-4 shadow-[0_2px_12px_-2px_rgba(71,55,38,0.04)] transition-colors sm:p-6 sm:shadow-[0_4px_20px_-4px_rgba(71,55,38,0.05)] ${
                     session?.status === "active"
                       ? "border-[#5C8570]"
                       : isCancelled
@@ -685,10 +685,10 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 >
                   <div>
                     {/* Header */}
-                    <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
                       <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span
-                          className="inline-flex items-center gap-1 rounded-full bg-[#F3E5D8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7A593E]"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#F3E5D8] p-2 text-[10px] font-bold uppercase tracking-wider text-[#7A593E]"
                         >
                           {isMorning ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
                           Sesi {entry.sessionType}
@@ -699,7 +699,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                       </div>
 
                       <span
-                        className={`max-w-full rounded-full px-2.5 py-1 text-[10px] font-bold leading-tight uppercase tracking-wide sm:text-right ${
+                        className={`max-w-full rounded-full p-2 text-[10px] font-bold leading-tight uppercase tracking-wide sm:text-right ${
                           session?.status === "active"
                             ? "border border-[#C3D9CE] bg-[#F2F6F4] text-[#385546]"
                             : isCancelled
@@ -725,7 +725,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                     </h3>
 
                     {/* Details */}
-                    <div className="mt-3 space-y-2 text-sm text-prana-brown">
+                    <div className="mt-2 space-y-2 text-sm text-prana-brown">
                       <div className="flex items-center gap-2">
                         <Clock className="h-4 w-4 text-prana-brown/70" />
                         <span className="font-mono text-prana-earth font-medium">
@@ -757,22 +757,22 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
 
                     {/* Cancellation reason if any */}
                     {isCancelled && (
-                      <div className="mt-3 p-3 bg-rose-100/70 rounded-xl text-xs text-rose-800">
-                        <div className="font-bold mb-0.5">Alasan Pembatalan:</div>
+                      <div className="mt-2 p-4 bg-rose-100/70 rounded-xl text-xs text-rose-800">
+                        <div className="font-bold mb-2">Alasan Pembatalan:</div>
                         <p className="text-[11px] leading-relaxed">{session?.cancelReason}</p>
                       </div>
                     )}
                   </div>
 
                   {/* Actions for Tutor */}
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E8E2D9] pt-3">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E8E2D9] pt-4">
                     {isCancelled ? (
                       <div className="text-xs text-[#6E6559]">Kelas sudah dibatalkan</div>
                     ) : canManageSession && session ? (
                       <>
                         <button
                           onClick={() => toggleSessionQr(session.id)}
-                          className={`min-h-10 flex-1 rounded-xl px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] ${
+                          className={`min-h-10 flex-1 rounded-xl px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] ${
                             session.qrCodeActive
                               ? "border border-[#E8E2D9] bg-[#F5F0E8] text-[#6E6559] hover:bg-[#F3E5D8]"
                               : "bg-[#476B58] text-white hover:bg-[#385546]"
@@ -791,7 +791,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
 
                         <button
                           onClick={() => setCancelModalSession(session)}
-                          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
                           title="Batalkan Kelas Ini"
                         >
                           <Ban className="w-3.5 h-3.5" />
@@ -817,9 +817,9 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
 
       {/* TAB 2: Daftar Kehadiran & Monitor Peserta Kelas Live */}
       {activeTab === "absensi" && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Left Col: Pilih Sesi */}
-          <section className="space-y-4 rounded-3xl border border-prana-sand bg-white p-4 sm:p-5">
+          <section className="space-y-4 rounded-3xl border border-prana-sand bg-white p-4 sm:p-6">
             <h3 className="text-lg font-semibold text-prana-espresso">
               Pilih Sesi yang Diajar
             </h3>
@@ -835,16 +835,16 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                   <button
                     key={session.id}
                     onClick={() => setSelectedSessionForAttendance(session.id)}
-                    className={`w-full rounded-2xl border p-3.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                    className={`w-full rounded-2xl border p-4 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
                       isSelected
                         ? "border-prana-teal bg-prana-cream"
                         : "border-prana-sand bg-white hover:bg-prana-offwhite"
                     }`}
                   >
-                    <div className="mb-1 flex min-w-0 flex-wrap items-center justify-between gap-1">
+                    <div className="mb-2 flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <span className="min-w-0 break-words font-bold text-prana-espresso">{session.className}</span>
                       <span
-                        className="rounded-md bg-prana-cream px-2 py-1 text-[11px] font-bold uppercase text-prana-earth"
+                        className="rounded-md bg-prana-cream p-2 text-[11px] font-bold uppercase text-prana-earth"
                       >
                         {session.sessionType}
                       </span>
@@ -865,21 +865,21 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
           </section>
 
           {/* Right 2 Cols: Daftar Peserta & Bantuan Absensi */}
-          <section className="flex flex-col justify-between rounded-3xl border border-prana-sand bg-white p-4 sm:p-5 lg:col-span-2">
+          <section className="flex flex-col justify-between rounded-3xl border border-prana-sand bg-white p-4 sm:p-6 lg:col-span-2">
             <div>
-              <div className="mb-4 flex flex-col items-start gap-2 border-b border-prana-sand pb-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mb-4 flex flex-col items-start gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <h3 className="break-words text-lg font-semibold text-prana-espresso">
                     Daftar Member yang Melakukan Absensi
                   </h3>
-                  <p className="mt-1 text-sm text-prana-brown">
+                  <p className="mt-2 text-sm text-prana-brown">
                     Sesi: <strong>{selectedSessionData?.className}</strong> (
                     {selectedSessionData?.dayOfWeek}, {selectedSessionData?.timeRange})
                   </p>
                 </div>
                 <span
                   aria-live="polite"
-                  className="shrink-0 rounded-full border border-prana-sand bg-prana-cream px-3 py-1.5 text-xs font-semibold text-prana-earth"
+                  className="shrink-0 rounded-full border border-prana-sand bg-prana-cream p-4 text-xs font-semibold text-prana-earth"
                 >
                   {attendeesForSelected.length} Hadir
                 </span>
@@ -887,7 +887,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
 
               {/* Attendee List */}
               {liveAttendanceError && (
-                <p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                <p role="alert" className="mb-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
                   Kehadiran gagal diperbarui: {liveAttendanceError}
                 </p>
               )}
@@ -904,15 +904,15 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                   attendeesForSelected.map((att, idx) => (
                     <div
                       key={att.id}
-                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-2xl border border-prana-sand bg-prana-offwhite p-3 text-sm"
+                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-2xl border border-prana-sand bg-prana-offwhite p-4 text-sm"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-2">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-prana-cream font-mono text-xs font-bold text-prana-earth">
                           {idx + 1}
                         </div>
                         <div className="min-w-0">
                           <div className="break-words font-bold text-prana-espresso">{att.memberName}</div>
-                          <div className="mt-0.5 text-xs text-prana-brown">
+                          <div className="mt-2 text-xs text-prana-brown">
                             Waktu Scan: {new Date(att.checkInTime).toLocaleTimeString("id-ID")}
                           </div>
                         </div>
@@ -920,7 +920,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
 
                       <div className="flex items-center gap-2">
                         <span
-                          className={`rounded-full px-2 py-1 text-[11px] font-bold uppercase ${
+                          className={`rounded-full p-2 text-[11px] font-bold uppercase ${
                             att.quotaTypeUsed === "reguler"
                               ? "bg-prana-cream text-prana-teal"
                               : "bg-prana-sand text-prana-earth"
@@ -928,7 +928,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                         >
                           -{att.quotaTypeUsed}
                         </span>
-                        <span className="flex items-center gap-1 text-xs font-semibold text-prana-earth">
+                        <span className="flex items-center gap-2 text-xs font-semibold text-prana-earth">
                           <CheckCircle2 className="h-4 w-4" /> Hadir
                         </span>
                       </div>
@@ -942,7 +942,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             {selectedSessionData && selectedSessionData.status !== "cancelled" && (
               <form
                 onSubmit={handleTutorManualCheckIn}
-                className="mt-6 space-y-3 rounded-2xl border border-prana-sand bg-prana-cream p-4"
+                className="mt-6 space-y-2 rounded-2xl border border-prana-sand bg-prana-cream p-4"
               >
                 <div className="flex items-start gap-2 text-sm font-semibold text-prana-espresso">
                   <UserCheck className="h-4 w-4 text-prana-teal" aria-hidden="true" />
@@ -952,7 +952,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                   <select
                     value={selectedMemberToAssist}
                     onChange={(e) => setSelectedMemberToAssist(e.target.value)}
-                    className="min-h-11 flex-1 rounded-xl border border-prana-sand bg-white px-3 text-base"
+                    className="min-h-11 flex-1 rounded-xl border border-prana-sand bg-white px-4 text-base"
                   >
                     <option value="">-- Pilih Member yang Hadir di Studio --</option>
                     {members
@@ -978,25 +978,25 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
       )}
 
       {activeTab === "riwayat" && (
-        <section className="space-y-5">
+        <section className="space-y-6">
           <div>
             <h2 className="text-xl font-semibold text-prana-espresso">
               Riwayat Kehadiran Kelas
             </h2>
-            <p className="mt-1 text-sm text-prana-brown">
+            <p className="mt-2 text-sm text-prana-brown">
               Daftar sesi yang Anda ajar dan member yang hadir.
             </p>
           </div>
 
           {attendanceHistoryError && (
-            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+            <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
               Riwayat gagal dimuat: {attendanceHistoryError}
             </p>
           )}
 
-          <section className="grid gap-3 rounded-2xl border border-prana-sand bg-white p-4 sm:grid-cols-3">
+          <section className="grid gap-2 rounded-2xl border border-prana-sand bg-white p-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="tutor-history-start-date" className="mb-1 block text-sm font-medium text-prana-espresso">
+              <label htmlFor="tutor-history-start-date" className="mb-2 block text-sm font-medium text-prana-espresso">
                 Dari tanggal
               </label>
               <input
@@ -1004,11 +1004,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 type="date"
                 value={historyStartDate}
                 onChange={(event) => setHistoryStartDate(event.target.value)}
-                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
             </div>
             <div>
-              <label htmlFor="tutor-history-end-date" className="mb-1 block text-sm font-medium text-prana-espresso">
+              <label htmlFor="tutor-history-end-date" className="mb-2 block text-sm font-medium text-prana-espresso">
                 Sampai tanggal
               </label>
               <input
@@ -1016,11 +1016,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 type="date"
                 value={historyEndDate}
                 onChange={(event) => setHistoryEndDate(event.target.value)}
-                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
             </div>
             <div>
-              <label htmlFor="tutor-history-search" className="mb-1 block text-sm font-medium text-prana-espresso">
+              <label htmlFor="tutor-history-search" className="mb-2 block text-sm font-medium text-prana-espresso">
                 Cari kelas atau member
               </label>
               <input
@@ -1028,7 +1028,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 type="search"
                 value={historySearch}
                 onChange={(event) => setHistorySearch(event.target.value)}
-                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-3 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+                className="min-h-11 w-full rounded-lg border border-prana-sand bg-white px-4 text-base text-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
               />
             </div>
             {historyStartDate && historyEndDate && historyStartDate > historyEndDate && (
@@ -1039,25 +1039,25 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
           </section>
 
           {isLoadingAttendanceHistory ? (
-            <p role="status" className="rounded-2xl border border-prana-sand bg-white px-4 py-8 text-center text-sm text-prana-brown">
+            <p role="status" className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
               Memuat riwayat kehadiran...
             </p>
           ) : attendanceHistoryEntries.length === 0 && !attendanceHistoryError ? (
-            <p className="rounded-2xl border border-prana-sand bg-white px-4 py-8 text-center text-sm text-prana-brown">
+            <p className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
               Belum ada riwayat sesi mengajar.
             </p>
           ) : filteredAttendanceHistoryEntries.length === 0 && !attendanceHistoryError ? (
-            <p className="rounded-2xl border border-prana-sand bg-white px-4 py-8 text-center text-sm text-prana-brown">
+            <p className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
               Tidak ada sesi yang cocok dengan filter.
             </p>
           ) : (
             <div className="divide-y divide-prana-sand overflow-hidden rounded-3xl border border-prana-sand bg-white">
               {filteredAttendanceHistoryEntries.map(({ session, attendees }) => (
-                <article key={session.id} className="p-4 even:bg-prana-offwhite sm:p-5">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <article key={session.id} className="p-4 even:bg-prana-offwhite sm:p-6">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="text-sm font-bold text-prana-espresso">{session.className}</p>
-                      <p className="mt-1 text-xs text-prana-brown">
+                      <p className="mt-2 text-xs text-prana-brown">
                         {session.dayOfWeek},{" "}
                         {new Date(`${session.date}T12:00:00`).toLocaleDateString("id-ID", {
                           day: "numeric",
@@ -1074,11 +1074,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                   </div>
 
                   {attendees.length > 0 ? (
-                    <ul className="mt-3 divide-y divide-prana-sand/70">
+                    <ul className="mt-2 divide-y divide-prana-sand/70">
                       {attendees.map((attendee) => (
                         <li
                           key={attendee.id}
-                          className="flex items-center justify-between gap-3 py-2 text-sm"
+                          className="flex items-center justify-between gap-2 py-2 text-sm"
                         >
                           <span className="font-medium text-prana-espresso">
                             {attendee.memberName}
@@ -1093,7 +1093,7 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-xs text-prana-brown">Belum ada member yang hadir.</p>
+                    <p className="mt-2 text-xs text-prana-brown">Belum ada member yang hadir.</p>
                   )}
                 </article>
               ))}

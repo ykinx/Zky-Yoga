@@ -41,7 +41,10 @@
 
 ## Spacing, Radius, Shadow
 
-- Spacing: 4px base, 12/16/20/24/32px section rhythm
+- Spacing: 8px base rhythm; 8/16/24px are the core steps, with larger spacing kept to 8px multiples
+- Grouping: 8px within related controls, 24px between sections; keep shared page gutters on one alignment line
+- Surfaces: use equal padding on all four sides; controls may reserve extra space for leading/trailing icons
+- Touch: 28px visual control inside a minimum 44px mobile hit target, with an 8px gap between grouped controls
 - Radius: 12px controls, 24px major surfaces
 - Shadow: minimal, mainly border-defined surfaces instead of diffuse elevation
 
@@ -64,7 +67,9 @@
 - Layout: desktop branding panel alongside a compact form; mobile uses a small wordmark and a single-column form
 - Auth card: large softly rounded surface with a fine warm border, centered title and subtitle, roomy fields, and a separated footer link
 - Signature move: the same branded split shell and segmented route navigation on both authentication pages
-- Components: visible labels, inline password visibility controls, a functional remember-device checkbox, live password strength/match feedback, explicit loading/error/success states, and a working Firebase password reset dialog
+- Components: visible labels, inline password visibility controls, functional remember-device checkbox, Google sign-in option, live password strength/match feedback, explicit loading/error/success states, and a working Firebase password reset dialog
+- Google account policy: verified first-time Google sign-ins are provisioned as inactive Member accounts with generated usernames; existing admin/tutor/member claims are preserved and invalid roles are rejected. Enable the Google provider and authorize the app domain in Firebase Console.
+- Pending activation: Member accounts without active membership see an activation status instead of schedule or QR navigation; schedule and session APIs also reject inactive/archived members.
 - Responsive behavior: forms remain single-column and full-width on narrow screens; registration content can scroll without horizontal overflow
 - Accessibility: route links expose the current page; inputs keep native labels and validation; status messages use live regions; dialog supports Escape and visible focus
 
@@ -92,3 +97,5 @@
 - 2026-12-13: Refined the tutor dashboard from the supplied tutor portal reference while preserving existing YogaContext, QR, attendance, and cancellation behavior.
 - 2026-12-13: Added the supplied login/register direction as a shared responsive auth shell; preserved Firebase sign-in and registration API behavior, and connected the reset-password interaction to Firebase Auth.
 - 2026-12-13: Matched both auth cards to the supplied card reference and connected the remember-device checkbox to Firebase persistence.
+- 2026-12-13: Added verified Google sign-in with server-validated Member provisioning and preserved existing roles.
+- 2026-12-13: Standardized app spacing to an 8px rhythm, aligned shared page gutters, and set mobile button hit targets to at least 44px.

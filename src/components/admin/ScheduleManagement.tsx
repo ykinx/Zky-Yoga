@@ -163,12 +163,12 @@ export const ScheduleManagement: React.FC = () => {
       : classOptions;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header */}
-    <header className="flex flex-col gap-3 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="flex flex-col gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
         <h2 className="text-xl font-semibold text-prana-espresso">Jadwal kelas</h2>
-        <p className="mt-1 text-sm text-prana-brown">
+        <p className="mt-2 text-sm text-prana-brown">
           Atur waktu kelas, instruktur, ruangan, dan kapasitas studio.
           </p>
         </div>
@@ -184,15 +184,15 @@ export const ScheduleManagement: React.FC = () => {
     </header>
 
       {tutorsLoading ? (
-        <p role="status" className="rounded-xl border border-prana-sand bg-prana-cream p-3 text-sm text-prana-brown">
+        <p role="status" className="rounded-xl border border-prana-sand bg-prana-cream p-4 text-sm text-prana-brown">
           Memuat profil tutor…
         </p>
       ) : tutorDataError ? (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {tutorDataError}
         </p>
       ) : !tutorsLoading && activeTutors.length === 0 ? (
-        <p className="rounded-xl border border-prana-sand bg-prana-cream p-3 text-sm text-prana-brown">
+        <p className="rounded-xl border border-prana-sand bg-prana-cream p-4 text-sm text-prana-brown">
           Profil tutor belum ditemukan. Akun tutor harus memiliki dokumen profil di koleksi Firestore{" "}
           <strong>tutors</strong>; role akun saja belum cukup untuk ditampilkan di daftar instruktur.
         </p>
@@ -201,10 +201,10 @@ export const ScheduleManagement: React.FC = () => {
       <StudioHolidayCalendar />
 
       {/* Day Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2">
         <button
           onClick={() => setSelectedDayFilter("all")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+          className={`p-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
             selectedDayFilter === "all"
               ? "bg-prana-espresso text-white"
               : "bg-prana-offwhite text-prana-brown border border-prana-sand hover:bg-prana-offwhite"
@@ -216,7 +216,7 @@ export const ScheduleManagement: React.FC = () => {
           <button
             key={day}
             onClick={() => setSelectedDayFilter(day)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`p-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
               selectedDayFilter === day
                 ? "bg-prana-earth text-white"
                 : "bg-prana-offwhite text-prana-brown border border-prana-sand hover:bg-prana-offwhite"
@@ -240,7 +240,7 @@ export const ScheduleManagement: React.FC = () => {
           return (
             <div
               key={day}
-              className="bg-prana-offwhite rounded-3xl border border-prana-peach p-4 shadow-sm flex flex-col space-y-3"
+              className="bg-prana-offwhite rounded-3xl border border-prana-peach p-4 shadow-sm flex flex-col space-y-2"
             >
               <div className="pb-2 border-b border-prana-peach flex items-center justify-between">
                 <span className="font-serif font-bold text-base text-prana-espresso">{day}</span>
@@ -250,10 +250,10 @@ export const ScheduleManagement: React.FC = () => {
               </div>
 
               {/* Sesi Pagi */}
-              <div className="p-3 rounded-2xl bg-prana-cream/60 border border-amber-200/80 flex flex-col justify-between flex-1">
+              <div className="p-4 rounded-2xl bg-prana-cream/60 border border-amber-200/80 flex flex-col justify-between flex-1">
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-200 text-prana-espresso">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider p-2 rounded-full bg-amber-200 text-prana-espresso">
                       <Sun className="w-3 h-3 text-amber-700" /> Sesi Pagi
                     </span>
                     <span className="text-[11px] font-mono text-prana-brown font-medium">
@@ -266,8 +266,8 @@ export const ScheduleManagement: React.FC = () => {
                       <h4 className="font-bold text-prana-espresso text-xs line-clamp-1">
                         {morningClass.className}
                       </h4>
-                      <div className="mt-1 text-[11px] text-prana-brown space-y-0.5">
-                        <div className="flex items-center gap-1 text-prana-earth font-medium">
+                      <div className="mt-2 text-[11px] text-prana-brown space-y-2">
+                        <div className="flex items-center gap-2 text-prana-earth font-medium">
                           <span>Instruktur:</span>
                           <strong>
                             {tutors.find((t) => t.id === morningClass.tutorId)?.name || "Tutor"}
@@ -284,10 +284,10 @@ export const ScheduleManagement: React.FC = () => {
                 </div>
 
                 {morningClass && (
-                  <div className="mt-3 pt-2 border-t border-amber-200/60 flex items-center justify-end gap-1">
+                  <div className="mt-2 pt-2 border-t border-amber-200/60 flex items-center justify-end gap-2">
                     <button
                       onClick={() => handleOpenEdit(morningClass)}
-                      className="p-1 text-prana-brown hover:text-prana-espresso hover:bg-amber-100 rounded-md"
+                      className="p-2 text-prana-brown hover:text-prana-espresso hover:bg-amber-100 rounded-md"
                       title="Edit Sesi"
                     >
                       <Edit className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ export const ScheduleManagement: React.FC = () => {
                           deleteWeeklySchedule(morningClass.id);
                         }
                       }}
-                      className="p-1 text-prana-brown/70 hover:text-rose-600 hover:bg-rose-50 rounded-md"
+                      className="p-2 text-prana-brown/70 hover:text-rose-600 hover:bg-rose-50 rounded-md"
                       title="Hapus Sesi"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -308,10 +308,10 @@ export const ScheduleManagement: React.FC = () => {
               </div>
 
               {/* Sesi Sore */}
-              <div className="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex flex-col justify-between flex-1">
+              <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex flex-col justify-between flex-1">
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-900">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider p-2 rounded-full bg-indigo-200 text-indigo-900">
                       <Moon className="w-3 h-3 text-indigo-700" /> Sesi Sore
                     </span>
                     <span className="text-[11px] font-mono text-prana-brown font-medium">
@@ -324,8 +324,8 @@ export const ScheduleManagement: React.FC = () => {
                       <h4 className="font-bold text-prana-espresso text-xs line-clamp-1">
                         {afternoonClass.className}
                       </h4>
-                      <div className="mt-1 text-[11px] text-prana-brown space-y-0.5">
-                        <div className="flex items-center gap-1 text-indigo-900 font-medium">
+                      <div className="mt-2 text-[11px] text-prana-brown space-y-2">
+                        <div className="flex items-center gap-2 text-indigo-900 font-medium">
                           <span>Instruktur:</span>
                           <strong>
                             {tutors.find((t) => t.id === afternoonClass.tutorId)?.name || "Tutor"}
@@ -342,10 +342,10 @@ export const ScheduleManagement: React.FC = () => {
                 </div>
 
                 {afternoonClass && (
-                  <div className="mt-3 pt-2 border-t border-indigo-200/60 flex items-center justify-end gap-1">
+                  <div className="mt-2 pt-2 border-t border-indigo-200/60 flex items-center justify-end gap-2">
                     <button
                       onClick={() => handleOpenEdit(afternoonClass)}
-                      className="p-1 text-prana-brown hover:text-prana-espresso hover:bg-indigo-100 rounded-md"
+                      className="p-2 text-prana-brown hover:text-prana-espresso hover:bg-indigo-100 rounded-md"
                       title="Edit Sesi"
                     >
                       <Edit className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export const ScheduleManagement: React.FC = () => {
                           deleteWeeklySchedule(afternoonClass.id);
                         }
                       }}
-                      className="p-1 text-prana-brown/70 hover:text-rose-600 hover:bg-rose-50 rounded-md"
+                      className="p-2 text-prana-brown/70 hover:text-rose-600 hover:bg-rose-50 rounded-md"
                       title="Hapus Sesi"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export const ScheduleManagement: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-prana-gold text-xs font-semibold uppercase tracking-wider mb-2">
                 <Calendar className="w-4 h-4" />
                 <span>Pengaturan Jadwal Studio</span>
               </div>
@@ -391,9 +391,9 @@ export const ScheduleManagement: React.FC = () => {
             </div>
 
             <form onSubmit={handleFormSubmit} className="p-6 space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Hari
                   </label>
                   <select
@@ -403,7 +403,7 @@ export const ScheduleManagement: React.FC = () => {
                       setFormDay(day);
                       setFormClassName(CLASS_OPTIONS[day][formSessionType][0]);
                     }}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand font-semibold"
+                    className="w-full p-2 rounded-xl border border-prana-sand font-semibold"
                   >
                     {DAYS.map((d) => (
                       <option key={d} value={d}>
@@ -413,7 +413,7 @@ export const ScheduleManagement: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Sesi Waktu
                   </label>
                   <select
@@ -425,7 +425,7 @@ export const ScheduleManagement: React.FC = () => {
                       else setFormTimeRange("17:30 - 19:00");
                       setFormClassName(CLASS_OPTIONS[formDay][st][0]);
                     }}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand font-semibold"
+                    className="w-full p-2 rounded-xl border border-prana-sand font-semibold"
                   >
                     <option value="pagi">Sesi Pagi</option>
                     <option value="sore">Sesi Sore</option>
@@ -436,7 +436,7 @@ export const ScheduleManagement: React.FC = () => {
               <div>
                 <label
                   htmlFor="className"
-                  className="block font-semibold text-prana-earth uppercase tracking-wider mb-1"
+                  className="block font-semibold text-prana-earth uppercase tracking-wider mb-2"
                 >
                   Nama Kelas Yoga <span className="text-rose-500">*</span>
                 </label>
@@ -445,7 +445,7 @@ export const ScheduleManagement: React.FC = () => {
                   required
                   value={formClassName}
                   onChange={(e) => setFormClassName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-prana-sand text-prana-espresso"
+                  className="w-full p-2 rounded-xl border border-prana-sand text-prana-espresso"
                 >
                   {availableClassOptions.map((className) => (
                     <option key={className} value={className}>
@@ -455,9 +455,9 @@ export const ScheduleManagement: React.FC = () => {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Jam Kelas
                   </label>
                   <input
@@ -465,18 +465,18 @@ export const ScheduleManagement: React.FC = () => {
                     required
                     value={formTimeRange}
                     onChange={(e) => setFormTimeRange(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand font-mono"
+                    className="w-full p-2 rounded-xl border border-prana-sand font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Instruktur / Tutor
                   </label>
                   <select
                     required
                     value={formTutorId}
                     onChange={(e) => setFormTutorId(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand font-medium"
+                    className="w-full p-2 rounded-xl border border-prana-sand font-medium"
                   >
                     {editingSchedule &&
                       !tutors.some((tutor) => tutor.id === formTutorId) && (
@@ -493,20 +493,20 @@ export const ScheduleManagement: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Ruangan
                   </label>
                   <input
                     type="text"
                     value={formRoom}
                     onChange={(e) => setFormRoom(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand"
+                    className="w-full p-2 rounded-xl border border-prana-sand"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Kapasitas Max
                   </label>
                   <input
@@ -515,11 +515,11 @@ export const ScheduleManagement: React.FC = () => {
                     max={50}
                     value={formMaxCapacity}
                     onChange={(e) => setFormMaxCapacity(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl border border-prana-sand font-mono"
+                    className="w-full p-2 rounded-xl border border-prana-sand font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                  <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                     Level
                   </label>
                   <select
@@ -527,7 +527,7 @@ export const ScheduleManagement: React.FC = () => {
                     onChange={(e) =>
                       setFormLevel(e.target.value as "Semua Level" | "Pemula" | "Menengah" | "Lanjutan")
                     }
-                    className="w-full p-2.5 rounded-xl border border-prana-sand"
+                    className="w-full p-2 rounded-xl border border-prana-sand"
                   >
                     <option value="Semua Level">Semua Level</option>
                     <option value="Pemula">Pemula</option>
@@ -538,7 +538,7 @@ export const ScheduleManagement: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-1">
+                <label className="block font-semibold text-prana-earth uppercase tracking-wider mb-2">
                   Deskripsi Kelas
                 </label>
                 <textarea
@@ -546,7 +546,7 @@ export const ScheduleManagement: React.FC = () => {
                   placeholder="Karakteristik gerakan, manfaat tubuh..."
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-prana-sand"
+                  className="w-full p-2 rounded-xl border border-prana-sand"
                 />
               </div>
 
@@ -555,14 +555,14 @@ export const ScheduleManagement: React.FC = () => {
                   type="button"
                   onClick={() => setModalOpen(false)}
                   disabled={isSaving}
-                  className="px-4 py-2 font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
+                  className="p-4 font-semibold text-prana-brown hover:bg-prana-offwhite rounded-xl"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
+                  className="p-4 font-bold text-white bg-prana-earth hover:bg-prana-earth rounded-xl shadow-md"
                 >
                   {isSaving
                     ? "Menyimpan..."

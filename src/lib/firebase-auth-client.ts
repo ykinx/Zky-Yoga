@@ -5,9 +5,11 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
   EmailAuthProvider,
+  GoogleAuthProvider,
   reauthenticateWithCredential,
   sendPasswordResetEmail,
   setPersistence,
+  signInWithPopup,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   onAuthStateChanged,
@@ -250,8 +252,26 @@ export async function getAuthenticatedProfile(
   user: User,
   forceRefresh = false
 ): Promise<AuthenticatedProfile | null> {
-  const tokenResult = await user.getIdTokenResult(forceRefresh);
-  const role = tokenResult.claims.role;
+  let tokenResult = await user.getIdTokenResult(forceRefresh);
+  let role = tokenResult.claims.role;
+
+  if (!isUserRole(role) && tokenResult.signInProvider === "google.com") {
+    const response = await fetch("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: await user.getIdToken(forceRefresh) }),
+    });
+    const result = (await response.json()) as { error?: string; role?: unknown };
+
+    if (!response.ok || !isUserRole(result.role)) {
+      throw new Error(result.error ?? "Akun Google belum dapat disiapkan untuk masuk.");
+    }
+
+    await user.getIdToken(true);
+    tokenResult = await user.getIdTokenResult();
+    role = tokenResult.claims.role;
+  }
+
   if (!isUserRole(role)) return null;
 
   if (role === "member") {
@@ -858,6 +878,55 @@ export async function signIn(
     return {
       success: false,
       error: messages[code ?? ""] ?? "Login gagal. Silakan coba kembali.",
+    };
+  }
+}
+
+export async function signInWithGoogle(rememberMe = true): Promise<AuthResult> {
+  let user: User | undefined;
+
+  try {
+    await setPersistence(
+      auth,
+      rememberMe ? browserLocalPersistence : browserSessionPersistence
+    );
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    const credential = await signInWithPopup(auth, provider);
+    user = credential.user;
+
+    const profile = await getAuthenticatedProfile(user, true);
+    if (!profile) {
+      await firebaseSignOut(auth);
+      return { success: false, error: "Akun Google tidak memiliki peran yang valid." };
+    }
+
+    return { success: true, user, ...profile };
+  } catch (error: unknown) {
+    if (user && auth.currentUser?.uid === user.uid) {
+      await firebaseSignOut(auth).catch((signOutError: unknown) => {
+        console.error("Could not sign out after Google authentication failed:", signOutError);
+      });
+    }
+
+    const code = (error as { code?: string }).code;
+    const messages: Record<string, string> = {
+      "auth/account-exists-with-different-credential":
+        "Email ini sudah terdaftar dengan metode masuk lain. Gunakan metode tersebut atau hubungi Admin.",
+      "auth/cancelled-popup-request": "Permintaan masuk Google dibatalkan.",
+      "auth/operation-not-allowed":
+        "Login Google belum diaktifkan pada Firebase Authentication.",
+      "auth/popup-blocked": "Popup Google diblokir browser. Izinkan popup lalu coba lagi.",
+      "auth/popup-closed-by-user": "Login Google dibatalkan.",
+      "auth/unauthorized-domain":
+        "Domain aplikasi belum diizinkan untuk login Google di Firebase.",
+    };
+
+    return {
+      success: false,
+      error:
+        messages[code ?? ""] ??
+        (error instanceof Error ? error.message : "Login Google gagal. Silakan coba kembali."),
     };
   }
 }

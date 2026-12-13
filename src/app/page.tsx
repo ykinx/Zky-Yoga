@@ -39,7 +39,18 @@ import {
 
 function MainYogaApp() {
   const router = useRouter();
-  const { currentRole, isAuthenticated, isAuthLoading, logout, showToast } = useYoga();
+  const {
+    currentRole,
+    currentMember,
+    isAuthenticated,
+    isAuthLoading,
+    logout,
+    showToast,
+  } = useYoga();
+  const hasActiveMemberAccess =
+    currentRole === "member" &&
+    currentMember?.status === "active" &&
+    !currentMember.archivedAt;
 
   // Guard: redirect ke login jika belum autentikasi
   // useEffect dipakai agar tidak SSR mismatch
@@ -73,7 +84,7 @@ function MainYogaApp() {
   if (isAuthLoading || !isAuthenticated) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-prana-offwhite">
-        <div className="flex flex-col items-center gap-3 text-prana-brown">
+        <div className="flex flex-col items-center gap-2 text-prana-brown">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-prana-sand border-t-prana-earth" />
           <span className="text-sm">Memeriksa sesi...</span>
         </div>
@@ -113,7 +124,7 @@ function MainYogaApp() {
                 </button>
               }
             />
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 page-gutter py-6">
               {adminTab === "dashboard" && <AdminDashboard onNavigateTab={setAdminTab} />}
               {adminTab === "members" && <MemberManagement />}
               {adminTab === "membership" && <MembershipManagement />}
@@ -126,8 +137,8 @@ function MainYogaApp() {
               {adminTab === "analytics" && <AnalyticsManagement />}
               {adminTab === "settings" && <AccountSettings />}
             </main>
-            <footer className="mt-auto border-t border-prana-sand py-4 text-xs text-prana-brown">
-              <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <footer className="mt-auto border-t border-prana-sand text-xs text-prana-brown">
+              <div className="mx-auto flex max-w-[1360px] items-center justify-between page-gutter py-2">
                 <span className="font-medium text-prana-earth">ZKY Yoga Studio</span>
                 <span>Panel administrator</span>
               </div>
@@ -141,7 +152,7 @@ function MainYogaApp() {
             onSearchChange={currentRole === "tutor" ? setTutorSearch : undefined}
             onProfileClick={currentRole === "tutor" ? () => setTutorTab("pengaturan") : undefined}
           />
-          <main className="mx-auto min-w-0 w-full max-w-[1360px] flex-1 space-y-5 overflow-x-clip px-4 pb-24 pt-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+          <main className="mx-auto min-w-0 w-full max-w-[1360px] flex-1 space-y-6 overflow-x-clip page-gutter pb-24 pt-4 sm:pt-6">
             {currentRole === "tutor" && (
               <TutorDashboard
                 externalTab={tutorTab}
@@ -157,13 +168,19 @@ function MainYogaApp() {
             )}
           </main>
 
-          <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E8E2D9] bg-[#FDFBF7]/95 shadow-[0_-4px_20px_-4px_rgba(44,38,33,0.06)] backdrop-blur-md sm:hidden safe-bottom">
+          <nav
+            className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E8E2D9] bg-[#FDFBF7]/95 shadow-[0_-4px_20px_-4px_rgba(44,38,33,0.06)] backdrop-blur-md sm:hidden safe-bottom"
+          >
             {currentRole === "member" && (
-              <div className="no-scrollbar flex h-16 items-center gap-1 overflow-x-auto px-2">
+              <div className="no-scrollbar flex h-16 items-center gap-2 overflow-x-auto px-2">
                 {[
                   { tab: "overview" as const, label: "Beranda", Icon: Home },
-                  { tab: "schedule" as const, label: "Jadwal", Icon: Calendar },
-                  { tab: "qr_scan" as const, label: "Scan QR", Icon: QrCode },
+                  ...(hasActiveMemberAccess
+                    ? [
+                        { tab: "schedule" as const, label: "Jadwal", Icon: Calendar },
+                        { tab: "qr_scan" as const, label: "Scan QR", Icon: QrCode },
+                      ]
+                    : []),
                   { tab: "history" as const, label: "Riwayat", Icon: History },
                   { tab: "compensation" as const, label: "Komp.", Icon: Gift },
                   { tab: "profile" as const, label: "Profil", Icon: Settings },
@@ -176,7 +193,7 @@ function MainYogaApp() {
                       onClick={() => setMemberTab(tab)}
                       aria-label={tab === "compensation" ? "Kompensasi" : label}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex h-12 min-w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                      className={`flex h-12 min-w-14 shrink-0 flex-col items-center justify-center gap-2 rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
                         isActive ? "bg-prana-cream text-prana-earth" : "text-prana-brown"
                       }`}
                     >
@@ -189,7 +206,7 @@ function MainYogaApp() {
             )}
 
             {currentRole === "tutor" && (
-              <div className="grid grid-cols-4 gap-1 px-3 py-2">
+              <div className="grid grid-cols-4 gap-2 p-4">
                 {[
                   { tab: "jadwal" as const, label: "Jadwal", Icon: Calendar },
                   { tab: "absensi" as const, label: "Absensi", Icon: Users },
@@ -203,12 +220,12 @@ function MainYogaApp() {
                       type="button"
                       onClick={() => setTutorTab(tab)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex min-h-12 flex-col items-center justify-center rounded-2xl py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] ${
+                      className={`flex min-h-12 flex-col items-center justify-center rounded-2xl py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#476B58] ${
                         isActive ? "bg-[#476B58] text-white" : "text-[#6E6559] hover:bg-[#F5F0E8]"
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
-                      <span className={`mt-1 text-[10px] ${isActive ? "font-bold" : "font-semibold"}`}>{label}</span>
+                      <span className={`mt-2 text-[10px] ${isActive ? "font-bold" : "font-semibold"}`}>{label}</span>
                     </button>
                   );
                 })}
@@ -216,8 +233,8 @@ function MainYogaApp() {
             )}
           </nav>
 
-          <footer className="mt-auto hidden border-t border-prana-sand py-4 text-xs text-prana-brown sm:block">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
+          <footer className="mt-auto hidden border-t border-prana-sand text-xs text-prana-brown sm:block">
+            <div className="mx-auto flex max-w-[1360px] items-center justify-between page-gutter py-2">
               <span className="font-medium text-prana-earth">ZKY Yoga Studio</span>
               <span>Jadwal kelas Senin–Jumat</span>
             </div>

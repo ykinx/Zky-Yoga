@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import AuthShell from "@/components/common/AuthShell";
+import GoogleAuthAction from "@/components/common/GoogleAuthAction";
 import {
   AtSign,
   Check,
@@ -102,12 +103,12 @@ export default function RegisterPage() {
   return (
     <AuthShell mode="register">
       {registeredAccount ? (
-        <section aria-labelledby="registration-success" className="space-y-5">
+        <section aria-labelledby="registration-success" className="space-y-6">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-prana-teal/10 text-prana-teal">
             <CheckCircle2 aria-hidden="true" className="h-8 w-8" />
           </div>
           <div>
-            <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-prana-cream px-3 py-1 text-xs font-bold text-prana-earth">
+            <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-prana-cream p-4 text-xs font-bold text-prana-earth">
               <Check aria-hidden="true" className="h-3.5 w-3.5" />
               Menunggu aktivasi Admin
             </p>
@@ -120,15 +121,15 @@ export default function RegisterPage() {
           </div>
 
           <dl className="divide-y divide-prana-sand rounded-xl border border-prana-sand bg-white px-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-sm">
               <dt className="text-prana-brown">Username</dt>
               <dd className="font-bold text-prana-espresso">@{registeredAccount.username}</dd>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-sm">
               <dt className="text-prana-brown">Email terdaftar</dt>
               <dd className="break-all font-bold text-prana-espresso">{registeredAccount.email}</dd>
             </div>
-            <div className="py-3 text-sm leading-6 text-prana-brown">
+            <div className="py-4 text-sm leading-6 text-prana-brown">
               Membership dan kuota kelas akan diaktifkan oleh Admin studio. Setelah itu,
               Anda dapat masuk ke portal Member.
             </div>
@@ -143,7 +144,7 @@ export default function RegisterPage() {
         </section>
       ) : (
         <section aria-labelledby="register-title">
-          <header className="mb-5 text-center">
+          <header className="mb-6 text-center">
             <h1 id="register-title" className="font-heading text-2xl font-extrabold tracking-tight text-prana-espresso sm:text-3xl">
               Buat akun Member
             </h1>
@@ -152,8 +153,8 @@ export default function RegisterPage() {
             </p>
           </header>
 
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-prana-sand bg-prana-cream/70 p-3.5">
-            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-prana-teal" />
+          <div className="mb-6 flex items-start gap-2 rounded-xl border border-prana-sand bg-prana-cream/70 p-4">
+            <Info aria-hidden="true" className="mt-2 h-4 w-4 shrink-0 text-prana-teal" />
             <p className="text-sm leading-5 text-prana-espresso">
               Pendaftaran tersedia untuk Member. Membership dan kuota akan diaktifkan oleh Admin.
             </p>
@@ -185,7 +186,7 @@ export default function RegisterPage() {
                 <label htmlFor="username" className="block text-sm font-bold text-prana-espresso">
                   Username
                 </label>
-                <span className="max-w-[55%] truncate rounded-full border border-prana-teal/20 bg-prana-teal/5 px-2.5 py-1 text-xs font-semibold text-prana-teal">
+                <span className="max-w-[55%] truncate rounded-full border border-prana-teal/20 bg-prana-teal/5 p-2 text-xs font-semibold text-prana-teal">
                   @{username || "username"}
                 </span>
               </div>
@@ -207,7 +208,7 @@ export default function RegisterPage() {
                   placeholder="Buat username"
                 />
               </div>
-              <p className="mt-1.5 text-xs leading-5 text-prana-brown">
+              <p className="mt-2 text-xs leading-5 text-prana-brown">
                 3-30 karakter: huruf, angka, titik, garis bawah, atau tanda hubung.
               </p>
             </div>
@@ -258,14 +259,14 @@ export default function RegisterPage() {
                   {showPassword ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
                 </button>
               </div>
-              <div className="mt-2 space-y-1.5" aria-live="polite">
+              <div className="mt-2 space-y-2" aria-live="polite">
                 <div
                   role="meter"
                   aria-label="Kekuatan password"
                   aria-valuemin={0}
                   aria-valuemax={4}
                   aria-valuenow={strengthScore}
-                  className="grid grid-cols-4 gap-1.5"
+                  className="grid grid-cols-4 gap-2"
                 >
                   {[0, 1, 2, 3].map((segment) => (
                     <span
@@ -311,7 +312,7 @@ export default function RegisterPage() {
                 </button>
               </div>
               {confirmPassword && password === confirmPassword && (
-                <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-prana-teal">
+                <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-prana-teal">
                   <Check aria-hidden="true" className="h-3.5 w-3.5" />
                   Password cocok
                 </p>
@@ -319,7 +320,7 @@ export default function RegisterPage() {
             </div>
 
             {notice && (
-              <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm leading-5 text-rose-950">
+              <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm leading-5 text-rose-950">
                 {notice}
               </p>
             )}
@@ -334,7 +335,9 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-6 border-t border-prana-sand pt-5 text-center text-sm text-prana-brown">
+          <GoogleAuthAction />
+
+          <p className="mt-6 border-t border-prana-sand pt-6 text-center text-sm text-prana-brown">
             Sudah punya akun?{" "}
             <Link href="/login" className="font-bold text-prana-earth underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal">
               Masuk

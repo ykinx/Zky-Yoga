@@ -70,10 +70,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
     .slice(0, 5);
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <header className="flex flex-col gap-3 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-6 sm:space-y-6">
+      <header className="flex flex-col gap-2 border-b border-prana-sand pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-prana-cream px-2.5 py-1 text-xs font-medium text-prana-earth">
+          <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-prana-cream p-2 text-xs font-medium text-prana-earth">
             <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
             {today.toLocaleDateString("id-ID", {
               weekday: "long",
@@ -82,21 +82,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
             })}
           </span>
           <h1 className="text-xl font-semibold text-prana-espresso sm:text-2xl">Dashboard Admin</h1>
-          <p className="mt-1 text-sm text-prana-brown">
+          <p className="mt-2 text-sm text-prana-brown">
             Ringkasan operasional studio, status kelas hari ini, dan aktivitas kehadiran.
           </p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => onNavigateTab("qr")}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-prana-earth px-3 text-sm font-semibold text-white transition-colors hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-prana-earth px-4 text-sm font-semibold text-white transition-colors hover:bg-prana-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth focus-visible:ring-offset-2"
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
             Kelola QR
           </button>
           <button
             onClick={() => onNavigateTab("members")}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-prana-sand bg-white px-3 text-sm font-semibold text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-prana-sand bg-white px-4 text-sm font-semibold text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
           >
             <Users className="h-4 w-4" aria-hidden="true" />
             Member
@@ -106,9 +106,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
 
       <section
         aria-label="Ringkasan studio"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5"
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5"
       >
-        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-5">
+        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-prana-brown">Total member</h2>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-prana-cream text-prana-earth">
@@ -117,12 +117,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           </div>
           <div>
             <p className="text-2xl font-semibold tabular-nums text-prana-espresso">{totalMembers}</p>
-            <p className="mt-1 text-xs text-prana-brown">
+            <p className="mt-2 text-xs text-prana-brown">
               {activeMembers} aktif · {expiredMembers} kedaluwarsa
             </p>
           </div>
         </article>
-        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-5">
+        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-prana-brown">Membership aktif</h2>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-prana-cream text-prana-teal">
@@ -131,10 +131,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           </div>
           <div>
             <p className="text-2xl font-semibold tabular-nums text-prana-espresso">{activeMembers}</p>
-            <p className="mt-1 text-xs text-prana-brown">Sisa {totalRegularRemaining} kuota reguler</p>
+            <p className="mt-2 text-xs text-prana-brown">Sisa {totalRegularRemaining} kuota reguler</p>
           </div>
         </article>
-        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-5">
+        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-prana-brown">Kehadiran</h2>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-prana-cream text-prana-earth">
@@ -143,12 +143,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           </div>
           <div>
             <p className="text-2xl font-semibold tabular-nums text-prana-espresso">{totalAttendances}</p>
-            <p className="mt-1 text-xs text-prana-brown">
+            <p className="mt-2 text-xs text-prana-brown">
               Reguler {regularUsedCount} · Kompensasi {compUsedCount}
             </p>
           </div>
         </article>
-        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-5">
+        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-prana-brown">Sesi kelas</h2>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-prana-cream text-prana-earth">
@@ -157,13 +157,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           </div>
           <div>
             <p className="text-2xl font-semibold tabular-nums text-prana-espresso">{totalSessions}</p>
-            <div className="mt-1 text-xs text-prana-brown">
+            <div className="mt-2 text-xs text-prana-brown">
               <p>{scheduledSessions.length} terjadwal · {ongoingSessions.length} aktif</p>
               <p>{completedSessions.length} selesai · {cancelledSessions.length} batal</p>
             </div>
           </div>
         </article>
-        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-5">
+        <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-prana-sand bg-white p-4 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium text-prana-brown">Kuota kompensasi</h2>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-prana-cream text-prana-earth">
@@ -172,7 +172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           </div>
           <div>
             <p className="text-2xl font-semibold tabular-nums text-prana-espresso">{activeCompQuotas}</p>
-            <p className="mt-1 text-xs text-prana-brown">{totalCompRecordsGranted} pemberian tercatat</p>
+            <p className="mt-2 text-xs text-prana-brown">{totalCompRecordsGranted} pemberian tercatat</p>
           </div>
         </article>
       </section>
@@ -181,22 +181,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
       <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12">
         {/* Left 2 Cols: Sesi Kelas Hari Ini */}
         <section className="rounded-3xl border border-prana-sand bg-white p-4 sm:p-6 lg:col-span-7">
-          <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-prana-espresso sm:text-lg">Sesi hari ini</h2>
-              <p className="mt-1 text-sm text-prana-brown">Status kelas dan absensi QR.</p>
+              <p className="mt-2 text-sm text-prana-brown">Status kelas dan absensi QR.</p>
             </div>
             <button
               onClick={() => onNavigateTab("qr")}
-              className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-prana-earth hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-2 text-sm font-medium text-prana-earth hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             >
               Semua QR <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           {todayCancelledSessions.length > 0 && (
-            <div className="mb-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-900">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <div className="mb-4 flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+              <AlertTriangle className="mt-2 h-4 w-4 shrink-0" aria-hidden="true" />
               <p>
                 {todayCancelledSessions.length} sesi hari ini dibatalkan. QR absensi untuk sesi tersebut tidak aktif.
               </p>
@@ -204,7 +204,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           )}
 
           {todaySessions.length === 0 ? (
-            <p className="border-t border-prana-sand py-5 text-sm text-prana-brown">
+            <p className="border-t border-prana-sand py-6 text-sm text-prana-brown">
               Belum ada sesi kelas hari ini.
             </p>
           ) : (
@@ -223,7 +223,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
               return (
                 <div
                   key={session.id}
-                  className={`flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between ${
+                  className={`flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between ${
                     session.status === "active"
                       ? "bg-prana-cream/40"
                       : session.status === "cancelled"
@@ -231,15 +231,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
                       : ""
                   }`}
                 >
-                  <div className="flex min-w-0 items-start gap-3">
-                      <span className="shrink-0 rounded-md bg-prana-cream px-2 py-1 text-xs font-semibold capitalize text-prana-earth">
+                  <div className="flex min-w-0 items-start gap-2">
+                      <span className="shrink-0 rounded-md bg-prana-cream p-2 text-xs font-semibold capitalize text-prana-earth">
                         {session.sessionType}
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-sm font-semibold text-prana-espresso">{session.className}</h3>
                           <span
-                            className={`rounded-md px-2 py-1 text-xs font-medium ${
+                            className={`rounded-md p-2 text-xs font-medium ${
                               session.status === "active"
                                 ? "bg-prana-sand text-prana-espresso"
                                 : session.status === "completed"
@@ -252,7 +252,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
                             {statusLabel}
                           </span>
                         </div>
-                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-prana-brown">
+                        <div className="mt-2 flex flex-wrap gap-x-2 gap-y-2 text-sm text-prana-brown">
                           <span>{session.timeRange}</span>
                           <span>{session.tutorName}</span>
                           <span>{session.room}</span>
@@ -262,12 +262,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
                   </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-2 pl-11 sm:shrink-0 sm:pl-0">
+                    <div className="flex items-center gap-2 pl-11 sm:shrink-0 sm:pl-2">
                       {(session.status === "scheduled" || session.status === "active") && (
                         <>
                           <button
                             onClick={() => toggleSessionQr(session.id)}
-                            className={`min-h-10 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
+                            className={`min-h-10 rounded-lg px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth ${
                               session.qrCodeActive
                                 ? "border border-prana-sand text-prana-earth hover:bg-prana-cream"
                                 : "bg-prana-earth text-white hover:bg-prana-espresso"
@@ -315,21 +315,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
         {/* Right 1 Col: Live Attendance Stream & Quick Stats */}
         <section className="flex flex-col justify-between rounded-3xl border border-prana-sand bg-white p-4 sm:p-6 lg:col-span-5 lg:min-h-[380px]">
           <div>
-            <div className="mb-4 flex items-center justify-between border-b border-prana-sand pb-3">
+            <div className="mb-4 flex items-center justify-between border-b border-prana-sand pb-4">
               <h2 className="text-base font-semibold text-prana-espresso">
                 Aktivitas kehadiran terbaru
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {recentAttendances.length === 0 ? (
-                <p className="py-5 text-sm text-prana-brown">
+                <p className="py-6 text-sm text-prana-brown">
                   Belum ada aktivitas kehadiran.
                 </p>
               ) : recentAttendances.map((record) => (
                 <div
                   key={record.id}
-                  className="flex items-center justify-between gap-2 border-t border-prana-sand py-3 text-sm first:border-0"
+                  className="flex items-center justify-between gap-2 border-t border-prana-sand py-4 text-sm first:border-0"
                 >
                   <div>
                     <div className="font-semibold text-prana-espresso">{record.memberName}</div>
@@ -339,7 +339,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
                   </div>
                   <div className="text-right shrink-0">
                     <span
-                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                      className={`rounded-md p-2 text-xs font-semibold ${
                         record.quotaTypeUsed === "reguler"
                           ? "bg-prana-sand/60 text-prana-teal"
                           : "bg-amber-100 text-prana-earth"
@@ -347,7 +347,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
                     >
                       -{record.quotaTypeUsed}
                     </span>
-                    <div className="mt-1 text-xs text-prana-brown">
+                    <div className="mt-2 text-xs text-prana-brown">
                       {new Date(record.checkInTime).toLocaleTimeString("id-ID", {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -362,7 +362,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
           <div className="mt-4 border-t border-prana-sand pt-4">
             <button
               onClick={() => onNavigateTab("attendance")}
-              className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold text-prana-earth transition-colors hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
             >
               <span>Lihat rekap kehadiran</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
