@@ -6,6 +6,7 @@ import type { AttendanceRecord, DailyClassSession, DayOfWeek } from "@/types/yog
 import { StudioQrModal } from "@/components/common/StudioQrModal";
 import { ClassCancellationModal } from "@/components/admin/ClassCancellationModal";
 import { AccountSettings } from "@/components/common/AccountSettings";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 import {
   Calendar,
   Clock,
@@ -109,6 +110,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
         weekdays.indexOf(a.dayOfWeek) - weekdays.indexOf(b.dayOfWeek) ||
         (a.sessionType === b.sessionType ? 0 : a.sessionType === "pagi" ? -1 : 1)
     );
+  const isLoadingEmptyWeeklySchedules =
+    weeklySchedulesLoading && assignedWeeklySchedules.length === 0;
+  const showWeeklyScheduleSkeleton = useDelayedSkeleton(isLoadingEmptyWeeklySchedules);
+  const renderWeeklyScheduleSkeleton =
+    isLoadingEmptyWeeklySchedules || showWeeklyScheduleSkeleton;
   const filteredRoutineSchedules =
     routineDayFilter === "all"
       ? assignedWeeklySchedules
@@ -177,6 +183,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
   const selectedSessionData =
     tutorSessions.find((s) => s.id === selectedSessionForAttendance) || activeSession;
   const attendeesForSelected = liveAttendance;
+  const isLoadingEmptyLiveAttendance =
+    isLoadingLiveAttendance && attendeesForSelected.length === 0;
+  const showLiveAttendanceSkeleton = useDelayedSkeleton(isLoadingEmptyLiveAttendance);
+  const renderLiveAttendanceSkeleton =
+    isLoadingEmptyLiveAttendance || showLiveAttendanceSkeleton;
 
   useEffect(() => {
     const sessionId = selectedSessionData?.id;
@@ -305,6 +316,11 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
       attendees.some((attendee) => attendee.memberName.toLocaleLowerCase("id-ID").includes(query));
     return matchesDate && matchesSearch;
   });
+  const isLoadingEmptyAttendanceHistory =
+    isLoadingAttendanceHistory && attendanceHistoryEntries.length === 0;
+  const showAttendanceHistorySkeleton = useDelayedSkeleton(isLoadingEmptyAttendanceHistory);
+  const renderAttendanceHistorySkeleton =
+    isLoadingEmptyAttendanceHistory || showAttendanceHistorySkeleton;
 
   const handleGenerateTodaySession = async (templateId: string) => {
     setGeneratingTemplateId(templateId);
@@ -542,10 +558,29 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
               )}
             </div>}
 
-            {weeklySchedulesLoading ? (
-              <p role="status" className="mt-4 rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
-                Memuat jadwal Anda…
-              </p>
+            {renderWeeklyScheduleSkeleton ? (
+              <div
+                role={showWeeklyScheduleSkeleton ? "status" : undefined}
+                aria-label={showWeeklyScheduleSkeleton ? "Memuat jadwal Anda" : undefined}
+                aria-hidden={!showWeeklyScheduleSkeleton}
+                className={`mt-4 space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+                  showWeeklyScheduleSkeleton ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                {Array.from({ length: 3 }, (_, index) => (
+                  <article key={index} className="space-y-2 rounded-2xl border border-[#E8E2D9] bg-[#F5F0E8]/75 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <Skeleton className="h-4 w-36" />
+                      <Skeleton className="h-7 w-14 rounded-full" />
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <Skeleton className="h-4 w-32" />
+                      <Skeleton className="h-4 w-20" />
+                    </div>
+                    <Skeleton className="h-3 w-28" />
+                  </article>
+                ))}
+              </div>
             ) : assignedWeeklySchedules.length === 0 ? (
               <p className="mt-4 rounded-xl bg-prana-cream p-4 text-sm text-prana-brown">
                 Belum ada jadwal mingguan yang ditugaskan. Hubungi admin untuk menetapkan jadwal Anda.
@@ -892,9 +927,27 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
                 </p>
               )}
               <div className="max-h-80 space-y-2 overflow-y-auto">
-                {isLoadingLiveAttendance && attendeesForSelected.length === 0 ? (
-                  <div role="status" className="py-12 text-center text-sm text-prana-brown">
-                    Memuat kehadiran sesi...
+                {renderLiveAttendanceSkeleton ? (
+                  <div
+                    role={showLiveAttendanceSkeleton ? "status" : undefined}
+                    aria-label={showLiveAttendanceSkeleton ? "Memuat kehadiran sesi" : undefined}
+                    aria-hidden={!showLiveAttendanceSkeleton}
+                    className={`space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+                      showLiveAttendanceSkeleton ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    {Array.from({ length: 2 }, (_, index) => (
+                      <div key={index} className="flex items-center justify-between gap-2 rounded-2xl border border-prana-sand bg-prana-offwhite p-4">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
+                          <div className="space-y-2">
+                            <Skeleton className="h-4 w-32" />
+                            <Skeleton className="h-3 w-24" />
+                          </div>
+                        </div>
+                        <Skeleton className="h-7 w-16 shrink-0 rounded-full" />
+                      </div>
+                    ))}
                   </div>
                 ) : attendeesForSelected.length === 0 && !liveAttendanceError ? (
                   <div className="py-12 text-center text-sm text-prana-brown">
@@ -1038,10 +1091,26 @@ export const TutorDashboard: React.FC<TutorDashboardProps> = ({
             )}
           </section>
 
-          {isLoadingAttendanceHistory ? (
-            <p role="status" className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
-              Memuat riwayat kehadiran...
-            </p>
+          {renderAttendanceHistorySkeleton ? (
+            <div
+              role={showAttendanceHistorySkeleton ? "status" : undefined}
+              aria-label={showAttendanceHistorySkeleton ? "Memuat riwayat kehadiran" : undefined}
+              aria-hidden={!showAttendanceHistorySkeleton}
+              className={`divide-y divide-prana-sand overflow-hidden rounded-3xl border border-prana-sand bg-white transition-opacity duration-100 motion-reduce:transition-none ${
+                showAttendanceHistorySkeleton ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {Array.from({ length: 3 }, (_, index) => (
+                <article key={index} className="space-y-2 p-4 sm:p-6">
+                  <div className="flex justify-between gap-2">
+                    <Skeleton className="h-4 w-40" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                  <Skeleton className="h-4 w-56" />
+                  <Skeleton className="h-10 w-full" />
+                </article>
+              ))}
+            </div>
           ) : attendanceHistoryEntries.length === 0 && !attendanceHistoryError ? (
             <p className="rounded-2xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
               Belum ada riwayat sesi mengajar.

@@ -5,6 +5,7 @@ import { CalendarOff, Plus, Trash2 } from "lucide-react";
 import { useYoga } from "@/context/YogaContext";
 import { createStudioHoliday, deleteStudioHoliday, fetchStudioHolidays } from "@/lib/firebase-auth-client";
 import type { StudioHoliday } from "@/types/yoga";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 export const StudioHolidayCalendar: React.FC = () => {
   const { showToast } = useYoga();
@@ -14,6 +15,9 @@ export const StudioHolidayCalendar: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isInitialHolidayLoad = loading && holidays.length === 0;
+  const showHolidaySkeleton = useDelayedSkeleton(isInitialHolidayLoad);
+  const renderHolidaySkeleton = isInitialHolidayLoad || showHolidaySkeleton;
 
   const refreshHolidays = async () => {
     const data = await fetchStudioHolidays();
@@ -137,8 +141,25 @@ export const StudioHolidayCalendar: React.FC = () => {
       )}
 
       <div className="divide-y divide-prana-sand rounded-xl border border-prana-sand">
-        {loading ? (
-          <p className="p-4 text-sm text-prana-brown" role="status">Memuat kalender libur…</p>
+        {renderHolidaySkeleton ? (
+          <div
+            role={showHolidaySkeleton ? "status" : undefined}
+            aria-label={showHolidaySkeleton ? "Memuat kalender libur" : undefined}
+            aria-hidden={!showHolidaySkeleton}
+            className={`transition-opacity duration-100 motion-reduce:transition-none ${
+              showHolidaySkeleton ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {Array.from({ length: 2 }, (_, index) => (
+              <div key={index} className="flex items-center justify-between gap-2 p-4">
+                <div className="min-w-0 flex-1 space-y-2">
+                  <Skeleton className="h-4 w-40" />
+                  <Skeleton className="h-4 w-28" />
+                </div>
+                <Skeleton className="h-11 w-11 shrink-0 rounded-lg" />
+              </div>
+            ))}
+          </div>
         ) : holidays.length === 0 ? (
           <p className="p-4 text-sm text-prana-brown">Belum ada hari libur studio.</p>
         ) : (

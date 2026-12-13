@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useYoga } from "@/context/YogaContext";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 import { saveAdminTutorUpdates } from "@/lib/firebase-auth-client";
 import type { Tutor } from "@/types/yoga";
 import { RefreshCw } from "lucide-react";
@@ -17,6 +18,9 @@ export const TutorManagement: React.FC = () => {
   } = useYoga();
   const [savingTutorId, setSavingTutorId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const isInitialTutorLoad = tutorsLoading && tutors.length === 0;
+  const showTutorSkeleton = useDelayedSkeleton(isInitialTutorLoad);
+  const renderTutorSkeleton = isInitialTutorLoad || showTutorSkeleton;
 
   useEffect(() => {
     void refreshAdminTutors(true);
@@ -85,10 +89,32 @@ export const TutorManagement: React.FC = () => {
           {error ?? tutorDataError}
         </p>
       )}
-      {tutorsLoading ? (
-        <p role="status" className="rounded-xl border border-prana-sand bg-white p-4 text-sm text-prana-brown">
-          Memuat profil tutor…
-        </p>
+      {renderTutorSkeleton ? (
+        <div
+          role={showTutorSkeleton ? "status" : undefined}
+          aria-label={showTutorSkeleton ? "Memuat profil tutor" : undefined}
+          aria-hidden={!showTutorSkeleton}
+          className={`space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+            showTutorSkeleton ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {Array.from({ length: 2 }, (_, index) => (
+            <div key={index} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-36" />
+                  <Skeleton className="h-4 w-48" />
+                </div>
+                <Skeleton className="h-8 w-20" />
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-24 w-full sm:col-span-2" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : tutors.length === 0 ? (
         <p className="rounded-xl border border-prana-sand bg-white p-4 text-sm text-prana-brown">
           Belum ada profil tutor. Akun tutor perlu dibuat terlebih dahulu melalui Firebase Authentication dan profil di Firestore.

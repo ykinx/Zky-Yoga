@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { MembershipHistoryRecord, PaymentRecord } from "@/types/yoga";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 interface MembershipActivityListProps {
   history: MembershipHistoryRecord[];
@@ -24,8 +25,13 @@ export const MembershipActivityList: React.FC<MembershipActivityListProps> = ({
   isLoading,
   error,
   truncated = false,
-}) => (
-  <section className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
+}) => {
+  const isInitialActivityLoad = isLoading && history.length === 0 && payments.length === 0;
+  const showActivitySkeleton = useDelayedSkeleton(isInitialActivityLoad);
+  const renderActivitySkeleton = isInitialActivityLoad || showActivitySkeleton;
+
+  return (
+    <section className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
     <div>
       <h3 className="text-base font-semibold text-prana-espresso">Riwayat membership & pembayaran</h3>
       <p className="mt-2 text-sm text-prana-brown">
@@ -42,8 +48,25 @@ export const MembershipActivityList: React.FC<MembershipActivityListProps> = ({
         Riwayat ditampilkan maksimal 2.000 catatan. Gunakan filter member untuk mempersempit data.
       </p>
     )}
-    {isLoading ? (
-      <p role="status" className="text-sm text-prana-brown">Memuat riwayat…</p>
+    {renderActivitySkeleton ? (
+      <div
+        role={showActivitySkeleton ? "status" : undefined}
+        aria-label={showActivitySkeleton ? "Memuat riwayat membership dan pembayaran" : undefined}
+        aria-hidden={!showActivitySkeleton}
+        className={`space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+          showActivitySkeleton ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {Array.from({ length: 3 }, (_, index) => (
+          <div key={index} className="space-y-2 border-b border-prana-sand py-4 last:border-b-0">
+            <div className="flex flex-wrap justify-between gap-2">
+              <Skeleton className="h-4 w-48" />
+              <Skeleton className="h-4 w-24" />
+            </div>
+            <Skeleton className="h-4 w-36" />
+          </div>
+        ))}
+      </div>
     ) : history.length === 0 && payments.length === 0 ? (
       <p className="rounded-lg bg-prana-cream p-4 text-sm text-prana-brown">
         Belum ada pembayaran atau perubahan membership yang tercatat.
@@ -97,5 +120,6 @@ export const MembershipActivityList: React.FC<MembershipActivityListProps> = ({
         )}
       </div>
     )}
-  </section>
-);
+    </section>
+  );
+};

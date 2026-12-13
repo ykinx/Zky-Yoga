@@ -6,6 +6,7 @@ import { useYoga } from "@/context/YogaContext";
 import { Navbar } from "@/components/common/Navbar";
 import { AccountSettings } from "@/components/common/AccountSettings";
 import { ToastContainer } from "@/components/common/ToastContainer";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 // Admin Views
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
@@ -51,6 +52,7 @@ function MainYogaApp() {
     currentRole === "member" &&
     currentMember?.status === "active" &&
     !currentMember.archivedAt;
+  const showAuthSkeleton = useDelayedSkeleton(isAuthLoading);
 
   // Guard: redirect ke login jika belum autentikasi
   // useEffect dipakai agar tidak SSR mismatch
@@ -80,17 +82,43 @@ function MainYogaApp() {
     }
   };
 
-  // Tampilkan loading spinner sementara cek auth
-  if (isAuthLoading || !isAuthenticated) {
+  if (isAuthLoading || showAuthSkeleton) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-prana-offwhite">
-        <div className="flex flex-col items-center gap-2 text-prana-brown">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-prana-sand border-t-prana-earth" />
-          <span className="text-sm">Memeriksa sesi...</span>
-        </div>
+      <div
+        className={`min-h-screen bg-prana-offwhite transition-opacity duration-100 motion-reduce:transition-none ${
+          showAuthSkeleton ? "opacity-100" : "opacity-0"
+        }`}
+        role={showAuthSkeleton ? "status" : undefined}
+        aria-label={showAuthSkeleton ? "Memuat aplikasi" : undefined}
+        aria-hidden={!showAuthSkeleton}
+      >
+        <header className="flex min-h-16 items-center justify-between border-b border-prana-sand bg-white px-4 sm:px-6">
+          <Skeleton className="h-7 w-32" />
+          <Skeleton className="h-10 w-10 rounded-full" />
+        </header>
+        <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+          <Skeleton className="h-8 w-48" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }, (_, index) => (
+              <div key={index} className="space-y-4 rounded-2xl border border-prana-sand bg-white p-4">
+                <Skeleton className="h-5 w-2/3" />
+                <Skeleton className="h-9 w-1/3" />
+                <Skeleton className="h-4 w-full" />
+              </div>
+            ))}
+          </div>
+          <div className="space-y-4 rounded-2xl border border-prana-sand bg-white p-4">
+            <Skeleton className="h-5 w-40" />
+            {Array.from({ length: 3 }, (_, index) => (
+              <Skeleton key={index} className="h-12 w-full" />
+            ))}
+          </div>
+        </main>
       </div>
     );
   }
+
+  if (!isAuthenticated) return null;
 
   return (
     <div

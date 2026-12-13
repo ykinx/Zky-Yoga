@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useYoga } from "@/context/YogaContext";
 import { Member, MemberStatus, AttendanceRecord } from "@/types/yoga";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 import {
   Users,
   UserPlus,
@@ -74,6 +75,9 @@ export const MemberManagement: React.FC = () => {
       statusFilter === "all" || statusFilter === "archived" ? true : m.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
+  const isLoadingEmptyMembers = membersLoading && filteredMembers.length === 0;
+  const showMemberSkeleton = useDelayedSkeleton(isLoadingEmptyMembers);
+  const renderMemberSkeleton = isLoadingEmptyMembers || showMemberSkeleton;
 
   const handleCreateMember = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -221,9 +225,33 @@ export const MemberManagement: React.FC = () => {
 
       {/* Mobile Card View (sm:hidden) */}
       <div className="sm:hidden space-y-2">
-        {filteredMembers.length === 0 ? (
+        {renderMemberSkeleton ? (
+          <div
+            role={showMemberSkeleton ? "status" : undefined}
+            aria-label={showMemberSkeleton ? "Memuat data member" : undefined}
+            aria-hidden={!showMemberSkeleton}
+            className={`space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+              showMemberSkeleton ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {Array.from({ length: 3 }, (_, index) => (
+              <div key={index} className="space-y-2 rounded-xl border border-prana-sand bg-white p-4">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                  <Skeleton className="h-8 w-16" />
+                </div>
+                <Skeleton className="h-16 w-full" />
+                <Skeleton className="h-8 w-full" />
+              </div>
+            ))}
+          </div>
+        ) : filteredMembers.length === 0 ? (
           <div className="rounded-xl border border-prana-sand bg-white p-6 text-center text-sm text-prana-brown">
-            {membersLoading ? "Memuat data member..." : "Tidak ada member yang sesuai dengan pencarian."}
+            Tidak ada member yang sesuai dengan pencarian.
           </div>
         ) : (
           filteredMembers.map((member) => (
@@ -335,10 +363,37 @@ export const MemberManagement: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">
-              {filteredMembers.length === 0 ? (
+              {renderMemberSkeleton ? (
+                Array.from({ length: 4 }, (_, index) => (
+                  <tr
+                    key={index}
+                    role={index === 0 && showMemberSkeleton ? "status" : undefined}
+                    aria-label={index === 0 && showMemberSkeleton ? "Memuat data member" : undefined}
+                    aria-hidden={!showMemberSkeleton || index > 0}
+                    className={`transition-opacity duration-100 motion-reduce:transition-none ${
+                      showMemberSkeleton ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <td colSpan={8} className="p-4">
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                          <div className="space-y-2">
+                            <Skeleton className="h-4 w-28" />
+                            <Skeleton className="h-3 w-20" />
+                          </div>
+                        </div>
+                        <Skeleton className="h-8 w-32" />
+                        <Skeleton className="h-8 w-24" />
+                        <Skeleton className="h-8 w-20 justify-self-end" />
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : filteredMembers.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-prana-brown/70">
-                    {membersLoading ? "Memuat data member..." : "Tidak ada member yang sesuai dengan pencarian."}
+                    Tidak ada member yang sesuai dengan pencarian.
                   </td>
                 </tr>
               ) : (

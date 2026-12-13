@@ -5,6 +5,7 @@ import { useYoga } from "@/context/YogaContext";
 import { fetchAdminAttendance } from "@/lib/firebase-auth-client";
 import { getStudioDate } from "@/lib/studio-date";
 import type { AttendanceRecord } from "@/types/yoga";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 import {
   CalendarCheck2,
   Search,
@@ -96,6 +97,9 @@ export const AttendanceManagement: React.FC = () => {
       selectedSessionFilter === "all" ? true : record.sessionId === selectedSessionFilter;
     return matchesSearch && matchesSession;
   });
+  const isLoadingEmptyReport = isLoadingReport && filteredAttendance.length === 0;
+  const showAttendanceSkeleton = useDelayedSkeleton(isLoadingEmptyReport);
+  const renderAttendanceSkeleton = isLoadingEmptyReport || showAttendanceSkeleton;
   const regularAttendanceCount = filteredAttendance.filter(
     (record) => record.quotaTypeUsed === "reguler"
   ).length;
@@ -318,17 +322,36 @@ export const AttendanceManagement: React.FC = () => {
         </button>
       </div>
 
-      {isLoadingReport && (
-        <p role="status" className="text-sm text-prana-brown">
-          Memuat laporan kehadiran…
-        </p>
-      )}
-
       {/* Mobile Attendance Log Cards (sm:hidden) */}
       <div className="sm:hidden space-y-2">
-        {filteredAttendance.length === 0 ? (
+        {renderAttendanceSkeleton ? (
+          <div
+            role={showAttendanceSkeleton ? "status" : undefined}
+            aria-label={showAttendanceSkeleton ? "Memuat laporan kehadiran" : undefined}
+            aria-hidden={!showAttendanceSkeleton}
+            className={`space-y-2 transition-opacity duration-100 motion-reduce:transition-none ${
+              showAttendanceSkeleton ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {Array.from({ length: 3 }, (_, index) => (
+              <div key={index} className="space-y-2 rounded-2xl border border-prana-peach bg-prana-offwhite p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-2">
+                    <Skeleton className="h-5 w-32" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                  <Skeleton className="h-7 w-20" />
+                </div>
+                <div className="flex justify-between border-t border-prana-peach pt-2">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredAttendance.length === 0 ? (
           <div className="bg-prana-offwhite p-6 rounded-2xl border border-prana-sand text-center text-prana-brown/70 text-xs">
-            {isLoadingReport ? "Memuat kehadiran…" : "Belum ada data kehadiran pada filter ini."}
+            Belum ada data kehadiran pada filter ini.
           </div>
         ) : (
           filteredAttendance.map((record) => (
@@ -376,10 +399,28 @@ export const AttendanceManagement: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">
-              {filteredAttendance.length === 0 ? (
+              {renderAttendanceSkeleton ? (
+                Array.from({ length: 4 }, (_, index) => (
+                  <tr
+                    key={index}
+                    role={index === 0 && showAttendanceSkeleton ? "status" : undefined}
+                    aria-label={index === 0 && showAttendanceSkeleton ? "Memuat laporan kehadiran" : undefined}
+                    aria-hidden={!showAttendanceSkeleton || index > 0}
+                    className={`transition-opacity duration-100 motion-reduce:transition-none ${
+                      showAttendanceSkeleton ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    {Array.from({ length: 6 }, (_, cell) => (
+                      <td key={cell} className="p-4">
+                        <Skeleton className={`h-4 ${cell === 0 ? "w-32" : "w-24"}`} />
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : filteredAttendance.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-10 text-center text-prana-brown/70">
-                    {isLoadingReport ? "Memuat kehadiran…" : "Belum ada data kehadiran pada filter ini."}
+                    Belum ada data kehadiran pada filter ini.
                   </td>
                 </tr>
               ) : (

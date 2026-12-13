@@ -5,6 +5,7 @@ import { fetchAdminAttendance } from "@/lib/firebase-auth-client";
 import { useYoga } from "@/context/YogaContext";
 import type { AttendanceRecord } from "@/types/yoga";
 import { getStudioDate } from "@/lib/studio-date";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 function getDefaultStartDate() {
   const date = new Date(`${getStudioDate()}T12:00:00.000Z`);
@@ -75,6 +76,8 @@ export const AnalyticsManagement: React.FC = () => {
       session.date <= endDate &&
       session.status !== "cancelled"
   );
+  const showAnalyticsSkeleton = useDelayedSkeleton(isLoading);
+  const renderAnalyticsSkeleton = isLoading || showAnalyticsSkeleton;
   const sessionAttendance = new Map<string, number>();
   records.forEach((record) =>
     sessionAttendance.set(record.sessionId, (sessionAttendance.get(record.sessionId) ?? 0) + 1)
@@ -135,10 +138,39 @@ export const AnalyticsManagement: React.FC = () => {
           Data dibatasi hingga 5.000 catatan. Persempit rentang tanggal untuk melihat angka lengkap.
         </p>
       )}
-      {isLoading ? (
-        <p role="status" className="rounded-xl border border-prana-sand bg-white p-4 text-sm text-prana-brown">
-          Memuat analitik…
-        </p>
+      {renderAnalyticsSkeleton ? (
+        <div
+          role={showAnalyticsSkeleton ? "status" : undefined}
+          aria-label={showAnalyticsSkeleton ? "Memuat analitik" : undefined}
+          aria-hidden={!showAnalyticsSkeleton}
+          className={`space-y-4 transition-opacity duration-100 motion-reduce:transition-none ${
+            showAnalyticsSkeleton ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <section aria-hidden="true" className="grid grid-cols-2 gap-2 lg:grid-cols-5">
+            {Array.from({ length: 5 }, (_, index) => (
+              <div key={index} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-7 w-16" />
+                {index === 4 && <Skeleton className="h-4 w-32" />}
+              </div>
+            ))}
+          </section>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {Array.from({ length: 2 }, (_, index) => (
+              <section key={index} className="space-y-4 rounded-xl border border-prana-sand bg-white p-4 sm:p-6">
+                <Skeleton className="h-5 w-44" />
+                {Array.from({ length: index === 0 ? 5 : 4 }, (_, row) => (
+                  <div key={row} className="flex items-center gap-2">
+                    <Skeleton className="h-4 w-20 shrink-0" />
+                    <Skeleton className="h-2 w-full" />
+                    {index === 0 && <Skeleton className="h-4 w-6 shrink-0" />}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+        </div>
       ) : (
         <>
           <section aria-label="Ringkasan analitik" className="grid grid-cols-2 gap-2 lg:grid-cols-5">

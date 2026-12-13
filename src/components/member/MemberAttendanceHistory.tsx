@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { AttendanceRecord } from "@/types/yoga";
 import { History, CheckCircle2 } from "lucide-react";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 interface MemberAttendanceHistoryProps {
   records: AttendanceRecord[];
@@ -37,6 +38,10 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
   const unavailableHistoryCount = Math.max(0, totalAttendanceCount - myAttendances.length);
   const regularUsed = myAttendances.filter((a) => a.quotaTypeUsed === "reguler").length;
   const compUsed = myAttendances.filter((a) => a.quotaTypeUsed === "kompensasi").length;
+  const isLoadingEmptyHistory =
+    isLoading && myAttendances.length === 0 && unavailableHistoryCount === 0;
+  const showAttendanceSkeleton = useDelayedSkeleton(isLoadingEmptyHistory);
+  const renderAttendanceSkeleton = isLoadingEmptyHistory || showAttendanceSkeleton;
 
   return (
     <div className="space-y-6">
@@ -58,11 +63,19 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
           </div>
           <div>
             <span className="block text-xs font-medium text-prana-brown">Reguler</span>
-            <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">{regularUsed}</span>
+            {renderAttendanceSkeleton ? (
+              <Skeleton className="mt-2 h-5 w-8" />
+            ) : (
+              <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">{regularUsed}</span>
+            )}
           </div>
           <div>
             <span className="block text-xs font-medium text-prana-brown">Kompensasi</span>
-            <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">+{compUsed}</span>
+            {renderAttendanceSkeleton ? (
+              <Skeleton className="mt-2 h-5 w-8" />
+            ) : (
+              <span className="mt-2 block text-base font-semibold tabular-nums text-prana-espresso">+{compUsed}</span>
+            )}
           </div>
         </div>
       </header>
@@ -127,24 +140,44 @@ export const MemberAttendanceHistory: React.FC<MemberAttendanceHistoryProps> = (
             tidak tersedia pada data lama.
           </p>
         )}
-        {myAttendances.length === 0 && unavailableHistoryCount === 0 ? (
-          <div className="space-y-2 py-12 text-center text-sm text-prana-brown">
-            <History className="mx-auto h-7 w-7 text-prana-brown" aria-hidden="true" />
-            {isLoading ? (
-              <p role="status" className="font-semibold text-prana-brown">
-                Memuat riwayat kehadiran...
-              </p>
-            ) : error ? (
-              <p className="font-semibold text-prana-brown">
-                Riwayat belum dapat ditampilkan. Silakan coba kembali.
-              </p>
-            ) : (
-              <>
-                <p className="font-semibold text-prana-brown">Belum ada riwayat kehadiran.</p>
-                <p>Scan QR code di studio untuk mulai mencatat kehadiran kelas yoga Anda.</p>
-              </>
-            )}
-          </div>
+        {(myAttendances.length === 0 && unavailableHistoryCount === 0) || renderAttendanceSkeleton ? (
+          renderAttendanceSkeleton ? (
+            <div
+              role={showAttendanceSkeleton ? "status" : undefined}
+              aria-label={showAttendanceSkeleton ? "Memuat riwayat kehadiran" : undefined}
+              aria-hidden={!showAttendanceSkeleton}
+              className={`divide-y divide-prana-sand transition-opacity duration-100 motion-reduce:transition-none ${
+                showAttendanceSkeleton ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {Array.from({ length: 3 }, (_, index) => (
+                <div key={index} className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:px-6">
+                  <div className="flex items-start gap-4">
+                    <Skeleton className="mt-1 h-5 w-5 shrink-0 rounded-full" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-40" />
+                      <Skeleton className="h-4 w-64 max-w-full" />
+                    </div>
+                  </div>
+                  <Skeleton className="h-8 w-32" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-2 py-12 text-center text-sm text-prana-brown">
+              <History className="mx-auto h-7 w-7 text-prana-brown" aria-hidden="true" />
+              {error ? (
+                <p className="font-semibold text-prana-brown">
+                  Riwayat belum dapat ditampilkan. Silakan coba kembali.
+                </p>
+              ) : (
+                <>
+                  <p className="font-semibold text-prana-brown">Belum ada riwayat kehadiran.</p>
+                  <p>Scan QR code di studio untuk mulai mencatat kehadiran kelas yoga Anda.</p>
+                </>
+              )}
+            </div>
+          )
         ) : myAttendances.length > 0 && filteredAttendances.length > 0 ? (
           <div className="divide-y divide-prana-sand">
             {filteredAttendances.map((record) => {

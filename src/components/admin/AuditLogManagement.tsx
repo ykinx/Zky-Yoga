@@ -4,12 +4,16 @@ import React, { useEffect, useState } from "react";
 import { ClipboardList, RefreshCw } from "lucide-react";
 import { fetchAdminAuditLogs } from "@/lib/firebase-auth-client";
 import type { AuditLogRecord } from "@/types/yoga";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 export const AuditLogManagement: React.FC = () => {
   const [records, setRecords] = useState<AuditLogRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isInitialLoad = loading && records.length === 0;
+  const showAuditSkeleton = useDelayedSkeleton(isInitialLoad);
+  const renderAuditSkeleton = isInitialLoad || showAuditSkeleton;
 
   const loadRecords = async (refresh = false) => {
     if (refresh) setRefreshing(true);
@@ -57,10 +61,29 @@ export const AuditLogManagement: React.FC = () => {
       )}
 
       <div className="overflow-hidden rounded-2xl border border-prana-peach bg-prana-offwhite">
-        {loading ? (
-          <p className="p-6 text-center text-sm text-prana-brown" role="status">
-            Memuat activity log…
-          </p>
+        {renderAuditSkeleton ? (
+          <ol
+            role={showAuditSkeleton ? "status" : undefined}
+            aria-label={showAuditSkeleton ? "Memuat activity log" : undefined}
+            aria-hidden={!showAuditSkeleton}
+            className={`divide-y divide-prana-sand transition-opacity duration-100 motion-reduce:transition-none ${
+              showAuditSkeleton ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {Array.from({ length: 4 }, (_, index) => (
+              <li key={index} className="grid gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start">
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-3 w-1/2" />
+                </div>
+                <div className="space-y-2 sm:text-right">
+                  <Skeleton className="ml-auto h-4 w-24" />
+                  <Skeleton className="ml-auto h-3 w-32" />
+                  <Skeleton className="ml-auto h-3 w-28" />
+                </div>
+              </li>
+            ))}
+          </ol>
         ) : records.length === 0 ? (
           <div className="p-8 text-center">
             <ClipboardList className="mx-auto h-8 w-8 text-prana-brown/70" aria-hidden="true" />

@@ -17,6 +17,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { StudioHolidayCalendar } from "@/components/admin/StudioHolidayCalendar";
+import { Skeleton, useDelayedSkeleton } from "@/components/common/Skeleton";
 
 const CLASS_OPTIONS: Record<DayOfWeek, Record<SessionType, string[]>> = {
   Senin: {
@@ -161,6 +162,9 @@ export const ScheduleManagement: React.FC = () => {
     formClassName && !classOptions.includes(formClassName)
       ? [...classOptions, formClassName]
       : classOptions;
+  const isLoadingEmptyTutorList = tutorsLoading && activeTutors.length === 0;
+  const showTutorSkeleton = useDelayedSkeleton(isLoadingEmptyTutorList);
+  const renderTutorSkeleton = isLoadingEmptyTutorList || showTutorSkeleton;
 
   return (
     <div className="space-y-6">
@@ -183,10 +187,17 @@ export const ScheduleManagement: React.FC = () => {
         </button>
     </header>
 
-      {tutorsLoading ? (
-        <p role="status" className="rounded-xl border border-prana-sand bg-prana-cream p-4 text-sm text-prana-brown">
-          Memuat profil tutor…
-        </p>
+      {renderTutorSkeleton ? (
+        <div
+          role={showTutorSkeleton ? "status" : undefined}
+          aria-label={showTutorSkeleton ? "Memuat profil tutor" : undefined}
+          aria-hidden={!showTutorSkeleton}
+          className={`rounded-xl border border-prana-sand bg-prana-cream p-4 transition-opacity duration-100 motion-reduce:transition-none ${
+            showTutorSkeleton ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <Skeleton className="h-4 w-40" />
+        </div>
       ) : tutorDataError ? (
         <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {tutorDataError}

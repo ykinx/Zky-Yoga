@@ -55,7 +55,7 @@
 - Cards avoid nested card-in-card patterns
 - Primary actions use filled earth-brown controls; secondary actions use cream or outlined surfaces
 - All actions retain visible keyboard focus, 44px minimum mobile target size, and clear text labels
-- Empty, loading, cancellation, active QR, and attendance states use explicit copy
+- Empty and error states use explicit copy; data loading uses content-shaped skeletons, while action feedback stays inline
 
 ## Authentication Screens
 
