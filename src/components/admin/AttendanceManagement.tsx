@@ -386,16 +386,24 @@ export const AttendanceManagement: React.FC = () => {
 
       {/* Desktop Attendance Log Table (hidden sm:block) */}
       <div className="hidden sm:block bg-prana-offwhite rounded-3xl border border-prana-peach shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby="attendance-table-caption"
+          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+        >
           <table className="w-full text-left text-xs text-prana-brown">
+            <caption id="attendance-table-caption" className="sr-only">
+              Log kehadiran member per sesi kelas
+            </caption>
             <thead className="bg-prana-cream/80 text-prana-earth font-semibold uppercase tracking-wider border-b border-prana-peach">
               <tr>
-                <th className="p-4">Nama Member</th>
-                <th className="p-4">Kelas & Sesi</th>
-                <th className="p-4">Instruktur</th>
-                <th className="p-4">Tanggal & Waktu Absen</th>
-                <th className="p-4 text-center">Kuota Terpotong</th>
-                <th className="p-4 text-right">Metode Verifikasi</th>
+                <th scope="col" className="p-4">Nama Member</th>
+                <th scope="col" className="p-4">Kelas & Sesi</th>
+                <th scope="col" className="p-4">Instruktur</th>
+                <th scope="col" className="p-4">Tanggal & Waktu Absen</th>
+                <th scope="col" className="p-4 text-center">Kuota Terpotong</th>
+                <th scope="col" className="p-4 text-right">Metode Verifikasi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">

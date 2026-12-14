@@ -193,6 +193,12 @@
       "skillPath": "skills/quality/measurable/SKILL.md",
       "computedHash": "96bebc8ab98ad151057c29380b070b2ef699620cb4ffe83fff57e8846337b71e"
     },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "computedHash": "1ce73b970a276ef35e48c0e68b92f65853e969ce4625586a6f0ba59c7fd0f633"
+    },
     "optimize-approach": {
       "source": "mthines/agent-skills",
       "sourceType": "github",

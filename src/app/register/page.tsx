@@ -197,6 +197,10 @@ export default function RegisterPage() {
                   name="username"
                   type="text"
                   autoComplete="username"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="next"
                   minLength={3}
                   maxLength={30}
                   pattern="[a-zA-Z0-9._-]{3,30}"
@@ -224,6 +228,10 @@ export default function RegisterPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="next"
                   required
                   className={fieldClass}
                   placeholder="nama@email.com"
@@ -252,6 +260,7 @@ export default function RegisterPage() {
                 />
                 <button
                   type="button"
+                  aria-pressed={showPassword}
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                   className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-prana-brown hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal"

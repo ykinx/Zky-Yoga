@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { DailyClassSession } from "@/types/yoga";
 import { useYoga } from "@/context/YogaContext";
 import { generateQRSvg } from "@/utils/qrcode";
@@ -14,6 +14,18 @@ interface StudioQrModalProps {
 export const StudioQrModal: React.FC<StudioQrModalProps> = ({ session, onClose }) => {
   const { toggleSessionQr, regenerateSessionQr, attendanceRecords } = useYoga();
   const [currentTime, setCurrentTime] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = useRef(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (session) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [session]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -36,22 +48,50 @@ export const StudioQrModal: React.FC<StudioQrModalProps> = ({ session, onClose }
   const sessionAttendance = attendanceRecords.filter((a) => a.sessionId === session.id);
   const svgHtml = generateQRSvg(session.qrCodeToken, 280);
 
+  const isOutsideDialog = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-prana-espresso/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative bg-prana-offwhite w-full max-w-lg rounded-3xl shadow-2xl border border-prana-sand overflow-hidden flex flex-col">
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby="studio-qr-dialog-title"
+      onClose={onClose}
+      onPointerDown={(e) => {
+        pressedOutsideRef.current = isOutsideDialog(e);
+      }}
+      onPointerUp={(e) => {
+        if (pressedOutsideRef.current && isOutsideDialog(e)) onClose();
+        pressedOutsideRef.current = false;
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-prana-sand bg-prana-offwhite p-0 text-prana-espresso shadow-2xl backdrop:bg-prana-espresso/80 backdrop:backdrop-blur-md"
+    >
+      <div className="flex flex-col overflow-hidden rounded-3xl">
         {/* Header */}
         <div className="bg-prana-earth text-white p-4 sm:p-6 relative">
           <button
+            type="button"
+            autoFocus
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-prana-offwhite/10 hover:bg-prana-offwhite/20 text-white transition-colors"
+            aria-label="Tutup modal QR studio"
+            className="absolute top-4 right-4 p-2 rounded-full bg-prana-offwhite/10 hover:bg-prana-offwhite/20 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           </button>
           <div className="flex items-center gap-2 text-prana-sand text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Kios Resepsionis Studio</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-serif leading-tight">{session.className}</h2>
+          <h1 id="studio-qr-dialog-title" className="text-xl sm:text-2xl font-bold font-serif leading-tight">
+            {session.className}
+          </h1>
           <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-2 sm:mt-2 text-xs sm:text-sm text-prana-peach">
             <div className="flex items-center gap-2 bg-black/20 p-2 rounded-full">
               <Clock className="w-3.5 h-3.5 text-prana-gold" />
@@ -125,15 +165,17 @@ export const StudioQrModal: React.FC<StudioQrModalProps> = ({ session, onClose }
         {/* Footer controls for Admin/Tutor */}
         <div className="p-4 bg-prana-offwhite border-t border-prana-sand flex items-center justify-between gap-2">
           <button
+            type="button"
             onClick={() => regenerateSessionQr(session.id)}
             className="flex items-center gap-2 text-xs font-medium text-prana-brown hover:text-prana-espresso bg-prana-offwhite hover:bg-prana-peach p-4 rounded-xl transition-colors"
             title="Ganti dengan token QR baru"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             Regenerasi Token
           </button>
 
           <button
+            type="button"
             onClick={() => toggleSessionQr(session.id)}
             className={`flex items-center gap-2 text-xs font-semibold p-4 rounded-xl transition-colors shadow-sm ${
               session.qrCodeActive
@@ -141,11 +183,11 @@ export const StudioQrModal: React.FC<StudioQrModalProps> = ({ session, onClose }
                 : "bg-prana-earth text-white hover:bg-prana-earth"
             }`}
           >
-            <Power className="w-4 h-4" />
+            <Power className="w-4 h-4" aria-hidden="true" />
             {session.qrCodeActive ? "Tutup Sesi Absensi" : "Aktifkan QR Absensi"}
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

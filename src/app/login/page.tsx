@@ -128,8 +128,13 @@ export default function LoginPage() {
               <Mail aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-prana-brown" />
               <input
                 id="email"
+                name="email"
                 type="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="next"
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
@@ -156,8 +161,10 @@ export default function LoginPage() {
               <LockKeyhole aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-prana-brown" />
               <input
                 id="password"
+                name="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
+                enterKeyHint="done"
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
@@ -166,6 +173,7 @@ export default function LoginPage() {
               />
               <button
                 type="button"
+                aria-pressed={showPassword}
                 onClick={() => setShowPassword((visible) => !visible)}
                 className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-prana-brown hover:bg-prana-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-teal"
                 aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
@@ -214,6 +222,8 @@ export default function LoginPage() {
       {isForgotOpen && (
         <dialog
           ref={forgotDialogRef}
+          {...({ closedby: "any" } as Record<string, string>)}
+          aria-labelledby="reset-title"
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.preventDefault();

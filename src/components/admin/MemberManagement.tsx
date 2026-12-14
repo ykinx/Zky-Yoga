@@ -210,6 +210,8 @@ export const MemberManagement: React.FC = () => {
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={statusFilter === tab.id}
               onClick={() => setStatusFilter(tab.id)}
               className={`min-h-11 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors ${
                 statusFilter === tab.id
@@ -348,18 +350,26 @@ export const MemberManagement: React.FC = () => {
 
       {/* Desktop Member Table (hidden sm:block) */}
       <div className="hidden sm:block bg-prana-offwhite rounded-3xl border border-prana-peach shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby="member-table-caption"
+          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prana-earth"
+        >
           <table className="w-full text-left text-xs text-prana-brown">
+            <caption id="member-table-caption" className="sr-only">
+              Daftar member studio yoga beserta status membership dan kuota
+            </caption>
             <thead className="bg-prana-cream/80 text-prana-earth font-semibold uppercase tracking-wider border-b border-prana-peach">
               <tr>
-                <th className="p-4">Member</th>
-                <th className="p-4">Kontak</th>
-                <th className="p-4">Status Membership</th>
-                <th className="p-4">Masa Berlaku</th>
-                <th className="p-4 text-center">Kuota Reguler (10/bln)</th>
-                <th className="p-4 text-center">Kompensasi</th>
-                <th className="p-4 text-center">Total Hadir</th>
-                <th className="p-4 text-right">Aksi</th>
+                <th scope="col" className="p-4">Member</th>
+                <th scope="col" className="p-4">Kontak</th>
+                <th scope="col" className="p-4">Status Membership</th>
+                <th scope="col" className="p-4">Masa Berlaku</th>
+                <th scope="col" className="p-4 text-center">Kuota Reguler (10/bln)</th>
+                <th scope="col" className="p-4 text-center">Kompensasi</th>
+                <th scope="col" className="p-4 text-center">Total Hadir</th>
+                <th scope="col" className="p-4 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-prana-sand/60">

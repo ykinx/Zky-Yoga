@@ -111,3 +111,18 @@ select,
 textarea {
   font-size: 16px;
 }
+
+/* Prevent page scrolling underneath modal <dialog> (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Non-intrusive form validation feedback after interaction */
+:is(input, select, textarea):user-invalid {
+  border-color: #be123c;
+}

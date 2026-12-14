@@ -1,9 +1,9 @@
 ﻿"use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { DailyClassSession } from "@/types/yoga";
 import { useYoga } from "@/context/YogaContext";
-import { X, AlertTriangle, Gift, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { X, AlertTriangle, Gift, ShieldAlert } from "lucide-react";
 
 interface ClassCancellationModalProps {
   session: DailyClassSession;
@@ -19,6 +19,27 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
   const [reason, setReason] = useState("");
   const [selectedPreset, setSelectedPreset] = useState("");
   const [isCancelling, setIsCancelling] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = useRef(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  const isOutsideDialog = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
 
   const PRESET_REASONS = [
     "Instruktur berhalangan hadir mendadak / sakit",
@@ -45,21 +66,42 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-prana-espresso/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative bg-prana-offwhite w-full max-w-lg rounded-3xl shadow-2xl border border-prana-sand overflow-hidden flex flex-col">
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby="cancel-session-title"
+      onCancel={(e) => {
+        if (isCancelling) e.preventDefault();
+      }}
+      onClose={onClose}
+      onPointerDown={(e) => {
+        pressedOutsideRef.current = isOutsideDialog(e);
+      }}
+      onPointerUp={(e) => {
+        if (!isCancelling && pressedOutsideRef.current && isOutsideDialog(e)) onClose();
+        pressedOutsideRef.current = false;
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-prana-sand bg-prana-offwhite p-0 text-prana-espresso shadow-2xl backdrop:bg-prana-espresso/80 backdrop:backdrop-blur-sm"
+    >
+      <div className="flex flex-col overflow-hidden rounded-3xl">
         {/* Header */}
         <div className="bg-rose-900 text-white p-6 relative">
           <button
+            type="button"
+            disabled={isCancelling}
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-prana-offwhite/10 hover:bg-prana-offwhite/20 text-white transition-colors"
+            aria-label="Tutup modal pembatalan kelas"
+            className="absolute top-5 right-5 p-2 rounded-full bg-prana-offwhite/10 hover:bg-prana-offwhite/20 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
           <div className="flex items-center gap-2 text-rose-200 text-xs font-semibold uppercase tracking-wider mb-2">
-            <ShieldAlert className="w-4 h-4" />
+            <ShieldAlert className="w-4 h-4" aria-hidden="true" />
             <span>Manajemen Pembatalan Kelas</span>
           </div>
-          <h2 className="text-xl font-bold font-serif">Batalkan Sesi Kelas</h2>
+          <h1 id="cancel-session-title" className="text-xl font-bold font-serif">
+            Batalkan Sesi Kelas
+          </h1>
           <p className="text-xs text-rose-200 mt-2">
             Sesi yang terdampak: <strong>{session.className}</strong> ({session.dayOfWeek},{" "}
             {session.timeRange} - Sesi {session.sessionType.toUpperCase()})
@@ -130,6 +172,7 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
           <div className="pt-2 flex items-center justify-end gap-2">
             <button
               type="button"
+              autoFocus
               disabled={isCancelling}
               onClick={onClose}
               className="min-h-11 p-4 rounded-xl text-xs font-semibold text-prana-brown hover:bg-prana-offwhite transition-colors disabled:opacity-60"
@@ -141,12 +184,12 @@ export const ClassCancellationModal: React.FC<ClassCancellationModalProps> = ({
               disabled={isCancelling}
               className="min-h-11 p-4 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition-colors shadow-md flex items-center gap-2 disabled:opacity-60"
             >
-              <AlertTriangle className="w-4 h-4" />
+              <AlertTriangle className="w-4 h-4" aria-hidden="true" />
               {isCancelling ? "Membatalkan…" : "Konfirmasi Pembatalan & Berikan Kompensasi"}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 };
